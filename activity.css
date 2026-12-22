@@ -1,0 +1,331 @@
+[data-transcript]
+	:is(
+		[data-transcript-step-row],
+		[data-transcript-activity],
+		[data-transcript-thought-row],
+		[data-transcript-thought]
+	) {
+	color: var(--dc-quiet);
+	font: var(--dc-body);
+}
+/* The native ticker paints its highlight beyond the column. Keep the native focus
+   outline and hit area, but highlight the words and trailing chevron instead. */
+[data-transcript] :is([data-transcript-activity], [data-transcript-step-row], [data-transcript-thought-row]) {
+	--semantic-color-background-fill-ghost-neutral-hover: transparent;
+	--semantic-color-background-fill-ghost-neutral-active: transparent;
+}
+[data-transcript] :is([data-transcript-activity], [data-transcript-step-row], [data-transcript-thought-row])::before {
+	inset-inline: -4px;
+	border-radius: 8px;
+}
+[data-transcript]
+	button:is([data-transcript-activity], [data-transcript-step-row], [data-transcript-thought-row]):is(
+		:hover,
+		:focus-visible,
+		[aria-expanded="true"]
+	) {
+	--semantic-color-text-secondary: var(--dc-ink);
+	--semantic-color-icon-secondary: var(--dc-ink);
+	color: var(--dc-ink);
+}
+[data-transcript] [data-transcript-activity][data-turnable] {
+	touch-action: manipulation;
+}
+/* A live thought follows the transcript instead of trapping scroll in a five-line viewport. */
+[data-transcript] [data-transcript-thought] > div:first-child {
+	max-block-size: none;
+	overscroll-behavior: auto;
+	mask-image: none;
+}
+[data-transcript] [data-transcript-thought] {
+	border-inline-start: 1px solid var(--dc-edge);
+	margin-inline-start: 8px;
+	padding-inline-start: 16px;
+}
+/* Compact consecutive tool calls without tightening the surrounding messages. */
+[data-transcript]
+	[data-row-key]:has(
+		:is(
+				[data-transcript-activity],
+				[data-transcript-step-row],
+				[data-transcript-thought-row],
+				[data-transcript-call],
+				[data-transcript-shown]
+			)
+	) {
+	padding-block: 2px;
+}
+[data-transcript] {
+	--dc-summary-height: 32px;
+	@media (pointer: coarse) {
+		--dc-summary-height: 40px;
+	}
+}
+[data-transcript] :is([data-transcript-step-row], [data-transcript-activity], [data-transcript-thought-row]) {
+	--semantic-dimension-size-large: var(--dc-summary-height);
+}
+/* When a run is done, the disclosure sits immediately after its words. Only the
+   latest item sizes the row, even when the ticker mounts old steps on hover. */
+[data-transcript] [data-transcript-activity][data-value="done"] {
+	gap: 4px;
+}
+[data-transcript] [data-transcript-activity][data-value="done"] > span:first-child {
+	display: flex;
+	align-items: center;
+	flex: 0 1 auto;
+	mask-image: none;
+}
+[data-transcript] [data-transcript-activity][data-value="done"] > span:first-child > :only-child {
+	display: contents;
+}
+[data-transcript]
+	[data-transcript-activity][data-value="done"]
+	[data-semantic]:not([data-current])[aria-hidden="true"] {
+	display: none;
+}
+[data-transcript] [data-transcript-activity][data-value="done"] [data-current] {
+	min-inline-size: 0;
+}
+/* Keep the summary's disclosure arrow, not the elapsed time beside it. */
+[data-transcript] [data-transcript-activity] > span[aria-hidden="true"]:last-child > span:first-child {
+	display: none;
+}
+
+/* A completed standalone call is a FileCard, not a Ticker. Keep the title's
+   full-row press area and the Open button and tooltip. Leave media, multi-action
+   panels, live calls and failures to their own renderers. */
+[data-transcript]
+	article:is(
+		[data-control-item],
+		[data-subagent-card],
+		[data-terminals-card],
+		[data-things-shown],
+		[data-things-shown-unavailable],
+		[data-ports-card-closed],
+		[data-model-tools-image]
+	):is([data-status="done"], [data-status="loaded"]) {
+	display: flex;
+	align-items: center;
+	flex: none;
+	inline-size: fit-content;
+	max-inline-size: 100%;
+	min-block-size: var(--dc-summary-height);
+	padding: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--dc-quiet);
+	font: var(--dc-body);
+	line-height: var(--semantic-dimension-size-small);
+	transition: color var(--semantic-transition-feedback);
+	&::after {
+		border: 0;
+	}
+	& > span[aria-hidden="true"]:first-child {
+		display: none;
+	}
+	& > [id],
+	& > [id] + span {
+		align-self: center;
+		min-inline-size: 0;
+		margin: 0;
+		color: inherit;
+		font: inherit;
+		text-decoration: none;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	& > [id] + span {
+		flex: none;
+		max-inline-size: 48%;
+	}
+	& > [id] + span:not(:empty)::before {
+		content: "·" / "";
+		margin-inline: 0.28em;
+	}
+	/* Reuse Pi's words. Only verbs go first, never an On/Off state,
+	   an unavailable notice, a plugin folder or an unfamiliar translation. */
+	:root:is(:lang(en), :not([lang]), [lang=""])
+		&:is(
+			[data-control-item$="__apply"],
+			[data-control-item$="__restart"],
+			[data-control-item$="__install"],
+			[data-control-item$="__remove"],
+			[data-control-item$="__update"],
+			[data-control-item$="__retry"],
+			[data-terminals-card],
+			[data-subagent-card],
+			[data-ports-card-closed],
+			[data-model-tools-image],
+			:is([data-transcript-call$="__make"], [data-transcript-shown$="__make"]) > [data-things-shown]
+		) {
+		& > [id] + span:not(:empty) {
+			order: -1;
+			margin-inline-end: 0.28em;
+			&::before {
+				content: none;
+			}
+		}
+		/* These two titles are common nouns, not user-supplied names. */
+		&:is([data-control-item$="__apply"], [data-control-item$="__restart"]) > [id] {
+			text-transform: lowercase;
+		}
+	}
+	&:has(> :is(button, a)):is(:hover, :has(:focus-visible)) {
+		color: var(--dc-ink);
+	}
+	& > :is(button, a)[id]::before,
+	& > :is(button, a)[id]::after {
+		block-size: 100%;
+	}
+	& > div:last-child:has(> [data-icon-button]:only-child) {
+		margin: 0;
+		flex: none;
+		& > [data-icon-button] {
+			inline-size: var(--dc-summary-height);
+			block-size: var(--dc-summary-height);
+			padding-inline-start: 4px;
+			justify-content: flex-start;
+			color: inherit;
+			&::before {
+				background: transparent;
+			}
+			& > svg:only-child {
+				width: 16px;
+				height: 16px;
+				color: inherit;
+				mask-position: var(--dc-chevron-position);
+			}
+		}
+	}
+}
+
+/* The live title replaces the scrolling detail and its ever-growing height.
+   Without a Steps action, keep Pi's native description available. */
+[data-transcript] [data-transcript-activity][data-active] [data-transcript-working] {
+	display: none;
+}
+[data-transcript] :is([data-transcript-activity], [data-transcript-step-row]) [data-semantic] :is(code, span, bdi) {
+	font: inherit;
+}
+[data-transcript] :is([data-transcript-activity], [data-transcript-step-row]) [data-semantic] code {
+	color: inherit;
+	background: none;
+	padding: 0;
+}
+[data-transcript] [data-dc-work],
+[data-transcript] div[data-active]:has(> [data-dc-work]) > [data-transcript-thought],
+[data-transcript] [data-transcript-activity][data-active]:has(~ [data-dc-work][aria-expanded="false"]) {
+	display: none;
+}
+[data-transcript] [data-active] > [data-dc-work] {
+	order: -1;
+	justify-self: start;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	max-width: 100%;
+	min-block-size: var(--dc-summary-height);
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	border-radius: 6px;
+	font: var(--dc-body);
+	cursor: pointer;
+	color: var(--dc-quiet);
+	transition: color var(--semantic-transition-feedback);
+}
+[data-transcript] [data-dc-work] > span {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+[data-transcript] [data-dc-work] svg {
+	flex: none;
+}
+[data-transcript] [data-dc-work] svg:last-child {
+	margin-inline-start: -4px;
+	transition: transform var(--semantic-transition-feedback);
+}
+[data-transcript] [data-dc-work][aria-expanded="true"] svg:last-child {
+	transform: rotate(90deg);
+}
+[data-transcript] [data-dc-work]:is(:hover, :focus-visible) {
+	color: var(--dc-ink);
+}
+[data-transcript] [data-dc-work]:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+[data-transcript]
+	[data-transcript-activity]:has([data-current][data-semantic="negative"])
+	~ [data-dc-work]
+	> svg:first-child {
+	color: var(--semantic-color-text-negative);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+	[data-transcript] [data-dc-work]:not(:hover, :focus-visible) > span {
+		background:
+			linear-gradient(100deg, var(--dc-quiet) 35%, var(--dc-ink) 50%, var(--dc-quiet) 65%) 100% 0 / 300% 100%;
+		background-clip: text;
+		color: transparent;
+		animation: dc-work-light 2.8s linear infinite;
+	}
+}
+@keyframes dc-work-light {
+	0% {
+		background-position: 100% 0;
+	}
+	85%,
+	100% {
+		background-position: 0 0;
+	}
+}
+[data-transcript] [data-transcript-activity][data-active] [data-semantic] > svg {
+	display: inline-block;
+	inline-size: 16px;
+	block-size: 16px;
+	margin-inline-end: 8px;
+}
+/* Expand Pi's own one-item wheel into a static list. Its button still opens
+   Steps. No nested scrolling, elapsed time, or duplicated command text. */
+[data-transcript] [data-transcript-activity][data-active]:has(~ [data-dc-work][aria-expanded="true"]) {
+	margin: 6px 0 5px 8px;
+	padding-inline-start: 15px;
+	border-inline-start: 1px solid var(--dc-hover);
+	min-inline-size: 0;
+	block-size: auto;
+	align-items: flex-start;
+}
+[data-transcript] [data-transcript-activity]:has(~ [data-dc-work])::before {
+	inset-block: 0;
+}
+[data-transcript]
+	[data-transcript-activity]:has(~ [data-dc-work])
+	> [data-transcript-working]
+	+ span:not([aria-hidden]) {
+	mask-image: none;
+	overflow: hidden;
+}
+[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) > [data-transcript-working] + span > :only-child {
+	display: contents;
+}
+[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) > span:last-child {
+	align-self: end;
+	height: 32px;
+}
+[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]):not(:hover, :focus-visible) > span:last-child {
+	opacity: 0;
+}
+[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [data-semantic] {
+	block-size: 33px;
+	line-height: 33px;
+	animation: none;
+}
+[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [data-semantic] > svg {
+	margin-block-start: 8px;
+}
+[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]):hover [data-semantic="neutral"]:not(:hover) {
+	color: var(--dc-quiet);
+}

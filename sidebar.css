@@ -1,0 +1,645 @@
+/* Desktop only. Respect Pi's drag-to-resize setting, split-view cap, and the
+   host's real title-bar inset. No mock window controls or fixed window offsets. */
+[data-coding-sidebar]:has([data-dc-rail-head]) {
+	--dc-rail-bg: light-dark(#f5f5f5, #212121);
+	--dc-rail-text: light-dark(#373737, #d0d0d0);
+	/* Keep even the small timestamps legible over selected rows. */
+	--dc-rail-muted: light-dark(#646464, #9c9c9c);
+	--dc-rail-over: light-dark(#0000000b, #ffffff0c);
+	--dc-rail-selected: light-dark(#e5e5e5, #323232);
+	--dc-row: 30px;
+	-webkit-font-smoothing: antialiased;
+	--rail-inset: 7px;
+	--rail-row-start: 8px;
+	--rail-row-end: 8px;
+	--semantic-color-background-canvas: var(--dc-rail-bg);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--dc-rail-over);
+	--semantic-color-background-fill-ghost-neutral-active: var(--dc-rail-selected);
+	--semantic-color-text-secondary: var(--dc-rail-text);
+	--semantic-color-icon-secondary: var(--dc-rail-text);
+	background: var(--dc-rail-bg);
+	border-inline-end: 1px solid light-dark(#0001, #ffffff10);
+	padding-block-end: 9px;
+}
+[data-coding-sidebar]:not([data-collapsed]):has([data-dc-rail-head]) {
+	inline-size: var(--rail-width, 296px);
+}
+[data-coding-sidebar] [data-coding-rail]:has([data-dc-rail-head]) {
+	--rail-step: 24px;
+	--rail-group-gap: 15px;
+	--semantic-dimension-size-medium: var(--dc-row);
+	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-space-control-gap-large: 8px;
+	--semantic-typography-ui-secondary: 400 14px / 1.35 var(--dc-sans);
+	--semantic-typography-ui-tertiary: 400 12px / 1.4 var(--dc-sans);
+	gap: 15px;
+	padding-block-end: 14px;
+}
+[data-coding-sidebar] [data-coding-rail-actions]:has([data-dc-rail-head]) {
+	position: sticky;
+	inset-block-start: 0;
+	background: var(--dc-rail-bg);
+	z-index: 3;
+	gap: 0;
+	padding-block-start: 8px;
+}
+[data-coding-sidebar] [data-coding-rail-scroll] {
+	scroll-padding-block-start: 120px;
+}
+[data-dc-rail-head] {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	order: -1;
+	min-block-size: 34px;
+	padding-inline-start: 2px;
+	margin-block-end: 10px;
+}
+[data-coding-rail-actions]:has([data-command-menu-button]) > [data-dc-rail-head] {
+	padding-inline-end: 34px;
+}
+[data-dc-rail-head] button,
+[data-dc-group] button,
+[data-dc-inbox],
+[data-dc-pi],
+[data-dc-more] button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	margin: 0;
+	padding: 0;
+	background: none;
+	color: var(--dc-rail-muted);
+	font: 400 14px / 1.35 var(--dc-sans);
+	cursor: pointer;
+	gap: 8px;
+	min-inline-size: 0;
+	border-radius: 8px;
+	block-size: var(--dc-row);
+	inline-size: 31px;
+}
+[data-dc-rail-head] [data-dc-pi] {
+	margin-inline-end: auto;
+	padding-inline: 6px;
+	inline-size: auto;
+	color: var(--dc-rail-text);
+	font: 650 19px / 1.2 var(--dc-sans);
+	letter-spacing: -0.04em;
+	gap: 6px;
+}
+[data-coding-sidebar]
+	:is([data-dc-rail-head], [data-dc-group], [data-dc-new], [data-dc-inbox], [data-dc-project-start])
+	svg {
+	width: 16px;
+	height: 16px;
+	flex: none;
+	color: inherit;
+}
+[data-coding-sidebar] [data-dc-pi] svg {
+	width: 14px;
+	height: 14px;
+	color: var(--dc-rail-muted);
+}
+[data-coding-sidebar]
+	:is([data-dc-rail-head] button, [data-dc-pi], [data-dc-inbox], [data-dc-more] button):is(:hover, [data-popup-open]) {
+	color: var(--dc-ink);
+	background: var(--dc-rail-over);
+}
+[data-coding-sidebar]
+	:is(
+		[data-dc-rail-head] button,
+		[data-dc-group] button,
+		[data-dc-pi],
+		[data-dc-inbox],
+		[data-dc-more] button,
+		[data-coding-pi-settings],
+		[data-dc-project-start]
+	):focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+/* Keep the real command button: it captures the active pane on pointer-down. */
+[data-coding-rail-actions]:has([data-dc-rail-head]) > [data-command-menu-button] {
+	position: absolute;
+	inset-block-start: 10px;
+	inset-inline-end: 0;
+	min-inline-size: 0;
+	inline-size: 31px;
+	min-block-size: var(--dc-row);
+	block-size: var(--dc-row);
+	justify-content: center;
+	border-radius: 8px;
+	padding: 0;
+	gap: 0;
+	color: var(--dc-rail-muted);
+}
+[data-coding-rail-actions]:has([data-dc-rail-head]) > [data-command-menu-button] > :not(:has(svg)):not(svg) {
+	display: none;
+}
+[data-coding-sidebar] [data-coding-rail-actions] > [data-command-menu-button] svg {
+	width: 16px;
+	height: 16px;
+	color: var(--dc-rail-muted);
+}
+[data-coding-sidebar] [data-coding-rail-actions] > :has(> [data-coding-new]) {
+	border-radius: 10px;
+	min-block-size: var(--dc-row);
+}
+[data-coding-sidebar] [data-coding-new]:has(> [data-dc-new]) {
+	min-block-size: var(--dc-row);
+	block-size: var(--dc-row);
+	padding-block: 0;
+	padding-inline-start: var(--rail-row-start);
+}
+[data-coding-sidebar] [data-coding-new]:has(> [data-dc-new]) > :not([data-dc-new]) {
+	display: none;
+}
+[data-coding-sidebar] :is([data-dc-new], [data-dc-inbox]) {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	font: 400 14px / 1.35 var(--dc-sans);
+	color: var(--dc-rail-text);
+	gap: 8px;
+}
+[data-coding-sidebar] [data-dc-inbox] {
+	inline-size: 100%;
+	padding-inline: 8px 12px;
+	border-radius: 10px;
+}
+[data-coding-sidebar] [data-dc-inbox][aria-pressed="true"] {
+	background: var(--dc-rail-selected);
+	color: var(--dc-ink);
+}
+[data-dc-inbox] i {
+	width: 6px;
+	height: 6px;
+	margin-inline-start: auto;
+	border-radius: 50%;
+	background: light-dark(#2670bd, #86b6f6);
+}
+
+/* The rail model lists root sessions before places. Reorder only the root
+   list; nested levels, pinned rows and things remain Pi's own components. */
+[data-coding-sidebar] [data-coding-browse] {
+	gap: 15px;
+}
+[data-coding-sidebar] [data-coding-pinned] > [role="group"] {
+	margin: 0;
+}
+[data-coding-sidebar] [data-coding-rail] :is([data-coding-pinned-label], [data-coding-things-label], [data-dc-group]) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 5px 0 8px;
+	margin: 0 0 4px;
+	min-block-size: var(--dc-row);
+	color: var(--dc-rail-muted);
+	font: 500 14px / 1.35 var(--dc-sans);
+}
+[data-dc-group] h3 {
+	margin: 0;
+	font: inherit;
+}
+[data-dc-group] button {
+	width: 25px;
+	height: 25px;
+}
+@media (hover: hover) {
+	[data-dc-group]:not(:hover, :focus-within) button {
+		opacity: 0;
+	}
+}
+[data-coding-places] > [data-coding-level] > ul:has(> [data-dc-group]) {
+	/* biome-ignore lint/correctness/noUnknownProperty: CSS Display 4 keeps tab order in sync with order. */
+	reading-flow: flex-visual;
+	& > [data-dc-group="projects"] {
+		order: -4;
+	}
+	& > [data-coding-item-of="place"] {
+		order: -3;
+	}
+	& > [data-dc-group="sessions"] {
+		order: -2;
+	}
+	& > [data-coding-item-of="session"] {
+		order: -1;
+	}
+	&:has(> [data-coding-item-of="place"]) > [data-dc-group="sessions"] {
+		margin-block-start: 15px;
+	}
+	&:not(:has(> [data-coding-item-of="place"])) > [data-dc-group="projects"],
+	&:not(:has(> [data-coding-item-of="session"])) > [data-dc-group="sessions"] {
+		display: none;
+	}
+}
+[data-coding-sidebar] [data-coding-archive] {
+	margin-block-start: 15px;
+}
+[data-coding-sidebar] [data-coding-item-of="place"]:has(> div > [data-coding-level]) + [data-coding-item-of="place"] {
+	margin-block-start: 8px;
+}
+[data-coding-sidebar]
+	[data-coding-rail]
+	:is(
+		li > div:has(> :is([data-coding-row], [data-coding-thing], [data-coding-rename], [data-coding-restore-line])),
+		[data-coding-inert],
+		[data-coding-archive-fold],
+		[data-coding-things-group],
+		[data-coding-things-fold]
+	) {
+	min-block-size: var(--dc-row);
+	border-radius: 10px;
+	column-gap: 8px;
+}
+[data-coding-sidebar] [data-coding-rail] a:is([data-coding-row], [data-coding-thing]) {
+	font: 400 14px / 1.35 var(--dc-sans);
+	min-block-size: var(--dc-row);
+	border-radius: 10px;
+	letter-spacing: 0.06px;
+}
+[data-coding-sidebar]
+	[data-coding-rail]
+	li
+	> div:has(> [data-coding-row]):is(:hover, [data-popup-open], :has([data-coding-more][data-popup-open])) {
+	background: var(--dc-rail-over);
+}
+[data-coding-sidebar] [data-coding-rail] li[data-coding-item-of] > div:has(> [data-coding-row][data-active]),
+[data-coding-sidebar] [data-coding-rail] li[data-coding-pinned-item] > div:has(> [data-coding-row][data-active]) {
+	background: var(--dc-rail-selected);
+}
+[data-coding-sidebar] [data-coding-rail] :is([data-coding-row][data-active], div:hover > [data-coding-row]) {
+	color: var(--dc-ink);
+}
+/* In-place edits follow the text of the row, not the standalone field box. */
+[data-coding-rail] input[data-coding-rename] {
+	font: 400 14px / 1.35 var(--dc-sans);
+	min-block-size: 26px;
+	border-radius: 7px;
+	--semantic-color-border-edge: var(--dc-border);
+	--semantic-color-focus-ring: var(--dc-ring);
+	--semantic-color-focus-ring-negative: var(--dc-danger);
+	@media (pointer: coarse) {
+		font-size: var(--dc-input-size);
+		min-block-size: 44px;
+	}
+}
+[data-coding-sidebar] [data-coding-rail] [data-coding-session-time] {
+	font: 400 12px / 1.4 var(--dc-sans);
+	color: var(--dc-rail-muted);
+	font-variant-numeric: tabular-nums;
+}
+[data-coding-sidebar]
+	[data-coding-rail]
+	:is([data-coding-archive-fold], [data-coding-things-group], [data-coding-things-fold]) {
+	color: var(--dc-rail-muted);
+	padding-block: 0;
+}
+/* Show more only in long project lists. Never fold the selected, marked,
+   expanded, editing or focused row away from its owner. */
+[data-coding-sidebar]
+	ul:has(> [data-dc-more="five"])
+	> :nth-child(n + 6 of [data-coding-item-of="session"]):not(
+		:focus-within,
+		:has([data-active], [data-session-mark], [aria-expanded="true"], [data-coding-rename], [data-popup-open])
+	) {
+	display: none;
+}
+[data-coding-sidebar] [data-dc-more] {
+	order: 1;
+}
+[data-coding-sidebar] [data-dc-more] button {
+	justify-content: flex-start;
+	width: 100%;
+	padding-inline-start: calc(8px + var(--rail-depth, 0) * var(--rail-step));
+}
+/* Project compose lives beside, not on top of, the native ellipsis. */
+[data-coding-sidebar]
+	[data-coding-item-of="place"]
+	> div:has(> [data-coding-row])
+	span:has(> span > [data-dc-project-start]) {
+	display: flex;
+	flex-direction: row-reverse;
+	gap: 2px;
+	align-items: center;
+}
+@media (hover: hover) {
+	[data-coding-sidebar]
+		[data-coding-item-of="place"]
+		> div:has(> [data-coding-row])
+		span:has(> [data-dc-project-start]) {
+		opacity: 0;
+		pointer-events: none;
+	}
+	[data-coding-sidebar]
+		[data-coding-rail]
+		[data-coding-item-of="place"]
+		> div:has(> [data-coding-row]):is(:hover, :focus-within, [data-popup-open], :has([data-popup-open]))
+		span:has(> [data-dc-project-start]) {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+[data-coding-sidebar] [data-dc-project-start] {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 7px;
+	color: var(--dc-rail-text);
+}
+/* The whole row owns the fill. Elanor paints its small icon buttons with
+   ::before; keep that layer clear even while the row menu is open. */
+[data-coding-sidebar]
+	[data-coding-rail]
+	:is(
+		[data-coding-browse] [data-icon-button],
+		[data-coding-new-more],
+		[data-coding-more],
+		[data-coding-fold],
+		[data-coding-new]
+	) {
+	background: transparent;
+	&::before {
+		background: transparent;
+	}
+}
+[data-coding-sidebar] [data-coding-rail] :is([data-coding-more], [data-coding-new-more]) {
+	color: var(--dc-rail-text);
+}
+[data-coding-sidebar]
+	[data-coding-rail]
+	:is(
+		[data-coding-fold],
+		[data-coding-more],
+		[data-coding-new-more],
+		[data-dc-project-start],
+		[data-dc-group] button
+	):is(:hover, :focus-visible, [data-popup-open]) {
+	--semantic-color-icon-secondary: var(--dc-ink);
+	color: var(--dc-ink);
+}
+
+[data-coding-sidebar] [data-coding-rail-foot] > [data-coding-pi-settings] {
+	color: var(--dc-rail-muted);
+}
+/* Only hide native controls where the desktop has its new counterparts.
+   The phone drawer keeps Pi’s own footer. */
+[data-coding-sidebar]:not([data-collapsed]):has([data-dc-rail-head]) [data-coding-rail-foot] {
+	padding: 7px 8px 0;
+	gap: 2px;
+	border: 0;
+	align-items: center;
+	& > :is([data-coding-rail-collapse], [data-coding-things-switch]) {
+		display: none;
+	}
+	/* The profile trigger owns its background. Give Settings the same
+	   surface, rather than the compact 24px square inside its button. */
+	--dc-foot-size: 34px;
+	& > :is([data-dc-pi], [data-coding-pi-settings]) {
+		block-size: var(--dc-foot-size);
+		border-radius: 9px;
+		&:is(:hover, [data-popup-open]) {
+			background: var(--dc-rail-over);
+			color: var(--dc-ink);
+		}
+		&:is(:active, [aria-pressed="true"]) {
+			background: var(--dc-rail-selected);
+			color: var(--dc-ink);
+		}
+	}
+	& > [data-coding-pi-settings] {
+		margin-inline-start: auto;
+		inline-size: var(--dc-foot-size);
+		&::before {
+			inline-size: 100%;
+			block-size: 100%;
+			background: transparent;
+		}
+	}
+	& > [data-dc-pi] {
+		order: -1;
+		min-inline-size: 0;
+		flex: 1;
+		padding-inline: 7px;
+		justify-content: flex-start;
+		gap: 7px;
+	}
+	& > [data-dc-pi] span:last-child {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+[data-coding-sidebar]:not([data-collapsed]):has([data-dc-inbox]) [data-coding-rail-foot] [data-coding-inbox-entry],
+[data-coding-sidebar] [data-coding-rail-foot]:has(> [data-dc-pi]) > [data-coding-pi-mark] {
+	display: none;
+}
+[data-dc-avatar] {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 19px;
+	height: 19px;
+	border-radius: 50%;
+	background: #e9a23a;
+	color: white;
+	font: 550 8px / 1 var(--dc-sans);
+}
+
+/* Collapse to one 48px column plus the divider. The native title spacer stays
+   sticky. Flatten only the footer's two layout boxes so Expand and Inbox can
+   sit with the shortcuts. Pi's hidden scroll area remains the flexible spacer. */
+:root [data-coding-sidebar][data-collapsed]:has(> [data-coding-compact-top]):has([data-dc-rail-head]) {
+	--semantic-dimension-size-small: 32px;
+	--semantic-dimension-size-icon: 18px;
+	inline-size: 49px;
+	padding: 0 0 10px;
+	background: var(--dc-rail-bg);
+	border-image: none;
+	/* biome-ignore lint/correctness/noUnknownProperty: keep keyboard order aligned with the visible controls. */
+	reading-flow: flex-visual;
+	& > [data-coding-title-row] {
+		order: -2;
+		margin-block-end: 10px;
+	}
+	& > :has(> [data-coding-rail-foot]),
+	& [data-coding-rail-foot] {
+		display: contents;
+	}
+	& > [data-coding-compact-top] {
+		gap: 4px;
+		padding: 0;
+		margin-block-start: 0;
+	}
+	& > [data-coding-compact-top] + div {
+		order: 1;
+		min-block-size: 12px;
+	}
+	& :is([data-coding-compact-top], [data-coding-rail-foot]) > :is(button, a) {
+		align-self: center;
+		flex: none;
+		inline-size: 32px;
+		block-size: 32px;
+		border-radius: 9px;
+		color: var(--dc-rail-text);
+		cursor: pointer;
+		&:is(:hover, :focus-visible, [data-popup-open]) {
+			background: var(--dc-rail-over);
+			color: var(--dc-ink);
+		}
+		&:is([aria-pressed="true"], :active) {
+			background: var(--dc-rail-selected);
+			color: var(--dc-ink);
+		}
+		&:focus-visible {
+			outline: 2px solid var(--semantic-color-focus-ring);
+			outline-offset: -2px;
+		}
+		/* Use a single surface rather than Elanor's second, smaller fill. */
+		&[data-icon-button]::before {
+			background: none;
+		}
+	}
+	& [data-coding-rail-foot] > [data-coding-rail-collapse] {
+		order: -1;
+		margin: 0 0 10px;
+		color: var(--dc-rail-muted);
+	}
+	& [data-coding-inbox-entry] {
+		margin-block-start: 4px;
+	}
+	& [data-coding-inbox-badge] {
+		inset-block-start: -1px;
+		inset-inline-end: -1px;
+		inline-size: 6px;
+		block-size: 6px;
+		border-radius: 50%;
+		background: light-dark(#2670bd, #86b6f6);
+	}
+	& [data-coding-rail-foot] > :where([data-coding-pi-settings]) {
+		order: 2;
+	}
+	& [data-coding-rail-foot] > :is([data-dc-pi], [data-coding-pi-mark]) {
+		order: 3;
+		margin-block-start: 4px;
+	}
+	& [data-coding-rail-foot] [data-dc-pi] > span:last-child {
+		display: none;
+	}
+	& [data-coding-compact-top] [data-coding-new]:has(> [data-dc-compact-new]) > svg {
+		display: none;
+	}
+}
+/* Portaled artwork belongs to a different React subtree. The native New
+   button must receive the click directly, even on its glyph or text. */
+[data-dc-new],
+[data-dc-compact-new] {
+	pointer-events: none;
+}
+[data-dc-compact-new] {
+	display: flex;
+}
+[data-coding-compact-top] [data-dc-compact-new] > svg {
+	inline-size: 18px;
+	block-size: 18px;
+}
+
+/* Pi portals both the context menu and the regular menu outside the sidebar. */
+:root :is([data-coding-menu], [data-coding-context-menu], [data-coding-new-menu][role="menu"], [data-dc-rail-menu]) {
+	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-size-medium: 29px;
+	--semantic-typography-ui-secondary: 400 14px / 1.35 var(--dc-sans);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--dc-hover);
+	--semantic-color-background-surface: light-dark(#fdfdfd, #2b2b2b);
+	min-inline-size: min(212px, var(--available-width, 90vw));
+	background: var(--semantic-color-background-surface);
+	border: 1px solid light-dark(#0000001a, #ffffff17);
+	border-radius: 18px;
+	box-shadow:
+		0 8px 24px #0002,
+		0 2px 5px #0001;
+	padding: 6px;
+	font: var(--semantic-typography-ui-secondary);
+	-webkit-font-smoothing: antialiased;
+	& [role="menuitem"] {
+		min-block-size: 29px;
+		padding: 4px 10px;
+		border-radius: 11px;
+		font: inherit;
+	}
+	& [role="menuitem"][data-highlighted] {
+		background: var(--dc-hover);
+	}
+	& [role="separator"] {
+		margin: 4px 8px;
+		inline-size: auto;
+		background: light-dark(#00000016, #ffffff17);
+	}
+}
+
+[data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] > [data-coding-pi-settings] svg {
+	width: 17px;
+	height: 17px;
+}
+@media (height < 360px) {
+	[data-coding-sidebar] [data-coding-rail-actions]:has([data-dc-rail-head]) {
+		position: relative;
+	}
+	[data-coding-sidebar] [data-coding-rail-scroll] {
+		scroll-padding-block-start: 0;
+	}
+}
+/* The desktop ⋯ is end-aligned by Pi. Let its short menu open across the
+   divider, not over the names. Keep right-click at the pointer, and respect
+   a collision flip or a narrow window. */
+@media (width >= 48rem) {
+	:root:dir(ltr)
+		[role="presentation"][data-align="end"]:is([data-side="bottom"], [data-side="top"]):has(
+			> [data-coding-menu][data-align="end"]
+		) {
+		translate: min(calc(100% - 34px), 22vw) 0;
+	}
+}
+:root
+	:is([data-coding-context-menu], [data-coding-menu])
+	:is(
+		[data-coding-action="pi.coding.new"],
+		[data-coding-action="pi.coding.pin"],
+		[data-coding-action="pi.coding.unpin"],
+		[data-coding-action="pi.coding.archive"]
+	):has(+ [data-coding-action]) {
+	position: relative;
+	margin-block-end: 9px;
+	&::after {
+		content: "";
+		position: absolute;
+		bottom: -5px;
+		inset-inline: 8px;
+		height: 1px;
+		background: light-dark(#00000016, #ffffff17);
+	}
+}
+/* The row still exposes Pi's working status to assistive technology. */
+[data-coding-sidebar] [data-coding-status] [data-session-mark="working"] > [data-working] {
+	box-sizing: border-box;
+	width: 11px;
+	height: 11px;
+	background: none;
+	border: 1.5px solid var(--dc-rail-over);
+	border-top-color: var(--dc-rail-text);
+	border-right-color: var(--dc-rail-text);
+	border-radius: 50%;
+	animation: dc-rail-working 1.35s linear infinite;
+}
+@keyframes dc-rail-working {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-coding-sidebar] [data-coding-status] [data-session-mark="working"] > [data-working] {
+		animation: none;
+	}
+}

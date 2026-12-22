@@ -1,0 +1,16 @@
+## [0.1.0]
+
+A reversible web theme for Pi Roam 1.10.
+
+- Centered conversations, static activity summaries, and a combined model and effort picker.
+- Compact transcript summaries for plugin changes and other standalone tool results, with native Open actions.
+- Project-first desktop sidebar, compact navigation and Rounded icons.
+- Balanced controls and phone layouts, with the session and project titles on one baseline.
+- Quiet workspace tabs, files, developer tools, documents, viewers and widgets.
+- Grouped settings, providers, plugins, projects, sharing and inbox.
+- Aligned sidebar hover targets, rounded tooltips, responsive settings headers and borderless inline fields.
+- Shared inset dividers, aligned access rows, clean empty states, compact choice marks and command breadcrumbs.
+- Light and dark themes, keyboard focus, native high-contrast icons and larger touch targets.
+- Consistent search, multiline and rename fields, including focus, error and disabled states.
+- Responsive suggestions, provider names and descriptions; larger touch targets for settings and inline edits.
+- Clearer queued-message notes and access to saved reasoning effort when a session’s model is no longer available.

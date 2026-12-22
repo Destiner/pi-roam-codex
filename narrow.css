@@ -1,0 +1,268 @@
+/* Balanced phone layout. Use Pi's form markers rather than re-evaluating its
+   viewport breakpoint. A narrow desktop split is still a desktop pane. */
+[data-title-bar][data-top-bar="phone"] {
+	background: var(--dc-canvas);
+	color: var(--dc-ink);
+}
+/* Only the standalone phone bar pairs these labels. The shared native bar
+   owns its button sizes and safe areas. Keep Pi's title folding and ellipsis. */
+[data-title-bar][data-standalone-phone-bar] {
+	--semantic-dimension-size-icon: 18px;
+	--semantic-typography-ui-primary: 400 14px / 1.42 var(--dc-sans);
+	gap: 3px;
+	border-block-end: none;
+	& :is([data-phone-menu], [data-coding-rail-open]) {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		color: var(--dc-ink);
+		border-radius: 12px;
+		& svg {
+			width: 19px;
+			height: 19px;
+		}
+	}
+	/* The native 24px strut lifts the heading and slash above the project
+	   name. Center the same line box on each side of the separator. */
+	& [data-title-bar-title] > span:has(> h1) {
+		block-size: auto;
+	}
+	& [data-title-bar-title] :is(h1, [data-title-bar-subtitle]) {
+		font: var(--semantic-typography-ui-primary);
+	}
+	& [data-title-bar-title] h1 {
+		font-weight: 530;
+		letter-spacing: -0.012em;
+		color: var(--dc-ink);
+	}
+	& [data-title-bar-title] [data-title-bar-subtitle] {
+		color: var(--dc-quiet);
+	}
+}
+/* Chat stays pinned. Leave the scrolling list, pending style, clipped close
+   control, unread dots, and reveal/close behavior with SessionStripView. */
+[data-coding-strip-form] [data-coding-strip] {
+	--edge: var(--dc-keyline);
+	--semantic-dimension-size-icon: 16px;
+	min-block-size: 44px;
+	padding-inline: 6px;
+	gap: 1px;
+	background: var(--dc-canvas);
+	& [role="tablist"] {
+		flex-grow: 1;
+		align-items: center;
+	}
+	& [data-coding-chip] {
+		block-size: 44px;
+		align-items: center;
+		color: var(--dc-quiet);
+		background: none;
+		isolation: isolate;
+		&::before {
+			inset: 5px 1px;
+			border-radius: var(--dc-radius);
+			border: none;
+			z-index: -1;
+		}
+		&[data-active] {
+			color: var(--dc-ink);
+			&::before {
+				background: light-dark(#efefef, #303030);
+				border: none;
+			}
+		}
+		& [role="tab"] {
+			font: 450 13px / 1.4 var(--dc-sans);
+			padding-inline: 12px;
+			color: inherit;
+			min-block-size: 44px;
+			border-radius: var(--dc-radius);
+			background: none;
+			gap: 6px;
+			&:not(:last-child) {
+				padding-inline-end: 0;
+			}
+		}
+		&[data-active] [role="tab"] {
+			font-weight: 510;
+		}
+	}
+	& [data-icon-button] {
+		min-inline-size: 44px;
+		min-block-size: 44px;
+		border-radius: 11px;
+		color: var(--dc-quiet);
+		& svg {
+			width: 16px;
+			height: 16px;
+		}
+	}
+	& [data-coding-chip-close] {
+		min-inline-size: 40px;
+		&::before {
+			background: transparent;
+		}
+	}
+	& :is(button, [role="tab"]):focus-visible {
+		outline: 2px solid var(--dc-ring);
+		outline-offset: -3px;
+	}
+}
+@media (forced-colors: none) {
+	[data-coding-strip] [data-coding-strip-views]:has(> :nth-child(2)) {
+		--fade: 11px;
+	}
+}
+@media (forced-colors: active) {
+	[data-coding-strip-form] [data-coding-strip] [data-coding-chip][data-active]::before {
+		background: Canvas;
+		border: 2px solid Highlight;
+	}
+}
+/* The drawer lives in a portal, separate from the desktop sidebar. Keep
+   Pi's insets, swipe area, scroller, fixed foot and mounted-but-hidden state. */
+[data-coding-drawer-kept][role] {
+	--rail-inset: 9px;
+	--rail-row-start: 10px;
+	--rail-row-end: 8px;
+	--semantic-dimension-size-icon: 16px;
+	--semantic-color-text-primary: var(--dc-ink);
+	--semantic-color-text-secondary: var(--dc-muted);
+	--semantic-color-background-canvas: light-dark(#f6f6f6, #212121);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--dc-hover);
+	--semantic-color-background-fill-ghost-neutral-active: light-dark(#e7e7e7, #343434);
+	background: var(--semantic-color-background-canvas);
+	color: var(--dc-ink);
+	gap: 7px;
+	box-shadow: 12px 0 44px #0002;
+	border: none;
+	& [data-coding-rail] {
+		--rail-step: 24px;
+		gap: 12px;
+		--semantic-typography-ui-primary: 400 14px / 1.42 var(--dc-sans);
+		--semantic-typography-ui-secondary: 400 13px / 1.4 var(--dc-sans);
+	}
+	& [data-coding-rail-actions] > button,
+	& [data-coding-rail-actions] > :has(> [data-coding-new]),
+	&
+		:is(
+			li > div:has(> :is([data-coding-row], [data-coding-thing], [data-coding-rename], [data-coding-restore-line])),
+			[data-coding-inert],
+			[data-coding-archive-fold],
+			[data-coding-things-group],
+			[data-coding-things-fold]
+		) {
+		min-block-size: 44px;
+		border-radius: 9px;
+		column-gap: 8px;
+	}
+	& [data-coding-rail-actions] [data-icon-start] {
+		font: 460 14px / 1.42 var(--dc-sans);
+		color: var(--dc-ink);
+		min-block-size: 44px;
+		gap: 8px;
+	}
+	& [data-coding-section] > h3 {
+		font: 480 12px / 1.45 var(--dc-sans);
+		color: var(--dc-muted);
+		padding: 4px 10px 2px;
+		margin: 0;
+	}
+	& [data-coding-row] {
+		font: 400 14px / 1.42 var(--dc-sans);
+		color: var(--dc-ink);
+		&[aria-current="page"] {
+			font-weight: 520;
+		}
+	}
+	& [data-coding-session-time] {
+		font: 400 12px / 1.45 var(--dc-sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--dc-muted);
+	}
+	/* Inline controls use the row's highlight, not a second background. */
+	& [data-coding-rail-actions] [data-coding-new] {
+		background: transparent;
+	}
+	& :is([data-coding-more], [data-coding-new-more]) {
+		color: var(--dc-quiet);
+		min-block-size: 44px;
+		min-inline-size: max(44px, var(--semantic-dimension-size-x-large));
+	}
+	& :is([data-coding-more], [data-coding-new-more], [data-coding-fold]) {
+		&::before {
+			background: transparent;
+		}
+		&:hover {
+			background: none;
+			color: var(--dc-ink);
+		}
+	}
+	& [data-coding-rail-foot] {
+		border-block-start: 1px solid var(--dc-keyline);
+		gap: 4px;
+		padding: 6px 10px 0;
+		& [data-icon-button]::before {
+			inline-size: 34px;
+			block-size: 34px;
+			border-radius: 9px;
+		}
+		& :is([data-icon-button], [data-coding-pi-mark]) {
+			min-block-size: 44px;
+			min-inline-size: 44px;
+			color: var(--dc-ink);
+		}
+	}
+}
+/* Keep the existing 16px column inset. Don't replace the dock's safe-area
+   calculation or the keyboard-up policy for the native footer. */
+[data-coding-strip-body] {
+	& [data-transcript] [data-transcript-user="own"][data-align="end"]:has(> div) {
+		grid-template-columns: minmax(0, 1fr) auto fit-content(87%);
+	}
+	& [data-transcript] [data-transcript-user="own"] > :first-child {
+		padding: 9px 14px;
+		border-radius: 19px;
+	}
+	& [data-transcript-scroller] > [data-selectable] {
+		padding-block-start: 10px;
+	}
+	& [data-main-foot]:has([data-composer]) {
+		--dock-room: 14px;
+	}
+}
+:is([data-coding-strip-body], [data-coding-app="phone"] [data-coding-start-composer])
+	[data-composer]
+	[data-composer-field] {
+	padding: 6px;
+	border-radius: 24px;
+	& [data-message] {
+		font-size: 16px;
+		min-block-size: 46px;
+	}
+	& :is([data-composer-send], [data-composer-stop], [data-composer-attach], [data-dc-trigger]) {
+		min-block-size: 44px;
+		block-size: 44px;
+		min-inline-size: 44px;
+	}
+	/* Keep the visible circle at 36px within the hit target. Flex gap is
+	   still measured between the picker and the entire 44px button. */
+	& [data-icon-button]:is([data-composer-send], [data-composer-stop]) {
+		position: relative;
+		background: none;
+		isolation: isolate;
+		&::before {
+			inset: 4px;
+			inline-size: auto;
+			block-size: auto;
+			background: var(--dc-action);
+			border-radius: 50%;
+			z-index: -1;
+			opacity: 1;
+		}
+	}
+	& [data-dc-trigger] {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		padding: 0 6px;
+	}
+}

@@ -1,0 +1,67 @@
+# Maintaining Codex UI
+
+The plugin targets Pi Roam 1.10.0. It uses public tokens and contribution points where available. Some selectors depend on the structure of Pi and Elanor components, so check them when upgrading either package.
+
+## Local checks
+
+With the Pi Roam 1.10.0 development package available, run `npm install --ignore-scripts` and `npm run check` using a Node version supported by Pi Roam. The check runs TypeScript, Biome and `pi-roam plugin check .`. The plugin ID contains a hyphen, which can produce a tool naming warning. This web plugin registers no tools.
+
+To work on a local copy, give **Add plugin** the absolute path of the checkout instead of the Git source. Do not enable both copies. Use **Apply** to load changes, after reviewing all pending plugins.
+
+## Sidebar
+
+The desktop sidebar uses `CodingRailSections` and `CodingRailRows`. It defaults to 296px, with 30px rows and a 24px indent. A width you set with Pi's splitter still wins. Pinned sessions stay first, followed by projects and standalone sessions. Open folders show five sessions and a Show more control; activity, unread and selected rows stay visible. The project compose action links to Coding’s `~new` route. In compact mode the same palette and profile menu sit in a 48px column next to the divider. Pi still owns the expand, search, inbox and settings controls, row menus, pinning, folders, archive, selection and phone drawer. Inline actions use icon contrast rather than a second hover fill. On a Pi upgrade, check `sidebar.tsx` and `sidebar.css` against the coding rail’s data markers.
+
+## Rounded icons
+
+The Rounded set is drawn on a 24-unit grid with a 1.6 stroke and a 16px base size. Its variants keep Pi's existing SVG controls, hit targets, colors, focus states and accessible labels. `rounded.css` masks only recognized single-path Elanor symbols with `rounded.svg`, a single local sprite bundled by Pi. No icon font, external service or per-render DOM scan. Unknown shapes, print and forced colors use native artwork. After an Elanor update, regenerate the sprite and stylesheet with `node scripts/rounded.mjs /path/to/@earendil-works/elanor-icons-react/dist` from this folder. The generator is never run by Pi.
+
+## Model and effort picker
+
+The session footer uses Pi's `ComposerFooterView` token. It recognizes 1.10's `FooterPicker` props, keeps the native control for read-only, loading and account setup, and uses the host's popover and choices for live sessions. Pi supplies a reasoning flag rather than per-model levels, so reasoning models expose the same levels as Pi's own picker. For new sessions `start.tsx` uses `TranscriptColumn` to recognize the start composer's footer and pass the same choice and setter to the combined picker. The native footer remains when loading, no models are available, a configured model is gone, or Pi's structure is unfamiliar. The native composer still handles drafting, attachments, location, authentication and creation.
+
+An existing session can reference a model no longer in the catalog. Keep its saved effort available. Only hide effort for a known non-reasoning model. The new-session path deliberately keeps the native picker for unavailable models so its warning stays visible.
+
+## Controls and project creation
+
+Everyday controls (Balanced) use 32px desktop controls, 10px corners, light and dark surfaces, and roomier touch rows. `controls.css` and `search.css` style Pi's own Elanor controls, menus, settings sheets and command palette. `hint.tsx` uses Elanor's native tooltip portal for the plugin’s own buttons and links. Keep the `tooltip-module_popup__` fallback in sync after upgrades: the painted element does not always have a tooltip role. Check actual hover surfaces, including icon button pseudo-elements, as well as hit targets and keyboard focus. `project.css` styles the native New Project step. For English desktop sheets `project.tsx` labels the Make action “Create project” and adds Cancel via Pi’s own close button; form data, disabled state, errors, privacy and submission stay with Pi. `page-additions.tsx` shares one scoped mount observer between this, active tab strips and live activity.
+
+Style the Search wrapper, not just its input. Keep the invalid border and focus colors on standalone fields and multiline editors. Check touch targets with edge taps: the height of a settings row does not extend to the button inside it.
+
+## Activity
+
+While a run is active, `live-work.tsx` adds a disclosure next to Pi’s native Steps button. It only reads the first line of the current description already shown by Pi. Expanding reveals Pi’s own steps; a press there opens Steps. When the run ends, the disclosure unmounts and Pi’s summary takes its place. If Pi changes its data attributes, check `activity.css`, `live-work.tsx`, `session.css` and `web.tsx` against the new version.
+
+## Standalone tools
+
+Completed standalone tools use Pi’s own FileCard text and press targets, styled as summary lines in `activity.css`. Only known English action labels move before the title. The native Open button uses the same Rounded chevron as a run, via `--dc-chevron-position` from the icon generator. Keep the title, description and Open action selectors in sync with Elanor’s FileCard after upgrades. No tool registrations or stored transcript entries are changed.
+
+## Workspace
+
+Quiet workspace: `workspace.css` keeps Pi's title-row clearances and drag regions, with a standard 40px desktop band. `reveal-tab.tsx` pans just the native strip when a newly active tab is clipped. `tool-panes.css` sets 30px desktop file rows and a 13px numbered code viewer. Steps use native expansion, status, errors and Copy. The terminal keeps Pi's palette, cell measurements, keyboard handling and saved list width. The plugin never reads file contents or terminal output to render these surfaces.
+
+## Settings and extensions
+
+Grouped settings: `settings.css` styles Pi’s settings navigation, keyboard shortcut groups and settings rows; `extensions.css` covers provider controls, model lists and plugin management. Desktop rows have a 36px minimum, with 14px group corners, room for descriptions and larger targets on narrow or touch layouts. Short location and status lines sit to the right of the title in `places.css`, stacking in very narrow panes. Inline values are right-aligned with a focus underline. Search boxes and standalone forms keep their field styling. The native `RowList` has no public marker on every instance. `settings.css` matches the Chord module prefix and the `_rows_list` suffix, without pinning the build hash. Re-check this and `_rows_row` after a Pi upgrade. The same 14px inset and subtle line are used between rows; empty lists are not painted. `row-marks.svg` distinguishes choices from navigation, with native icons in forced colors. In command search, page and folder buttons become breadcrumbs; Pi still handles presses and Backspace. These are styles only. Pi handles all form fields, authentication, access checks, warnings, confirmation dialogs and plugin changes.
+
+## Projects and sharing
+
+Grouped projects and sharing: `places.css` reuses the 36px row minimum and 14px corners in `settings.css`. Nested things step in 24px. Roles and access origins wrap, and the native list still scrolls. `inbox.css` styles the Waiting and History tabs, request groups and details. Both pages retain Pi’s split panes and drawers. Pi still owns selection, eligibility, grants, move and privacy notices, request outcomes and Undo; these styles don’t read user data or invoke any actions.
+
+## Documents and viewers
+
+Quiet documents, media and widgets: `documents.css` gives rendered documents and Markdown files a centered 680px reading measure with 15px type. It styles Pi's comment panels and passes code typography into the native editor through inherited tokens. `viewers.css` aligns document and widget controls with the 40px workspace band, uses up to 24px of inset and centers loaded pictures and players. These are CSS changes only. Pi keeps the source markers, collaborative editing, permission checks, draft delivery, file access and version controls. Widget, HTML and PDF frames, media playback and their contents are not modified.
+
+## Phone and narrow windows
+
+Balanced phone and narrow windows: `narrow.css` follows Pi's phone, drawer and flat tab strip markers, not the width of a desktop pane. The standalone header centers the project name, separator and session title on the same line. Rows and the tab strip use a 44px target, nested items step in 24px, and the transcript keeps its 16px inset. Send and Stop keep a 36px circle within a 44px hit area, with 8px between the picker and that area. Pi still owns the drawer gestures, safe areas, keyboard behavior, tab scrolling, pending state and menus. No navigation or editor replacement.
+
+## Checks after an upgrade
+
+Use sample data in both themes. Check the following with a mouse and keyboard on desktop and with touch in a narrow viewport:
+
+- Open a project with more than five sessions, rename one, and collapse and restore the rail. Check that only the row highlights on hover.
+- Open the picker during a draft and during a run. Try long provider names and folder suggestions. Check that Escape dismisses the popup, not the conversation.
+- Check pending notes, completed and failed tools, Copy and Steps. Confirm that hovering a summary does not trap wheel scrolling.
+- Test a settings dropdown, an invalid field, an empty list, a long description and the read-only version of a form. Verify the focus ring and disabled states.
+- Switch to a clipped tab and back. Check files, terminal sizing, document reflow, comments and the source editor. Check high contrast with native icons.

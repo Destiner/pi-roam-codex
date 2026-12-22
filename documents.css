@@ -1,0 +1,181 @@
+/* Rendered files share the reading measure, never the editing controls.
+   Preserve Elanor's block structure, hidden source markers and highlights. */
+:root {
+	--dc-measure: 680px;
+	--dc-paper-fill: light-dark(#f6f6f6, #222);
+}
+[data-files-file] [data-files-shown]:has(> div:not([hidden]) > [data-files-markdown]) {
+	padding-inline: 0;
+}
+div:is([data-markdown-documents-text], [data-files-markdown]) {
+	max-inline-size: calc(var(--dc-measure) + 2 * var(--dc-view-inset));
+	inline-size: 100%;
+	margin-inline: auto;
+	padding: clamp(22px, 4.8vw, 40px) var(--dc-view-inset) 64px;
+	& [data-text-context="prose"] {
+		--semantic-typography-primary: 400 15px / 1.72 var(--dc-sans);
+		--semantic-typography-code-secondary: 400 var(--dc-code-size) / 1.55 var(--dc-code-font);
+		font: var(--semantic-typography-primary);
+		color: var(--dc-ink);
+		overflow-wrap: anywhere;
+		& :is(p, li, blockquote) {
+			font: inherit;
+			letter-spacing: normal;
+			color: inherit;
+		}
+		& > * {
+			margin-block: 0.95em 0;
+			max-inline-size: 100%;
+		}
+		& :is(h1, h2, h3, h4, h5, h6) {
+			font: 570 1.06em / 1.36 var(--dc-sans);
+			letter-spacing: -0.015em;
+			color: var(--dc-ink);
+		}
+		& h1 {
+			font-size: 1.88em;
+			letter-spacing: -0.034em;
+			line-height: 1.25;
+			font-weight: 590;
+		}
+		& h2 {
+			font-size: 1.33em;
+			letter-spacing: -0.022em;
+		}
+		/* A document has a hidden marker before each block; a file doesn't. */
+		& > :is(h1, h2, h3, h4, h5, h6) {
+			margin-block-start: 1.5em;
+		}
+		& > :is(h1, h2, h3, h4, h5, h6) + :not([hidden]),
+		& > :is(h1, h2, h3, h4, h5, h6) + [data-markdown-documents-block] + :where(:not([hidden])) {
+			margin-block-start: 0.66em;
+		}
+		& > :first-child,
+		& > [data-markdown-documents-block]:first-child + * {
+			margin-block-start: 0;
+		}
+		& :is(ul, ol) li + li {
+			margin-block-start: 0.35em;
+		}
+		& blockquote {
+			padding-inline-start: 1.05em;
+			color: var(--dc-quiet);
+			border-inline-start: 3px solid light-dark(#dadada, #505050);
+			&::before {
+				content: none;
+			}
+		}
+		& strong {
+			font-weight: 580;
+		}
+		& :not(pre) > code {
+			background: var(--dc-hover);
+			padding: 2px 5px;
+			border-radius: 5px;
+			font: 400 0.9em / 1.45 var(--dc-code-font);
+		}
+		& :is(td, th) {
+			font: 400 0.93em / 1.5 var(--dc-sans);
+			padding: 8px 12px;
+			border-color: var(--dc-keyline);
+		}
+		& th {
+			font-weight: 540;
+			background: var(--dc-paper-fill);
+		}
+	}
+}
+div:is([data-markdown-documents-view], [data-markdown-documents-editing]) {
+	--semantic-typography-primary: 400 14px / 1.48 var(--dc-sans);
+	--semantic-dimension-size-icon: 16px;
+}
+/* A reader must grow with the content so the sticky bar follows long documents. */
+div[data-markdown-documents-view] {
+	flex: 1 0 auto;
+	/* Pi already restores the visible block after live edits; don't also
+	   let the browser compensate for the same change in block height. */
+	overflow-anchor: none;
+}
+[data-markdown-documents-editing] > [data-error-line] {
+	inline-size: calc(100% - 2 * var(--dc-view-inset));
+	max-inline-size: var(--dc-measure);
+	margin: 0 auto 12px;
+}
+/* CodeMirror lives in a shadow root. Style its host and the inherited tokens
+   it uses, not the cursor layers, selection or internal scroller. */
+[data-markdown-documents-editing] > [data-text-editor] {
+	/* Do not let a long source set the pane’s intrinsic height. */
+	block-size: 0;
+	flex-basis: 0px;
+	--semantic-typography-code-primary-font-family: var(--dc-code-font);
+	--semantic-typography-code-primary-font-size: var(--dc-code-size);
+	--semantic-typography-code-primary-line-height: 1.65;
+	inline-size: calc(100% - 2 * var(--dc-view-inset));
+	max-inline-size: var(--dc-measure);
+	margin: 16px auto;
+	padding: 8px;
+	border-radius: var(--dc-radius);
+	&:focus-within {
+		outline: 1px solid var(--dc-border);
+	}
+}
+:is([data-markdown-documents-view], [data-markdown-documents-editing])
+	> :is([data-markdown-documents-comment-form], [data-markdown-documents-comments]) {
+	font: 400 14px / 1.5 var(--dc-sans);
+	inline-size: calc(100% - 2 * var(--dc-view-inset));
+	max-inline-size: var(--dc-measure);
+	margin: 14px auto 0;
+	gap: 12px;
+	padding: 14px;
+	background: var(--dc-paper-fill);
+	border: 1px solid var(--dc-keyline);
+	border-radius: 14px;
+	overflow-wrap: anywhere;
+	& button:not([data-icon-button]) {
+		font: 490 13px / 1.4 var(--dc-sans);
+		padding: 6px 14px;
+		border-radius: var(--dc-key-radius);
+		min-block-size: max(var(--dc-view-target), var(--dc-unit));
+	}
+	& [data-markdown-documents-draft-remove] {
+		min-inline-size: var(--dc-view-target);
+		min-block-size: var(--dc-view-target);
+	}
+	& [data-markdown-documents-comment-text] {
+		font: 400 14px / 1.5 var(--dc-sans);
+		border-radius: var(--dc-radius);
+		min-block-size: 72px;
+		color: var(--dc-ink);
+		background: var(--dc-canvas);
+		padding: 10px 12px;
+		scroll-margin-block-start: 60px;
+		@media (pointer: coarse) {
+			font-size: var(--dc-input-size);
+		}
+	}
+	& [data-markdown-documents-quote],
+	& [data-markdown-documents-draft] > div > :is(p, span):first-child {
+		border-inline-start: 2px solid var(--dc-border);
+		font: 400 13px / 1.5 var(--dc-sans);
+		color: var(--dc-quiet);
+		padding-inline-start: 10px;
+	}
+	& [data-markdown-documents-draft] + li {
+		padding-block-start: 10px;
+		border-block-start: 1px solid var(--dc-keyline);
+	}
+}
+:is([data-markdown-documents-view], [data-markdown-documents-editing])
+	button:is(
+		[data-markdown-documents-comment],
+		[data-markdown-documents-done],
+		[data-markdown-documents-comment-add],
+		[data-markdown-documents-comments-send]
+	) {
+	background: var(--dc-action);
+	color: var(--dc-inverse);
+	box-shadow: none;
+	&:enabled:hover {
+		opacity: 0.85;
+	}
+}

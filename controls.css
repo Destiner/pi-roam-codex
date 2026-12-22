@@ -1,0 +1,419 @@
+/* Overlays share the active session picker's contrast and density. Keep behavior in Elanor. */
+:root {
+	--dc-layer: light-dark(#fff, #262626);
+	--dc-border: light-dark(#00000018, #ffffff1b);
+	--dc-line: light-dark(#00000010, #ffffff0f);
+	--dc-fill: light-dark(#00000008, #ffffff0d);
+	--dc-action: light-dark(#1e1e1e, #f4f4f4);
+	--dc-inverse: light-dark(#fff, #1b1b1b);
+	--dc-danger: light-dark(#bc3434, #ff8c88);
+	--dc-ring: light-dark(#2774c3, #80b5f4);
+	--dc-radius: 10px;
+	--dc-unit: 32px;
+	--dc-input-size: 13px;
+	--dc-key-radius: 99px;
+	--dc-press: light-dark(#00000017, #ffffff20);
+	--dc-list-hover: light-dark(#0000000d, #ffffff12);
+	--dc-float-shadow: 0 12px 38px light-dark(#00000015, #00000040), 0 2px 7px light-dark(#0000000c, #00000026);
+	--dc-modal-shadow: 0 16px 64px light-dark(#00000024, #00000059), 0 2px 10px light-dark(#0000000a, #00000030);
+}
+@media (prefers-contrast: more) {
+	:root {
+		--dc-line: light-dark(#00000040, #ffffff47);
+	}
+}
+/* Elanor identifies its generic popups with a CSS-module stem. Avoid the version hash. */
+:is([role="menu"], [class*="dropdown-module_popup__"], [class*="popover-module_popup__"]:not([data-dc-popup])) {
+	color: var(--dc-ink);
+	background: var(--dc-layer);
+	border: 1px solid var(--dc-border);
+	border-radius: calc(var(--dc-radius) + 5px);
+	box-shadow: var(--dc-float-shadow);
+	font: 400 13px / 1.4 var(--dc-sans);
+	--semantic-dimension-size-icon: 16px;
+}
+[role="menu"] {
+	padding: 5px;
+	min-inline-size: min(max(var(--anchor-width, 0px), 184px), var(--available-width));
+	gap: 0;
+	overscroll-behavior: contain;
+}
+[role="menu"] [role^="menuitem"],
+[class*="dropdown-list-module_item__"] {
+	color: var(--dc-ink);
+	font: 400 13px / 1.4 var(--dc-sans);
+	min-block-size: var(--dc-unit);
+	border-radius: calc(var(--dc-radius) - 1px);
+	padding: 5px 10px;
+	gap: 9px;
+	cursor: pointer;
+}
+[role="menu"] [role^="menuitem"] [class*="menu-module_label__"] {
+	padding: 0;
+	margin: 0;
+}
+[role="menu"] [role^="menuitem"] [class*="menu-module_icon__"] {
+	color: inherit;
+	opacity: 0.88;
+}
+[role="menu"] [role="separator"] {
+	width: auto;
+	align-self: stretch;
+	margin: 4px 5px;
+	border: 0;
+	background: var(--dc-line);
+	height: 1px;
+	flex: none;
+}
+[role="menu"] [data-coding-action="pi.coding.remove"] {
+	color: var(--dc-danger);
+}
+[role="menu"] [role^="menuitem"][data-highlighted],
+[class*="dropdown-list-module_item__"][data-highlighted] {
+	background: var(--dc-list-hover);
+}
+[role="menu"] [data-coding-action="pi.coding.remove"][data-highlighted] {
+	background: light-dark(#f442420d, #ff606014);
+}
+[role="menu"] [data-disabled] {
+	cursor: default;
+}
+[class*="dropdown-module_popup__"] {
+	min-inline-size: min(max(var(--anchor-width, 0px), 156px), var(--available-width));
+	padding: 4px;
+}
+[class*="dropdown-module_list__"] {
+	padding: 0;
+	gap: 0;
+}
+[class*="dropdown-list-module_item__"] svg {
+	inline-size: 15px;
+	block-size: 15px;
+}
+/* Tooltip.Popup is portalled. Elanor doesn't give the painted box a role;
+   leave the positioner, max size, word wrapping, delay and dismissal alone. */
+:is([role="tooltip"], [class*="tooltip-module_popup__"]) {
+	--semantic-typography-ui-secondary: 450 12px / 1.4 var(--dc-sans);
+	font: var(--semantic-typography-ui-secondary);
+	border: 1px solid var(--dc-border);
+	color: var(--dc-ink);
+	background: light-dark(#fff, #303030);
+	padding: 5px 9px;
+	border-radius: 9px;
+	box-shadow: 0 3px 12px light-dark(#00000014, #00000035);
+}
+/* Only change Elanor's small default corner. Explicit radii on pills,
+   segmented controls, grouped rows and the composer take precedence. */
+:is(
+		[data-hierarchy][data-density],
+		[data-icon-button],
+		[data-title-bar-home],
+		[data-coding-here],
+		[data-composer-figures] [data-figure],
+		[data-home-defaults-row],
+		[data-home-add-provider],
+		[data-home-providers] li > button,
+		[data-home-providers] [data-state="waiting"] button,
+		[data-home-radius] > div > button,
+		[data-subagents-row],
+		[data-subagents-archived-fold],
+		[data-providers-open],
+		[data-providers-verify],
+		[data-providers-no-model],
+		[data-things-make-name-open],
+		[class*="notice-module_trigger__"],
+		[class*="suggestions-module_item__"],
+		[class*="dropdown-control-module_clear__"]
+	) {
+	--semantic-dimension-radius-small: 8px;
+}
+[data-hierarchy="tertiary"][data-semantic="neutral"] {
+	--semantic-color-background-fill-ghost-hover: var(--dc-hover);
+	--semantic-color-background-fill-ghost-active: var(--dc-press);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--dc-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--dc-press);
+}
+/* Native neutral disclosure buttons otherwise inherit the blue link color. */
+:is(
+		[data-sign-ins-more],
+		[data-chrome-plugins-more],
+		[data-chrome-plugin-more-topics],
+		[data-backup-more],
+		[data-keys-show-all],
+		[data-keys-fold],
+		[data-subagents-archive-done]
+	)[data-semantic="neutral"] {
+	color: var(--dc-quiet);
+	&:enabled:hover {
+		color: var(--dc-ink);
+	}
+}
+[data-icon-button][data-hierarchy="tertiary"]::before {
+	max-inline-size: 100%;
+	max-block-size: 100%;
+}
+/* A second painted square stacks on top of the row's own hover. Keep
+   the native target and keyboard outline, brighten the glyph instead. */
+:is(
+		[data-command-menu] [data-command-more],
+		[data-coding-inbox-item] [data-coding-inbox-more],
+		[data-subagents-row] [data-icon-button],
+		li > [data-more] + [data-icon-button]
+	) {
+	&:is(:hover, :focus-visible, [data-popup-open]) {
+		color: var(--dc-ink);
+		--semantic-color-icon-secondary: var(--dc-ink);
+	}
+	&[data-hierarchy="tertiary"][data-semantic="neutral"]::before {
+		background: transparent;
+	}
+}
+/* The close, overflow and step buttons should not paint outside a bar or
+   leave a sharp inner square inside their rounded hit target. */
+:is(
+		[data-sheet-close],
+		[data-me-close],
+		[data-me-back],
+		[data-pane-group-menu],
+		[data-coding-add],
+		[data-html-widgets-older],
+		[data-html-widgets-newer]
+	)[data-icon-button]::before {
+	inline-size: min(100%, 32px);
+	block-size: min(100%, 32px);
+	border-radius: 9px;
+}
+:is([class*="modal-module_backdrop__"], [class*="search-dialog-module_backdrop__"]) {
+	background: light-dark(#12121225, #00000055);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+:is([class*="modal-module_popup__"], [class*="search-dialog-module_popup__"]) {
+	background: var(--dc-layer);
+	border: 1px solid var(--dc-border);
+	border-radius: calc(var(--dc-radius) + 9px);
+	box-shadow: var(--dc-modal-shadow);
+	color: var(--dc-ink);
+}
+[class*="modal-module_popup__"]:not([data-sheet-frame]) {
+	--semantic-color-background-canvas: var(--dc-layer);
+}
+[data-sheet-frame="modal"][role="dialog"] {
+	--sheet-gutter: clamp(16px, 4vw, 22px);
+	padding: var(--sheet-gutter);
+	gap: 16px;
+	--semantic-color-background-canvas: var(--dc-layer);
+	--semantic-color-border-secondary: var(--dc-line);
+}
+[class*="modal-module_title__"],
+[data-sheet-frame="drawer"] [class*="drawer-module_title__"] {
+	margin: 0;
+	font: 590 18px / 1.35 var(--dc-sans);
+	letter-spacing: -0.02em;
+}
+[class*="modal-module_description__"] {
+	margin: 0;
+	font: 400 13px / 1.5 var(--dc-sans);
+	color: var(--dc-quiet);
+}
+[class*="modal-module_actions__"] {
+	gap: 8px;
+	display: flex;
+	justify-content: flex-end;
+}
+[data-sheet-close] {
+	color: var(--dc-quiet);
+}
+[data-sheet-close] svg {
+	width: 16px;
+	height: 16px;
+}
+/* Style the painted field: Search uses a wrapper, Input and TextArea don't.
+   Token overrides keep Elanor's hover, focus, disabled and invalid states.
+   The rail, profile value and document editor have their own metrics. */
+:is(
+		input[class*="input-module_control__"],
+		textarea[class*="text-area-module_textarea__"],
+		[class*="search-module_root__"]
+	):not(
+		:where([data-coding-rename], [data-me-name-field], [data-markdown-documents-comment-text], [data-composer] *)
+	) {
+	--semantic-color-border-edge: var(--dc-border);
+	--semantic-color-background-fill-secondary: var(--dc-fill);
+	--semantic-color-background-fill-secondary-hover: var(--dc-hover);
+	--semantic-color-focus-ring: var(--dc-ring);
+	--semantic-color-focus-ring-negative: var(--dc-danger);
+	--semantic-dimension-size-icon: 16px;
+	--semantic-typography-ui-primary: 400 var(--dc-input-size) / 1.45 var(--dc-sans);
+	--semantic-typography-code-primary: 400 var(--dc-input-size) / 1.6 var(--dc-code-font);
+	color: var(--dc-ink);
+	min-block-size: calc(var(--dc-unit) + 2px);
+	border-radius: var(--dc-radius);
+	padding: 6px 10px;
+	&:where(textarea) {
+		padding-block: 8px;
+	}
+	&:is([data-ssh-private-key], [data-html-widgets-make] textarea) {
+		font: var(--semantic-typography-code-primary);
+	}
+	&:has(input:focus-visible),
+	&:focus-visible {
+		outline: 2px solid var(--dc-ring);
+		outline-offset: 1px;
+	}
+	&:is([data-invalid], [aria-invalid="true"], :has(input:is([aria-invalid="true"], [data-invalid]))) {
+		outline-color: var(--dc-danger);
+	}
+	@media (forced-colors: active) {
+		&:focus-within {
+			outline-color: Highlight;
+		}
+	}
+}
+:is(
+		[role="dialog"],
+		[data-preferences],
+		[data-coding-session-settings],
+		[data-sheet-frame],
+		[data-things-confirm-popover],
+		[class*="empty-state-module_actions__"],
+		[data-things-workspace-settings],
+		[data-things-thing-settings],
+		[data-providers-sign-in],
+		[data-transcript-failed],
+		[data-transcript-further],
+		[data-files-folder-spot],
+		[data-files-failed],
+		:where(div:has(> [data-files-retry], > [data-error-line] + [data-hierarchy="secondary"])),
+		[data-command-menu]
+	) {
+	& [data-hierarchy]:not([data-icon-button], [data-hierarchy="tertiary"], [data-composer] *) {
+		min-block-size: var(--dc-unit);
+		border-radius: var(--dc-key-radius);
+		font: 500 13px / 1.35 var(--dc-sans);
+		padding: 6px 14px;
+	}
+	& [data-hierarchy="primary"][data-semantic="neutral"]:not([data-icon-button]) {
+		color: var(--dc-inverse);
+		background: var(--dc-action);
+		box-shadow: none;
+	}
+	& [data-hierarchy="secondary"][data-semantic="neutral"]:not([data-icon-button]) {
+		background: transparent;
+		color: var(--dc-ink);
+		box-shadow: inset 0 0 0 1px var(--dc-border);
+	}
+	& [data-hierarchy="secondary"][data-semantic="neutral"]:not([data-icon-button]):enabled:hover {
+		background: var(--dc-list-hover);
+	}
+	& [data-hierarchy="primary"][data-semantic="neutral"]:not([data-icon-button]):enabled:hover {
+		opacity: 0.87;
+	}
+	& [data-hierarchy]:disabled {
+		opacity: 0.46;
+	}
+}
+[class*="checkbox-module_root__"][role="checkbox"] {
+	--semantic-dimension-size-x-small: 17px;
+	--semantic-dimension-radius-small: 5px;
+	--semantic-color-background-checkbox-selected: var(--dc-action);
+	--semantic-color-icon-checkbox-indicator: var(--dc-inverse);
+	--semantic-color-background-checkbox: var(--dc-fill);
+	--semantic-color-border-primary: var(--dc-quiet);
+}
+[class*="switch-module_root__"][role="switch"] {
+	--semantic-dimension-size-medium: 32px;
+	--semantic-dimension-size-x-small: 19px;
+	--semantic-dimension-space-padding-xx-small: 2px;
+	--semantic-color-background-switch: light-dark(#bcbcbc, #525252);
+	--semantic-color-background-switch-selected: var(--dc-action);
+	--semantic-color-background-switch-knob: white;
+}
+[class*="switch-module_root__"][role="switch"][data-checked] {
+	--semantic-color-background-switch-knob: var(--dc-inverse);
+}
+:is(
+		[class*="dropdown-trigger-module_trigger__"],
+		[role="switch"],
+		[role="checkbox"],
+		[data-hierarchy]:not([data-icon-button])
+	):focus-visible {
+	outline: 2px solid var(--dc-ring);
+	outline-offset: 2px;
+}
+
+/* Preserve the native status colors, actions, live regions and expansion. */
+[class*="notice-module_root__"] {
+	border-radius: 12px;
+	font: 400 13px / 1.5 var(--dc-sans);
+	--semantic-typography-ui-tertiary: 400 12px / 1.5 var(--dc-sans);
+}
+[class*="empty-state-module_root__"] {
+	--semantic-typography-heading-app-4: 550 18px / 1.35 var(--dc-sans);
+	--semantic-typography-heading-app-4-letter-spacing: -0.02em;
+	gap: 12px;
+	& [class*="empty-state-module_description__"] {
+		font: 400 14px / 1.5 var(--dc-sans);
+		color: var(--dc-quiet);
+	}
+}
+/* Field selectors have room for text. Ghost variants in the toolbar and rows
+   intentionally do not acquire an extra outlined box. */
+[class*="dropdown-trigger-module_trigger__"][data-variant="default"] {
+	--semantic-color-border-edge: var(--dc-border);
+	--semantic-color-background-fill-secondary: var(--dc-fill);
+	--semantic-color-background-fill-secondary-hover: var(--dc-hover);
+	--semantic-color-focus-ring-negative: var(--dc-danger);
+	border-radius: var(--dc-radius);
+	color: var(--dc-ink);
+	font: 400 13px / 1.4 var(--dc-sans);
+}
+[class*="dropdown-trigger-module_trigger__"][data-variant="ghost"]:not([data-composer] *) {
+	border-radius: var(--dc-radius);
+	font: 400 13px / 1.4 var(--dc-sans);
+}
+[class*="dropdown-trigger-module_trigger__"] [aria-hidden="true"] svg {
+	width: 15px;
+	height: 15px;
+}
+[class*="searchable-dropdown-module_popup__"] [class*="searchable-dropdown-module_list__"] {
+	padding: 0;
+	gap: 1px;
+}
+[data-providers-models] [data-providers-model] {
+	padding-inline: 9px;
+	min-height: var(--dc-unit);
+}
+[data-providers-models] [data-providers-search] {
+	border-radius: var(--dc-radius);
+	font: 400 var(--dc-input-size) / 1.4 var(--dc-sans);
+}
+[data-providers-models] [data-providers-check] svg {
+	inline-size: 15px;
+	block-size: 15px;
+}
+[role="menu"] [role^="menuitem"][data-disabled] {
+	opacity: var(--semantic-number-opacity-disabled);
+}
+@media (pointer: coarse) {
+	:root {
+		--dc-unit: 42px;
+		/* Size at the actual font rule, including more specific sheet rules.
+		   Smaller text fields can trigger a viewport zoom on iOS. */
+		--dc-input-size: 16px;
+	}
+	[data-sheet-frame] input[type="search"] {
+		font-size: var(--dc-input-size);
+	}
+}
+@media (forced-colors: active) {
+	:is([role="tooltip"], [class*="tooltip-module_popup__"]) {
+		border-color: CanvasText;
+		box-shadow: none;
+	}
+	[role="menu"] [data-highlighted],
+	[role="listbox"] [data-highlighted] {
+		outline: 1px solid Highlight;
+		outline-offset: -2px;
+	}
+}

@@ -1,0 +1,112 @@
+/* Style Pi's make step, retaining its destination, Back, name editor, real
+   model/folder pickers and every validation and permission message. */
+[data-sheet-frame="modal"]:has([data-coding-project-make]) {
+	inline-size: min(424px, 100%);
+}
+[data-sheet-frame="modal"]:has([data-coding-project-make]) [data-things-add-thing] {
+	min-height: 0;
+}
+[data-things-make-step]:has([data-coding-project-make]) {
+	--semantic-dimension-size-icon: 16px;
+	gap: 10px;
+}
+[data-things-make-step]:has([data-coding-project-make]) > :has([data-things-make-name], [data-things-make-name-open]) {
+	padding: 0;
+	min-height: 0;
+}
+[data-things-make-step]:has([data-coding-project-make])
+	> :has([data-things-make-name], [data-things-make-name-open])
+	> span:first-child {
+	display: none;
+}
+[data-things-make-step]:has([data-coding-project-make]) :is([data-things-make-name-open], [data-things-make-name]) {
+	align-items: center;
+	justify-content: space-between;
+	inline-size: 100%;
+	min-block-size: calc(var(--dc-unit) + 2px);
+	padding: 6px 10px;
+	border: 1px solid var(--dc-border);
+	border-radius: var(--dc-radius);
+	color: var(--dc-ink);
+	background: var(--dc-fill);
+	font: 400 13px / 1.4 var(--dc-sans);
+	box-shadow: none;
+}
+[data-things-make-step]:has([data-coding-project-make]) [data-things-make-name-open] :is(h2, [role="heading"]) {
+	font: inherit;
+	letter-spacing: normal;
+}
+[data-things-make-step]:has([data-coding-project-make]) [data-things-make-name-open] svg {
+	font: inherit;
+	color: var(--dc-quiet);
+	width: 15px;
+	height: 15px;
+}
+[data-things-make-step]:has([data-coding-project-make])
+	:is([data-things-make-name-open], [data-things-make-name]):focus-visible {
+	outline: 2px solid var(--dc-ring);
+	outline-offset: 1px;
+}
+[data-coding-project-make] [data-iconless] :is([data-sessions-location], [data-providers-picker], [role="combobox"]) {
+	font: 400 13px / 1.4 var(--dc-sans);
+	border-radius: 9px;
+}
+[data-coding-project-make]
+	[data-iconless]
+	:is([data-sessions-location], [data-providers-picker], [role="combobox"])
+	svg {
+	width: 15px;
+	height: 15px;
+}
+[data-coding-project-make] li:has([data-things-private-choice]) label {
+	padding-block: 10px;
+}
+[data-coding-project-make] ~ [data-form-state] {
+	background: var(--dc-layer);
+	border-block-start: 0;
+	padding-block: 8px;
+	gap: 8px;
+}
+[data-coding-project-make] ~ [data-form-state]:not([data-narrow]) {
+	margin-block-end: -8px;
+}
+[data-coding-project-make] ~ [data-form-state] [data-things-make-missing] {
+	font: 400 12px / 1.4 var(--dc-sans);
+}
+[data-dc-project-label] {
+	order: -1;
+	font: 450 13px / 1.5 var(--dc-sans);
+	margin-block-end: 4px;
+}
+[data-sheet-frame="modal"] [data-dc-cancel] {
+	border: 1px solid var(--dc-border);
+	background: transparent;
+	color: var(--dc-ink);
+	border-radius: var(--dc-key-radius);
+	min-block-size: var(--dc-unit);
+	padding: 5px 14px;
+	font: 500 13px / 1.35 var(--dc-sans);
+	cursor: pointer;
+}
+[data-sheet-frame="modal"] [data-dc-cancel]:hover {
+	background: var(--dc-list-hover);
+}
+[data-sheet-frame="modal"] [data-dc-cancel]:focus-visible {
+	outline: 2px solid var(--dc-ring);
+	outline-offset: 2px;
+}
+/* Keep the real button and the same accessible name as the visible caption. */
+[data-sheet-frame="modal"] [data-form-state] button[data-things-make-go][data-dc-create][aria-label] {
+	font-size: 0;
+	order: 1;
+}
+[data-sheet-frame="modal"] [data-dc-create]::after {
+	content: attr(aria-label);
+	font: 500 13px / 1.35 var(--dc-sans);
+}
+
+@media (pointer: coarse) {
+	[data-things-make-step]:has([data-coding-project-make]) [data-things-make-name] {
+		font-size: var(--dc-input-size);
+	}
+}

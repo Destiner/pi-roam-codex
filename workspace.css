@@ -1,0 +1,201 @@
+/* Quiet workspace. Use the existing tabs, focus/drag markers and safe areas. */
+:root {
+	--dc-tree-row: 30px;
+	--dc-band: 40px;
+	--dc-code-size: 13px;
+	--dc-code-font: ui-monospace, "SF Mono", Menlo, monospace;
+	--dc-selection: light-dark(#0000000d, #ffffff12);
+	--dc-keyline: light-dark(#00000019, #ffffff16);
+	--dc-muted: light-dark(#696969, #a8a8a8);
+	--dc-drop: light-dark(#345e91, #9ec3ed);
+	--dc-dim: light-dark(#666, #999);
+}
+
+/* Pi measures the minimum band to decide whether all top groups can share
+   the window title row. Keep that measurement and the two clearances intact,
+   including a shorter native title row and enlarged text. */
+[data-pane-layout][data-form="split"] > div {
+	--dc-band-size: max(
+		var(--dc-band),
+		calc(var(--semantic-dimension-size-large) - var(--semantic-dimension-space-padding-x-small))
+	);
+	--tab-height: var(--dc-band-size);
+}
+[data-pane-layout][data-form="split"] > [data-title-row] {
+	--tab-height: max(
+		calc(var(--semantic-dimension-size-large) - var(--semantic-dimension-space-padding-x-small)),
+		min(var(--dc-band-size), var(--title-row-block-size, 40px))
+	);
+}
+[data-connection],
+[data-plugins-chip] {
+	font: 500 12px / 1.5 var(--dc-sans);
+	gap: 5px;
+}
+[data-connection] svg,
+[data-plugins-chip] svg {
+	width: 16px;
+	height: 16px;
+}
+
+[data-pane-layout] [data-pane-group] > [data-pane-tabs] {
+	--tab-edge: transparent;
+	background: var(--dc-canvas);
+	align-items: center;
+	min-height: var(--tab-height);
+	padding-left: calc(5px + var(--band-clear-left, 0px));
+	padding-right: calc(5px + var(--band-clear-right, 0px));
+	gap: 0;
+	color: var(--dc-muted);
+	--semantic-dimension-size-icon: 16px;
+}
+[data-pane-tabs] [data-pane-tab] {
+	min-inline-size: 56px;
+	block-size: calc(var(--tab-height) - 9px);
+	margin-inline: 1px;
+	gap: 0;
+	border-radius: 9px;
+	color: var(--dc-quiet);
+	align-self: center;
+}
+[data-pane-tabs] [data-pane-tab]::before {
+	border: 0;
+}
+[data-pane-tabs][data-pane-solo] [data-pane-tab][data-active] {
+	background: transparent;
+	color: var(--dc-ink);
+	margin-inline: 0;
+	max-inline-size: 100%;
+}
+[data-coding-app] [data-coding-title] {
+	font: 500 13px / 1.4 var(--dc-sans);
+}
+[data-pane-tabs] [data-pane-tab] [role="tab"] {
+	gap: 6px;
+	padding-inline: 10px 2px;
+	height: 100%;
+	color: inherit;
+	overflow: hidden;
+}
+[data-pane-tabs] [data-pane-tab] [role="tab"]:last-child {
+	padding-inline-end: 10px;
+}
+[data-pane-tabs] [role="tab"] svg {
+	color: inherit;
+	width: 16px;
+	height: 16px;
+}
+[data-pane-tabs] [data-pane-tab] [data-pane-title] {
+	font: 450 13px / 1.4 var(--dc-sans);
+}
+[data-pane-tabs] [data-pane-tab][data-active] [data-pane-title] {
+	font-weight: 510;
+}
+[data-pane-tabs] [data-pane-tab][data-pane-pending] [data-pane-title] {
+	font-style: italic;
+}
+[data-pane-tabs]:not([data-pane-solo]) [data-pane-tab][data-active] {
+	background: var(--dc-selection);
+	color: var(--dc-ink);
+}
+[data-pane-tabs]:not([data-focused], [data-pane-solo]) [data-pane-tab][data-active] {
+	background: var(--dc-fill);
+	color: var(--dc-muted);
+}
+[data-pane-tabs] [data-pane-tab]:not([data-active]):hover {
+	background: var(--dc-fill);
+	color: var(--dc-ink);
+}
+[data-pane-tabs] [data-pane-tab] [data-pane-close] {
+	width: 22px;
+	height: 22px;
+	color: var(--dc-quiet);
+	margin: 0;
+}
+[data-pane-tabs] [data-pane-close] > svg {
+	width: 14px;
+	height: 14px;
+}
+[data-pane-tabs] [data-pane-tab] [data-pane-close]::before {
+	inset: 0;
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	background: transparent;
+}
+[data-pane-tabs] [data-pane-tab] [data-pane-close]:hover {
+	color: var(--dc-ink);
+}
+[data-pane-tabs] :is([data-pane-group-menu], [data-coding-add]) {
+	color: var(--dc-muted);
+	width: 28px;
+	height: 28px;
+}
+[data-pane-tabs] [data-pane-group-end] {
+	margin-inline-start: 2px;
+}
+[data-pane-tabs] :is([data-pane-group-menu], [data-coding-add]) svg {
+	width: 17px;
+	height: 17px;
+}
+[data-pane-tabs] :is([data-pane-group-menu], [data-coding-add]):hover {
+	color: var(--dc-ink);
+}
+[data-pane-tabs] :is([data-pane-group-menu], [data-coding-add])::before {
+	border-radius: 9px;
+}
+[data-pane-group] [data-pane-header] {
+	border-color: var(--dc-keyline);
+}
+:is([data-pane-layout] [data-pane-divider], [data-terminals-splitter]) {
+	background: var(--dc-keyline);
+}
+:is([data-pane-layout] [data-pane-divider], [data-terminals-splitter]):hover {
+	background: var(--dc-dim);
+}
+:is([data-pane-layout] [data-pane-divider], [data-terminals-splitter]):focus-visible {
+	background: var(--dc-ring);
+	box-shadow: 0 0 0 1px var(--dc-ring);
+}
+[data-pane-body] > [data-drop] {
+	background: light-dark(#5798e51f, #a2cfff13);
+	border: 1px solid var(--dc-drop);
+	border-radius: 13px;
+}
+[data-pane-ghost] {
+	border: 1px solid var(--dc-border);
+	background: var(--dc-layer);
+	font: 450 13px / 1.5 var(--dc-sans);
+	border-radius: 9px;
+	box-shadow: var(--dc-float-shadow);
+}
+/* Keep the warning, failure and reconnect colors live. The chrome still
+   owns draggable areas, traffic lights, safe areas and status announcements. */
+[data-title-bar]:not([data-top-bar="phone"]) [data-title-bar-slot] {
+	font: 450 13px / 1.4 var(--dc-sans);
+	--semantic-dimension-size-icon: 16px;
+}
+[data-title-bar] [data-title-bar-slot] [data-icon-button]::before {
+	border-radius: 9px;
+}
+[data-coding-session-header] {
+	font-family: var(--dc-sans);
+}
+@media (pointer: coarse) {
+	[data-pane-layout][data-form="split"] > div {
+		--dc-band-size: 48px;
+	}
+	[data-pane-tabs] :is([data-pane-close], [data-pane-group-menu], [data-coding-add])[data-icon-button] {
+		min-height: 34px;
+		min-width: 34px;
+	}
+}
+@media (forced-colors: active) {
+	[data-pane-group] [data-pane-tabs] [data-pane-tab][data-active] {
+		outline: 1px solid Highlight;
+		outline-offset: -1px;
+	}
+	[data-pane-layout] [data-pane-divider] {
+		background: CanvasText;
+	}
+}

@@ -1,0 +1,122 @@
+/* Quiet. One inset inside the pane; never apply it to the widget frame or a
+   custom viewer. Leave the host scroller and Pi's mounted/hidden tabs alone. */
+:root {
+	--dc-view-inset: min(7vw, 24px);
+	--dc-view-target: 30px;
+}
+[data-files-pane-file] [data-files-file] > [role="alert"],
+[data-files-pane-file] :is([data-files-status="loading"], [data-files-status="failed"]) > :first-child {
+	font: 400 13px / 1.5 var(--dc-sans);
+	padding: 12px var(--dc-view-inset);
+	overflow-wrap: anywhere;
+}
+/* Only the active, loaded media element gets the centered layout. A very
+   tall picture still starts at the top and can be scrolled end to end. */
+[data-files-file]
+	[data-files-status="shown"]:has(
+		> div:not([hidden]) > :is([data-files-picture-open], [data-files-audio], [data-files-video])
+	) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: safe center;
+	padding: var(--dc-view-inset);
+}
+[data-files-file] [data-files-picture-open] {
+	margin-inline: auto;
+	border-radius: 12px;
+	& [data-files-image] {
+		border-radius: inherit;
+	}
+	&:focus-visible {
+		outline: 2px solid var(--dc-ring);
+		outline-offset: 3px;
+	}
+}
+[data-files-file] [data-files-audio] {
+	max-inline-size: 520px;
+	margin-inline: auto;
+}
+[data-files-viewer=""] button[data-icon-button] {
+	border-radius: 50%;
+}
+[data-files-pane-file] [data-files-foot] button {
+	border-radius: 8px;
+	min-block-size: var(--dc-view-target);
+	& svg {
+		inline-size: 16px;
+		block-size: 16px;
+	}
+}
+[data-files-pane-file] [data-files-foot] [data-files-viewers] {
+	flex-shrink: 1;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+[data-coding-view]:has(
+		> :is([data-markdown-documents-view], [data-markdown-documents-editing], [data-html-widgets-view])
+	) {
+	padding: 0;
+}
+div:is([data-markdown-documents-view], [data-markdown-documents-editing], [data-html-widgets-view]) {
+	gap: 0;
+	/* The first child is Pi's bar, sticky for the reader and editor. */
+	& > div:first-child:not(:empty) {
+		flex: none;
+		min-block-size: max(var(--dc-band), calc(var(--dc-view-target) + 9px));
+		gap: 4px;
+		padding: 4px 9px;
+		background: var(--dc-canvas);
+		border-block-end: 1px solid var(--dc-keyline);
+		font: 450 13px / 1.4 var(--dc-sans);
+		--semantic-dimension-size-icon: 16px;
+	}
+	& > div:first-child button[data-hierarchy] {
+		min-block-size: var(--dc-view-target);
+		padding: 5px 12px;
+		font: 470 13px / 1.4 var(--dc-sans);
+		border-radius: var(--dc-key-radius);
+	}
+	& > div:first-child button[data-hierarchy="tertiary"]:not([data-markdown-documents-comment]) {
+		color: var(--dc-quiet);
+		--semantic-color-background-fill-ghost-hover: var(--dc-hover);
+		&:enabled:hover {
+			color: var(--dc-ink);
+		}
+	}
+	& > div:first-child button:focus-visible {
+		outline: 2px solid var(--dc-ring);
+		outline-offset: 1px;
+	}
+}
+/* Keep the native full/short labels, error count, and iframe dimensions.
+   The errors label inherits its semantic negative color from Pi. */
+[data-html-widgets-view] {
+	& [data-html-widgets-version] {
+		font: 460 13px / 1.4 var(--dc-sans);
+		color: var(--dc-ink);
+		font-variant-numeric: tabular-nums;
+	}
+	& > div:first-child button:is([data-html-widgets-older], [data-html-widgets-newer]) {
+		min-inline-size: var(--dc-view-target);
+		inline-size: var(--dc-view-target);
+		border-radius: 9px;
+		padding: 0;
+		& svg {
+			inline-size: 16px;
+			block-size: 16px;
+		}
+	}
+	& [data-html-widgets-errors] {
+		margin-inline-start: auto;
+		font: 450 12px / 1.4 var(--dc-sans);
+	}
+}
+@media (width < 48rem), (pointer: coarse) {
+	:root {
+		--dc-view-target: 44px;
+	}
+	[data-files-pane-file] [data-files-foot] :is([data-files-download], [data-files-file-menu-button]) {
+		min-inline-size: var(--dc-view-target);
+	}
+}

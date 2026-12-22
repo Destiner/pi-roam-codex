@@ -1,0 +1,178 @@
+/* Waiting and History use Pi's own tabs. The count is scoped to the page,
+   never the rail. Keep request decisions and their semantic colors native. */
+[data-coding-inbox] {
+	--semantic-typography-ui-primary: 400 14px / 1.42 var(--dc-sans);
+	--semantic-typography-ui-secondary: 400 13px / 1.44 var(--dc-sans);
+	--semantic-typography-ui-tertiary: 400 12px / 1.4 var(--dc-sans);
+	--semantic-color-text-secondary: var(--dc-pf-sub);
+	--semantic-color-border-secondary: var(--dc-pf-separator);
+	--semantic-dimension-size-icon: 16px;
+	color: var(--dc-ink);
+	& > div:has(> [data-things-head]) {
+		gap: 0;
+	}
+	& h3:has(> [role="tablist"]) {
+		padding: 0;
+		margin: 17px 0 12px;
+	}
+	& [role="tablist"] {
+		display: inline-flex;
+		font: 500 13px / 1.4 var(--dc-sans);
+		background: var(--dc-pf-soft);
+		color: var(--dc-pf-sub);
+		border-radius: 11px;
+		padding: 3px;
+		margin: 0;
+		gap: 0;
+		align-items: stretch;
+		border: 0;
+		max-inline-size: 100%;
+		& [role="tab"] {
+			font: inherit;
+			color: inherit;
+			padding: 5px 12px;
+			min-block-size: 29px;
+			min-inline-size: 0;
+			white-space: normal;
+			border-radius: 8px;
+			outline-offset: -2px;
+		}
+		& [role="tab"][aria-selected="true"] {
+			background: light-dark(#fff, #393939);
+			box-shadow: 0 1px 4px #0002;
+			color: var(--dc-ink);
+		}
+		& [role="tab"]:focus-visible {
+			outline: 2px solid var(--dc-ring);
+		}
+		& > [role="presentation"] {
+			opacity: 0;
+		}
+	}
+	& [data-coding-inbox-count] {
+		font: 510 11px / 1 var(--dc-sans);
+		min-inline-size: 17px;
+		min-block-size: 17px;
+		background: var(--dc-pf-soft);
+		color: var(--dc-ink);
+		display: inline-grid;
+		place-items: center;
+		padding-inline: 4px;
+		border-radius: 20px;
+	}
+}
+/* The open button's pseudo-element covers the item. Keep it static,
+   and keep the timestamp, menu hit area and Undo focus behavior native. */
+[data-coding-inbox-list] [data-coding-inbox-item] {
+	padding: var(--dc-row-inset);
+	border: 0;
+	&:first-child {
+		border-start-start-radius: var(--dc-pref-r);
+		border-start-end-radius: var(--dc-pref-r);
+	}
+	&:last-child {
+		border-end-start-radius: var(--dc-pref-r);
+		border-end-end-radius: var(--dc-pref-r);
+	}
+	& > div:has(> [data-coding-inbox-row]) {
+		gap: 9px;
+	}
+	&:has([data-coding-inbox-row][aria-current="true"]) {
+		background: light-dark(#0000000e, #ffffff10);
+	}
+	& [data-coding-inbox-row] {
+		font: var(--semantic-typography-ui-primary);
+		gap: 3px;
+		background: none;
+		color: var(--dc-ink);
+		box-shadow: none;
+	}
+	& [data-coding-inbox-row]::after {
+		border-radius: var(--dc-pref-r);
+	}
+	& [data-coding-inbox-row]:focus-visible::after {
+		outline: 2px solid var(--dc-ring);
+		outline-offset: -2px;
+	}
+	& [data-coding-inbox-row] > span:first-child {
+		font: 490 14px / 1.45 var(--dc-sans);
+	}
+	& [data-coding-inbox-reason] {
+		font: 400 13px / 1.46 var(--dc-sans);
+		color: var(--dc-pf-sub);
+	}
+	& :is([data-coding-inbox-workspace], time) {
+		font: 400 12px / 1.4 var(--dc-sans);
+		color: var(--dc-pf-sub);
+	}
+	& [data-coding-inbox-more] svg {
+		inline-size: 16px;
+		block-size: 16px;
+	}
+}
+:is([data-coding-inbox], [data-coding-inbox-detail]) [data-coding-inbox-title] {
+	font: 500 13px / 1.4 var(--dc-sans);
+}
+:is([data-coding-inbox], [data-coding-inbox-detail]) [data-coding-inbox-icon] {
+	inline-size: 27px;
+	block-size: 27px;
+	background: var(--dc-pf-soft);
+	border-radius: 8px;
+	align-items: center;
+	justify-content: center;
+	color: var(--dc-ink);
+	& svg {
+		inline-size: 16px;
+		block-size: 16px;
+	}
+}
+[data-coding-inbox-detail] [data-coding-inbox-subtitle] {
+	font: 400 13px / 1.45 var(--dc-sans);
+	color: var(--dc-pf-sub);
+}
+/* Apply the same summary type in a split pane and in a phone's request drawer. */
+[data-coding-inbox-detail] {
+	--semantic-typography-primary: 400 14px / 1.5 var(--dc-sans);
+	--semantic-typography-ui-secondary: 400 13px / 1.48 var(--dc-sans);
+	& > header h2 {
+		font: 530 16px / 1.44 var(--dc-sans);
+		letter-spacing: -0.01em;
+	}
+}
+/* Browsing details on desktop uses the split pane instead of a dialog. */
+[data-request-pane]:has([data-coding-inbox-detail]) {
+	--semantic-typography-ui-primary: 400 14px / 1.45 var(--dc-sans);
+	--semantic-typography-ui-secondary: 400 13px / 1.48 var(--dc-sans);
+	--semantic-typography-ui-tertiary: 400 12px / 1.45 var(--dc-sans);
+	font: var(--semantic-typography-ui-primary);
+	color: var(--dc-ink);
+	& > :first-child > h3 {
+		font: 550 18px / 1.4 var(--dc-sans);
+		letter-spacing: -0.015em;
+	}
+	& [data-sheet-close] svg {
+		width: 16px;
+		height: 16px;
+	}
+	& [data-coding-inbox-detail] [data-hierarchy]:not([data-icon-button], [data-hierarchy="tertiary"]) {
+		font: 500 13px / 1.4 var(--dc-sans);
+		border-radius: var(--dc-key-radius);
+		min-block-size: var(--dc-unit);
+		padding: 6px 14px;
+	}
+}
+@media (width < 48rem), (pointer: coarse) {
+	[data-coding-inbox] [role="tablist"] [role="tab"] {
+		min-block-size: 44px;
+		padding-inline: 10px;
+	}
+}
+@media (forced-colors: active) {
+	[data-coding-inbox] [role="tablist"] [role="tab"][aria-selected="true"] {
+		text-decoration: underline;
+	}
+	[data-coding-inbox-list] [data-coding-inbox-item]:has([aria-current="true"]) {
+		outline: 1px solid Highlight;
+		outline-offset: -1px;
+	}
+}
