@@ -1,3 +1,7 @@
+## Unreleased
+
+- Moved desktop account access to the sidebar avatar menu and placed plugin and connection notices above the account row. Phone navigation is unchanged.
+
 ## [0.1.0]
 
 A reversible web theme for Pi Roam 1.10.

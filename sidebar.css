@@ -381,6 +381,59 @@
 	color: var(--dc-ink);
 }
 
+/* Status belongs above the fixed account row, outside the scrolling list.
+   Pi keeps an empty, visually hidden connection output for announcements. */
+[data-coding-sidebar] > :has(> [data-dc-rail-status]) {
+	gap: 0;
+	/* biome-ignore lint/correctness/noUnknownProperty: Follow the order of the two footer rows. */
+	reading-flow: flex-visual;
+}
+[data-dc-rail-status] {
+	order: -1;
+	flex: none;
+	min-inline-size: 0;
+	padding-inline: 8px;
+	& [data-dc-indicator] {
+		display: flex;
+		min-inline-size: 0;
+	}
+	& :is([data-plugins-link], [data-connection]) {
+		box-sizing: border-box;
+		justify-content: flex-start;
+		inline-size: 100%;
+		max-inline-size: 100%;
+		min-inline-size: 0;
+		min-block-size: 32px;
+		padding: 4px 8px;
+		border-radius: 9px;
+	}
+	& [data-plugins-link]:focus-visible {
+		outline-offset: -2px;
+	}
+	& :is([data-connection], [data-plugins-chip]) {
+		font: 450 13px / 1.4 var(--dc-sans);
+		gap: 8px;
+	}
+	& output > span {
+		color: var(--dc-rail-text);
+	}
+}
+[data-coding-sidebar][data-collapsed] [data-dc-rail-status] {
+	/* Below the flexible spacer, above the gear and avatar. */
+	order: 1;
+	align-self: center;
+	padding: 0;
+	inline-size: 32px;
+	& :is([data-plugins-link], [data-connection]) {
+		justify-content: center;
+	}
+	& output > span {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		clip-path: inset(50%);
+	}
+}
 [data-coding-sidebar] [data-coding-rail-foot] > [data-coding-pi-settings] {
 	color: var(--dc-rail-muted);
 }

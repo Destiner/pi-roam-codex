@@ -17,6 +17,7 @@ import {
 	KeyboardArrowDownIcon,
 	LayersIcon,
 	Menu,
+	PersonIcon,
 	SettingsIcon,
 	useLinkHref,
 	useLinks,
@@ -25,9 +26,12 @@ import {
 	useNarrowViewport,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
+import { messages as chromeMessages, MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
 import type { RailModel, RailRow } from "@earendil-works/pi-roam/v1/web/coding";
+import { useModalRouteHref } from "@earendil-works/pi-roam/v1/web/kit";
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
+import { RailStatus } from "./chrome.tsx";
 import { Hint } from "./hint.tsx";
 
 const session = '[data-coding-item-of="session"]';
@@ -123,6 +127,8 @@ export function SidebarHeader({ model }: { model: RailModel }) {
 function DesktopHeader({ model }: { model: RailModel }) {
 	const { t } = useMessages(messages);
 	const me = useMe();
+	const { t: chrome } = useMessages(chromeMessages);
+	const modalHref = useModalRouteHref();
 	const href = useLinkHref();
 	const { head, view } = useSidebar();
 	const root = model.source.useFacts(model.root);
@@ -141,6 +147,11 @@ function DesktopHeader({ model }: { model: RailModel }) {
 			<Menu.Portal>
 				<Menu.Positioner align="start" sideOffset={4}>
 					<Menu.Popup data-dc-rail-menu="">
+						{name !== undefined && (
+							<Menu.LinkItem closeOnClick href={modalHref(MeModalRoute)} icon={<PersonIcon />}>
+								{chrome("me")}
+							</Menu.LinkItem>
+						)}
 						<Menu.LinkItem closeOnClick href={href(homePath([]))} icon={<HomeIcon />}>
 							{t("home")}
 						</Menu.LinkItem>
@@ -247,6 +258,7 @@ function DesktopHeader({ model }: { model: RailModel }) {
 					</span>,
 					view.compactNew,
 				)}
+			{view?.foot?.parentElement && createPortal(<RailStatus />, view.foot.parentElement)}
 			{view?.foot &&
 				me?.kind === "person" &&
 				createPortal(
