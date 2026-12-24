@@ -122,6 +122,63 @@
 [data-files-foot] [data-files-facts] {
 	font: inherit;
 }
+/* Review threads share the transcript's attribution and type. Keep the
+   file card's controls, resolved state, and disclosure on the whole thread. */
+[data-vcs-thread] {
+	border-radius: 14px;
+	background: var(--dc-fill);
+	grid-template-columns: auto fit-content(36%) minmax(0, 1fr) auto;
+	grid-template-rows: minmax(40px, auto);
+	&::after,
+	& [data-author] {
+		border-color: var(--dc-border);
+	}
+	& > span[aria-hidden="true"]:first-child,
+	& [data-author] > header > span:first-child svg {
+		inline-size: 16px;
+		block-size: 16px;
+	}
+	& > span[id],
+	& [data-author] > header > p:first-of-type {
+		color: var(--dc-quiet);
+		font: var(--semantic-typography-ui-label);
+	}
+	& > span[id],
+	& > span[id] + span {
+		align-self: center;
+		margin-block: 6px;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	& > span[id] + span {
+		font: var(--semantic-typography-ui-tertiary);
+	}
+	& [data-author] > header {
+		gap: 6px;
+		& > p + p {
+			flex: none;
+			max-inline-size: 45%;
+		}
+	}
+	& [data-vcs-comment] [data-text-context="prose"] {
+		--semantic-typography-primary: var(--dc-body);
+	}
+	/* Move the path, time and state below the author before four actions
+	   can squeeze the name out. Keep the rule, media and toggle in order. */
+	@container (inline-size < 26rem) {
+		& > span[id] {
+			grid-column: 2 / 4;
+		}
+		& > span[id] + span {
+			grid-area: 2 / 2 / 3 / -1;
+			margin: 0 0 8px;
+		}
+		& > div:has(> [data-vcs-reply]) ~ * {
+			grid-row: auto;
+		}
+	}
+}
+
 /* Pi sizes the terminal from its available space. Leave its cell metrics,
    ANSI palette, hidden input and the user's list-width property to Pi. */
 [data-terminals-pane]:not([data-narrow]) {

@@ -2,6 +2,7 @@
 
 - Gave incoming messages a softer rounded background, more room for text and a sender line that wraps without hiding failed or stopped outcomes.
 - Matched the first outgoing message and loading placeholder to the loaded conversation, including in narrow panes.
+- Matched the sender and text styling in code review threads. Long names, paths and timestamps no longer compete with the action buttons in narrow panes.
 - Aligned the desktop sidebar header, Search and compact expand button with the workspace tabs.
 - Matched Back links and secondary actions across settings, sharing, Inbox and plugin pages.
 - Muted routine plugin changes and updates without hiding warnings. Redrew nine Rounded icons, including the plugin change indicator.
