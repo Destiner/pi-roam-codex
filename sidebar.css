@@ -35,25 +35,40 @@
 	gap: 15px;
 	padding-block-end: 14px;
 }
+/* A free browser row normally adds space for Pi's shorter tabs. Match
+   their actual top edge instead, never shrinking the host's drag spacer. */
+[data-coding-app="desktop"]:has([data-title-row="up"]) {
+	--dc-rail-clearance: calc(var(--app-title-row) - var(--dc-tab-height));
+}
+[data-coding-app="desktop"]:has([data-title-row="down"]) {
+	--dc-rail-clearance: var(--app-title-row);
+}
+[data-coding-sidebar][data-row-free]:has([data-dc-rail-head]) {
+	& > [data-coding-title-row] {
+		block-size: max(var(--title-row-block-size, 0px), var(--dc-rail-clearance, 0px));
+	}
+	& > div:has([data-coding-rail-scroll]) {
+		padding-block-start: 0;
+	}
+}
 [data-coding-sidebar] [data-coding-rail-actions]:has([data-dc-rail-head]) {
 	position: sticky;
 	inset-block-start: 0;
 	background: var(--dc-rail-bg);
 	z-index: 3;
 	gap: 0;
-	padding-block-start: 8px;
 }
-[data-coding-sidebar] [data-coding-rail-scroll] {
-	scroll-padding-block-start: 120px;
+[data-coding-sidebar] [data-coding-rail-scroll]:has([data-dc-rail-head]) {
+	scroll-padding-block-start: calc(var(--dc-tab-height) + 2 * var(--dc-row) + 20px);
 }
 [data-dc-rail-head] {
 	display: flex;
 	align-items: center;
 	gap: 3px;
 	order: -1;
-	min-block-size: 34px;
+	min-block-size: var(--dc-tab-height);
 	padding-inline-start: 2px;
-	margin-block-end: 10px;
+	margin-block-end: 12px;
 }
 [data-coding-rail-actions]:has([data-command-menu-button]) > [data-dc-rail-head] {
 	padding-inline-end: 34px;
@@ -122,7 +137,7 @@
 /* Keep the real command button: it captures the active pane on pointer-down. */
 [data-coding-rail-actions]:has([data-dc-rail-head]) > [data-command-menu-button] {
 	position: absolute;
-	inset-block-start: 10px;
+	inset-block-start: calc((var(--dc-tab-height) - var(--dc-row)) / 2);
 	inset-inline-end: 0;
 	min-inline-size: 0;
 	inline-size: 31px;
@@ -515,7 +530,7 @@
 	reading-flow: flex-visual;
 	& > [data-coding-title-row] {
 		order: -2;
-		margin-block-end: 10px;
+		margin-block-end: calc((var(--dc-tab-height) - var(--semantic-dimension-size-small)) / 2);
 	}
 	& > :has(> [data-coding-rail-foot]),
 	& [data-coding-rail-foot] {

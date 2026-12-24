@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Aligned the desktop sidebar header, Search and compact expand button with the workspace tabs.
 - Matched Back links and secondary actions across settings, sharing, Inbox and plugin pages.
 - Muted routine plugin changes and updates without hiding warnings. Redrew nine Rounded icons, including the plugin change indicator.
 - Unified request cards, Review dialogs, Inbox decisions and confirmations, including the phone drawers.

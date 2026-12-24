@@ -13,19 +13,20 @@
 
 /* Pi measures the minimum band to decide whether all top groups can share
    the window title row. Keep that measurement and the two clearances intact,
-   including a shorter native title row and enlarged text. */
+   including a shorter native title row and enlarged text. Resolve the same
+   height above the sidebar before Pi adjusts its local title-row inset. */
+[data-coding-app="desktop"],
 [data-pane-layout][data-form="split"] > div {
-	--dc-band-size: max(
-		var(--dc-band),
-		calc(var(--semantic-dimension-size-large) - var(--semantic-dimension-space-padding-x-small))
-	);
-	--tab-height: var(--dc-band-size);
+	--dc-band-min: calc(var(--semantic-dimension-size-large) - var(--semantic-dimension-space-padding-x-small));
+	--dc-band-size: max(var(--dc-band), var(--dc-band-min));
+	--dc-tab-height: var(--dc-band-size);
 }
+[data-coding-app="desktop"]:has([data-pane-layout][data-form="split"] > [data-title-row]),
 [data-pane-layout][data-form="split"] > [data-title-row] {
-	--tab-height: max(
-		calc(var(--semantic-dimension-size-large) - var(--semantic-dimension-space-padding-x-small)),
-		min(var(--dc-band-size), var(--title-row-block-size, 40px))
-	);
+	--dc-tab-height: max(var(--dc-band-min), min(var(--dc-band-size), var(--title-row-block-size, 40px)));
+}
+[data-pane-layout][data-form="split"] > div {
+	--tab-height: var(--dc-tab-height);
 }
 [data-connection],
 [data-plugins-chip] {
@@ -187,6 +188,7 @@
 	font-family: var(--dc-sans);
 }
 @media (pointer: coarse) {
+	[data-coding-app="desktop"],
 	[data-pane-layout][data-form="split"] > div {
 		--dc-band-size: 48px;
 	}
