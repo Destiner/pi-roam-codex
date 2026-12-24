@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Desktop side panes keep a rounded selected tab even when only one view is open. Tabs share space as the pane narrows, with Close at the end of each tab and Add just after the strip.
 - Queued and steered messages now show uploaded image previews above the caption, just like sent messages. Other files keep their chips.
 - The desktop Chat tab now shows the session name and opens its available Pi actions. The sidebar keeps Collapse, Things and Search together. Collapsing it no longer repeats the session title in the window bar.
 - Live and completed activity now expands in the conversation. The 32px rows have an 8px indent and no guides. Selecting a step opens just its details in the inspector or phone sheet.

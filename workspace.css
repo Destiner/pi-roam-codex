@@ -40,14 +40,19 @@
 
 [data-pane-layout] [data-pane-group] > [data-pane-tabs] {
 	--tab-edge: transparent;
+	--dc-band-inset: 5px;
+	--dc-tab-active: var(--dc-selection);
 	background: var(--dc-canvas);
 	align-items: center;
 	min-height: var(--tab-height);
-	padding-left: calc(5px + var(--band-clear-left, 0px));
-	padding-right: calc(5px + var(--band-clear-right, 0px));
+	padding-left: calc(var(--dc-band-inset) + var(--band-clear-left, 0px));
+	padding-right: calc(var(--dc-band-inset) + var(--band-clear-right, 0px));
 	gap: 0;
 	color: var(--dc-muted);
 	--semantic-dimension-size-icon: var(--dc-icon);
+	&:not([data-focused]) {
+		--dc-tab-active: var(--dc-fill);
+	}
 }
 [data-pane-tabs] [data-pane-tab] {
 	min-inline-size: 56px;
@@ -95,11 +100,10 @@
 	font-style: italic;
 }
 [data-pane-tabs]:not([data-pane-solo]) [data-pane-tab][data-active] {
-	background: var(--dc-selection);
+	background: var(--dc-tab-active);
 	color: var(--dc-ink);
 }
 [data-pane-tabs]:not([data-focused], [data-pane-solo]) [data-pane-tab][data-active] {
-	background: var(--dc-fill);
 	color: var(--dc-muted);
 }
 [data-pane-tabs] [data-pane-tab]:not([data-active]):hover {
@@ -144,14 +148,56 @@
 [data-pane-tabs] :is([data-pane-group-menu], [data-coding-add])::before {
 	border-radius: var(--dc-radius-row);
 }
-/* A permanent Chat tab doubles as the session title. The native tab stays
-   the hit target; the adjacent chevron is an independent menu button. */
 [data-coding-area] > [data-pane-layout][data-form="split"] [data-pane-group] > [data-pane-tabs] {
 	--tab-edge: var(--dc-line);
 	& [data-pane-tab] {
 		block-size: min(var(--dc-session-tab), calc(var(--tab-height) - 4px));
 	}
 }
+/* Side tabs share the strip until their minimum widths force native scrolling.
+   Size each tab's title track, not the list: the drop marker stays between tabs. */
+[data-coding-app="desktop"]
+	[data-coding-area]
+	> [data-pane-layout][data-form="split"]
+	[data-pane-tabs]:not(:has([data-pane-tab="transcript"]), [data-pane-body] *) {
+	--dc-band-inset: 7px;
+	container-type: inline-size;
+	& [role="tablist"] {
+		flex-shrink: 1;
+		min-inline-size: min-content;
+	}
+	& [data-pane-tab] {
+		display: inline-grid;
+		grid-template-columns: minmax(0, var(--dc-side-tab-width)) auto;
+		min-inline-size: var(--dc-side-tab-min);
+		max-inline-size: var(--dc-side-tab-width);
+		flex-shrink: 1;
+		margin-inline: 1px;
+		border-radius: var(--dc-radius-small);
+		&[data-active] {
+			background: var(--dc-tab-active);
+		}
+		& > [role="tab"] {
+			justify-content: flex-start;
+			gap: var(--dc-space-1);
+		}
+		& [data-pane-title] {
+			font-weight: var(--dc-weight-regular);
+		}
+		& [data-pane-close] {
+			width: var(--dc-space-6);
+			height: var(--dc-space-6);
+		}
+	}
+	& [data-pane-group-end] {
+		margin-inline-start: 1px;
+	}
+	& [data-pane-group-menu] {
+		margin-block-end: 0;
+	}
+}
+/* A permanent Chat tab doubles as the session title. The native tab stays
+   the hit target; the adjacent chevron is an independent menu button. */
 [data-pane-tabs] [data-pane-tab="transcript"]:has([data-dc-chat-title]) {
 	& > [role="tab"] {
 		padding-inline: var(--dc-space-2) 0;

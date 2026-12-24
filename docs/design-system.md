@@ -10,7 +10,7 @@ Start in [`tokens.css`](../tokens.css). Find the **role** you want to change, th
 | Typography | `--dc-sans`, `--dc-code-font`, `--dc-size-*`, `--dc-weight-*`, `--dc-leading-*`, `--dc-type-*` | Ordinary UI, grouped rows, transcript `--dc-body`, document `--dc-type-document`, code |
 | Shape and density | `--dc-radius`, `--dc-key-radius`, `--dc-space-*`, `--dc-control`, `--dc-touch-*` | Buttons, fields, panels and their inner corners; not just one dialog |
 | Groups | `--dc-group-*`, `--dc-row-min`, `--dc-row-inset`, `--dc-row-gap`, `--dc-indent` | Settings, Things, Inbox, sign-in steps, separators and nested rows |
-| Navigation | `--dc-rail-*`, `--dc-band`, `--dc-session-band`, `--dc-session-tab`, `--dc-tree-row` | Resized and compact sidebar, Search, chat title and menu, tabs, file tree and terminal list |
+| Navigation | `--dc-rail-*`, `--dc-band`, `--dc-session-band`, `--dc-session-tab`, `--dc-side-tab-*`, `--dc-tree-row` | Resized and compact sidebar, Search, chat title and menu, tabs, file tree and terminal list |
 | Conversation | `--dc-transcript-width`, `--dc-transcript-inset`, `--dc-transcript-tail`, `--dc-bubble-*`, `--dc-step-*` | Start, loading, active chat, image captions, inline activity and Step details |
 | Composer and images | `--dc-composer-*`, `--dc-tile`, `--dc-thumbnail-size`, `--dc-thumbnail-gap` | Picker, Send and Stop, draft previews, sent grids and uploaded file mentions |
 | Reading | `--dc-measure`, `--dc-size-reading`, `--dc-view-*`, `--dc-code-size` | Markdown files and documents, comments, editor host and viewer bars |

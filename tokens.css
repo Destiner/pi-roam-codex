@@ -177,6 +177,8 @@
 	--dc-band: 40px;
 	--dc-session-band: 46px;
 	--dc-session-tab: 28px;
+	--dc-side-tab-width: 238px;
+	--dc-side-tab-min: clamp(80px, 50cqi, 112px);
 	--dc-view-inset: min(7vw, var(--dc-space-6));
 	--dc-view-target: 30px;
 	--dc-view-band: max(var(--dc-band), calc(var(--dc-view-target) + 9px));

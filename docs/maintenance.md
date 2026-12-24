@@ -96,7 +96,7 @@ Completed standalone tools use Pi’s own FileCard text and press targets, style
 
 ## Workspace
 
-Quiet workspace: `workspace.css` keeps Pi's title-row clearances and drag regions, with a 46px session band and 28px tabs where the desktop host allows, leaving the standard 40px viewer toolbars alone. `reveal-tab.tsx` pans just the native strip when a newly active tab is clipped. `tool-panes.css` sets 30px desktop file rows and a 13px numbered code viewer. The terminal keeps Pi's palette, cell measurements, keyboard handling and saved list width. The plugin never reads file contents or terminal output to render these surfaces.
+Quiet workspace: `workspace.css` keeps Pi's title-row clearances and drag regions, with a 46px session band and 28px tabs where the desktop host allows, leaving the standard 40px viewer toolbars alone. Desktop side groups without `transcript` share the strip up to 238px per tab. Keep the native list wide enough to measure overflow and the drop marker between tabs. `reveal-tab.tsx` pans just the native strip on activation or resize. Check a clipped last tab, repeated resizes in both directions, manual scroll, and RTL. `tool-panes.css` sets 30px desktop file rows and a 13px numbered code viewer. The terminal keeps Pi's palette, cell measurements, keyboard handling and saved list width. The plugin never reads file contents or terminal output to render these surfaces.
 
 Code review threads use a FileCard for the first comment and a separate header on each reply. `tool-panes.css` matches both inside `data-vcs-thread` only. Below 26rem, check a long path, the author’s four actions, draft and resolved labels, and the order of the separator, comments and disclosure. Use simulated reviews, never real comments.
 
