@@ -286,6 +286,39 @@ ul[class$="_rows_list"] {
 		}
 	}
 }
+/* ValueRow's 70% label track can leave less room than the action needs.
+   Reserve its intrinsic width before wrapping the description. Leave
+   dropdowns, editable fields and plain values on their native grid. */
+ul[class$="_rows_list"]
+[class$="_rows_row"]:has(
+	> [class$="_rows_end"] > :is([data-hierarchy], [data-copy-state], [class*="stack-module_row__"])
+) {
+	grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr) fit-content(50%);
+	&[data-iconless] {
+		grid-template-columns: minmax(0, 1fr) fit-content(50%);
+	}
+	& > [class$="_rows_end"] {
+		overflow: visible;
+		& > [class*="stack-module_row__"] {
+			flex-wrap: wrap;
+			justify-content: flex-end;
+		}
+		& > button[data-hierarchy]:not([data-icon-button]) {
+			white-space: normal;
+			overflow-wrap: anywhere;
+			max-inline-size: 100%;
+			border-radius: var(--dc-key-radius);
+			font: 500 13px / 1.4 var(--dc-sans);
+			min-block-size: var(--dc-unit);
+			@media (pointer: coarse) {
+				min-block-size: 44px;
+			}
+		}
+		& > button[data-hierarchy="tertiary"][data-semantic="neutral"]:not([data-icon-button]) {
+			color: var(--dc-ink);
+		}
+	}
+}
 h3[class^="chord_"][class$="_rows_heading"],
 :is(
 		[data-preferences],

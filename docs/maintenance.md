@@ -38,6 +38,12 @@ Style the Search wrapper, not just its input. Keep the invalid border and focus 
 
 `activity.css` hides icons and Cancel only on compaction markers. Keep the same marker mounted through completion so Pi announces the change and opens the summary where available.
 
+## Requests and access
+
+`requests.css` styles Pi’s live request cards, committed reply cards, Review sheets and Inbox details. Review is portalled, so match the request heading inside the sheet rather than assuming the transcript is an ancestor. Preserve hidden and inert forms during rechecks, the current recipient, electorate, expiry, warnings and outcome. Test with sample data and inert permissions, never a live grant.
+
+`settings.css` reserves space for actions inside the shared `ValueRow` end slot. Test narrow rows with a long description, multiple actions, translated labels and keyboard focus. Keep regular pickers and inputs on their original grid. The access popup uses this same row for Take back. Verify the dock counter and the two-icon rail mark independently.
+
 ## Activity
 
 While a run is active, `live-work.tsx` adds a disclosure next to Pi’s native Steps button. It only reads the first line of the current description already shown by Pi. Expanding reveals Pi’s own steps; a press there opens Steps. When the run ends, the disclosure unmounts and Pi’s summary takes its place. If Pi changes its data attributes, check `activity.css`, `live-work.tsx`, `session.css` and `web.tsx` against the new version.

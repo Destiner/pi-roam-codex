@@ -1,0 +1,176 @@
+/* Pi renders a request in the transcript, a portalled Review sheet or
+   Inbox. Keep the request, its access checks and every form with Pi. */
+[data-transcript-entry] [data-reveal-border]:is([class*="_request_card_card"], [class*="_request_entries_card"]) {
+	background: var(--dc-fill);
+	border: 1px solid var(--dc-border);
+	border-radius: 16px;
+	padding: 14px 16px;
+	gap: 10px;
+	& > :first-child {
+		gap: 4px 12px;
+	}
+	& [class*="_request_entries_label"],
+	& [class*="_request_card_label"] {
+		color: var(--dc-quiet);
+		font: 500 13px / 1.45 var(--dc-sans);
+	}
+	& > :first-child > [class*="_request_card_reason"] {
+		font-size: 12px;
+	}
+	& [class*="_request_entries_words"] {
+		font: var(--dc-body);
+	}
+	@media (width < 48rem) {
+		padding: 12px;
+	}
+}
+:is([class*="_request_card_icon"], [class*="_request_entries_icon"]) {
+	--semantic-dimension-size-icon: 16px;
+	color: var(--dc-quiet);
+	display: inline-flex;
+}
+[data-sheet-frame="modal"][role="dialog"]:has(header h2[class*="_request_card_words"]) {
+	inline-size: min(33rem, 100%);
+	gap: 12px;
+}
+:is(
+		[data-sheet-frame] [class$="_sheet_frame_body"] > div:has(> header h2[class*="_request_card_words"]),
+		[data-coding-inbox-detail]
+	) {
+	gap: 16px;
+	padding-block-end: 4px;
+	& > header > div {
+		align-items: stretch;
+		gap: 10px;
+	}
+	& > header > div > output {
+		align-self: flex-start;
+	}
+}
+:is(
+		[data-transcript-entry="pi.things.request"],
+		[data-coding-inbox-detail],
+		[data-sheet-frame]:has(header h2[class*="_request_card_words"])
+	) {
+	--semantic-dimension-size-icon: 16px;
+	--semantic-typography-primary: var(--dc-body);
+	--semantic-typography-ui-primary: 400 14px / 1.45 var(--dc-sans);
+	--semantic-typography-ui-secondary: 400 13px / 1.5 var(--dc-sans);
+	& :is(h2, h3)[class*="_request_card_words"] {
+		color: var(--dc-ink);
+		font: 560 15px / 1.45 var(--dc-sans);
+		letter-spacing: -0.01em;
+	}
+	& p[class*="_request_card_words"] {
+		font: 450 14px / 1.5 var(--dc-sans);
+	}
+	& [class*="_request_card_reason"] {
+		color: var(--dc-pf-sub);
+		font: var(--semantic-typography-ui-secondary);
+	}
+	/* Separate the recipient and the decision from the agent's own explanation. */
+	& :is(div:has(> [data-role-request-beneficiary]), [data-request-settled]) {
+		border-block-start: 1px solid var(--dc-border);
+		padding-block-start: 10px;
+	}
+	& [class*="stack-module_alignEnd__"] > div:has(> button[data-hierarchy="tertiary"]) {
+		max-inline-size: 100%;
+		justify-content: flex-end;
+		gap: 8px;
+		& > button[data-hierarchy] {
+			font: 500 13px / 1.4 var(--dc-sans);
+			min-block-size: var(--dc-unit);
+			border-radius: var(--dc-key-radius);
+			padding: 6px 14px;
+			max-inline-size: 100%;
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+		& > button[data-hierarchy="tertiary"][data-semantic="neutral"] {
+			color: var(--dc-ink);
+			box-shadow: inset 0 0 0 1px var(--dc-border);
+		}
+	}
+	& [role="radiogroup"]:has([data-coding-answer]) {
+		min-inline-size: 0;
+	}
+	& label:has([data-coding-answer]) {
+		align-items: center;
+		min-block-size: var(--dc-unit);
+		padding: 4px 8px;
+		border-radius: var(--dc-radius);
+		overflow-wrap: anywhere;
+		&:has([data-checked]),
+		&:hover:not(:has([data-disabled])) {
+			background: var(--dc-hover);
+		}
+	}
+	@media (pointer: coarse), (width < 48rem) {
+		--dc-unit: 44px;
+	}
+}
+/* Only decision labels, never attachment or sign-in chips. */
+:is(
+		[data-coding-inbox-row],
+		[data-transcript-entry="pi.things.request"] [data-reveal-border],
+		header:has(h2[class*="_request_card_words"])
+	)
+	[data-variant="soft"][data-density="compact"] {
+	margin: 0;
+	padding: 2px 8px;
+	box-shadow: none;
+	color: var(--dc-pf-sub);
+	background: var(--dc-hover);
+	&[data-semantic="positive"] {
+		color: light-dark(#23673e, #93d7ab);
+		background: light-dark(#26864c16, #63c78618);
+	}
+	& span {
+		font: 500 12px / 1.45 var(--dc-sans);
+	}
+}
+/* Active access in the dock and the rail. A bolt can sit beside a lock or
+   people mark; don't squeeze both into a single icon's box. */
+[data-coding-access][data-coding-access-elevated] {
+	inline-size: max-content;
+	gap: 2px;
+	& > svg {
+		flex: none;
+		inline-size: 14px;
+		block-size: 14px;
+	}
+}
+button[data-coding-elevated][data-hierarchy] {
+	--semantic-dimension-size-icon: 16px;
+	font: 500 12px / 1.4 var(--dc-sans);
+	font-variant-numeric: tabular-nums;
+	padding-inline: 6px;
+	border-radius: var(--dc-radius);
+	gap: 3px;
+	color: var(--dc-quiet);
+	&:is(:hover, :focus-visible, [data-popup-open]) {
+		color: var(--dc-ink);
+	}
+	@media (pointer: coarse), (width < 48rem) {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+	}
+}
+[data-coding-elevated-popup][class] {
+	inline-size: min(25rem, 90vw, var(--available-width, 100vw));
+	padding: 4px;
+	& ul[data-coding-elevated-list]:not(:empty) {
+		border: none;
+		background: transparent;
+	}
+}
+[data-coding-elevated-list] [data-coding-elevated-row] {
+	& [class$="_rows_label"] {
+		font-weight: 500;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	& [class$="_rows_description"] {
+		line-height: 1.45;
+	}
+}

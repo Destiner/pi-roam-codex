@@ -30,6 +30,7 @@ import "./search.css";
 import "./project.css";
 import "./places.css";
 import "./inbox.css";
+import "./requests.css";
 import "./activity.css";
 import "./sidebar.css";
 import "./narrow.css";

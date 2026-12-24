@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Unified request cards, Review dialogs, Inbox decisions and confirmations, including the phone drawers.
+- Aligned temporary Admin indicators and fixed clipped Take back and other actions beside long row descriptions.
 - Added 40px of space between the last message and the composer.
 - Simplified compaction to a text divider without icons or Cancel. The completed label still opens the summary when available.
 - Replaced the earlier-message loading label with a small centered spinner. Reduced motion and forced colors keep the text.

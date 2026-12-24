@@ -276,6 +276,9 @@
 		[data-coding-session-settings],
 		[data-sheet-frame],
 		[data-things-confirm-popover],
+		[data-transcript-entry="pi.things.request"],
+		[data-coding-inbox-detail],
+		[data-coding-elevated-popup],
 		[class*="empty-state-module_actions__"],
 		[data-things-workspace-settings],
 		[data-things-thing-settings],
@@ -312,6 +315,40 @@
 	& [data-hierarchy]:disabled {
 		opacity: 0.46;
 	}
+}
+/* Shared confirmation sheet, phone drawer and in-place popover. Long
+   action names must wrap, never disappear beyond the destructive button. */
+:is([data-things-confirm], [data-things-confirm-popover]) {
+	& :is([class*="_row_sheet_title"], [class*="_confirm_popover_title"]) {
+		font: 570 16px / 1.4 var(--dc-sans);
+		letter-spacing: -0.015em;
+		color: var(--dc-ink);
+	}
+	& :is([class$="_row_sheet_text"], [class*="popover-module_description__"]) {
+		font: 400 14px / 1.5 var(--dc-sans);
+		color: var(--dc-pf-sub);
+		overflow-wrap: anywhere;
+	}
+	& div:has(> [data-things-confirm-cancel]) {
+		gap: 8px;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		& > button {
+			max-inline-size: 100%;
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+	}
+}
+[data-hierarchy][data-icon-start]:not([data-icon-button]) {
+	--semantic-dimension-size-icon: 16px;
+}
+[role="radio"]:is([data-coding-answer], [data-ssh-method]) {
+	--semantic-color-background-radio-selected: var(--dc-action);
+	--semantic-color-background-radio-selected-active: var(--dc-action);
+	--semantic-color-icon-radio-indicator: var(--dc-inverse);
+	--semantic-color-border-primary: var(--dc-quiet);
+	--semantic-color-focus-halo: var(--dc-ring);
 }
 [class*="checkbox-module_root__"][role="checkbox"] {
 	--semantic-dimension-size-x-small: 17px;
