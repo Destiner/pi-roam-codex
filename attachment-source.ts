@@ -1,7 +1,7 @@
-import { type Context, type PersonId, withAbortSignal } from "@earendil-works/pi-roam/v1";
+import { type Context, type PersonId, until, withAbortSignal } from "@earendil-works/pi-roam/v1";
 import { inputAuthor, inputMentions, saidParts } from "@earendil-works/pi-roam/v1/harness";
 import type { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
-import type { EntryRecord, Held } from "@earendil-works/pi-roam/v1/web";
+import type { ConversationView, EntryRecord, Held } from "@earendil-works/pi-roam/v1/web";
 
 type Reader = NonNullable<Held<typeof AgentConversation>["can"]["read"]>;
 type Block = { type: string; text?: string; emptied?: { type: string } };
@@ -26,25 +26,48 @@ export function upload(chip: HTMLElement) {
 	);
 }
 
-/** Pair by committed entry, mention order and expansion offset, never by filename.
- * Pi 1.10's shownEntry keeps an emptied.type marker at each original image part.
+export type PictureSource = { kind: "entry"; entry: EntryRecord["id"]; message: 0 } | { kind: "queued"; item: number };
+
+type QueuedInput = {
+	id: number;
+	mode: string;
+	entry?: { kind: string; data?: unknown };
+	content?: unknown;
+};
+
+async function inputOf(read: Reader, source: PictureSource, ctx: Context) {
+	if (source.kind === "queued") {
+		// The row already exists. Take one snapshot, not a subscription to every streamed token.
+		const view = (await until(read.view, () => true, ctx)) as ConversationView | null;
+		const inbox = view?.docs["pi.inbox"] as { items?: readonly QueuedInput[] } | undefined;
+		const item = inbox?.items?.find(({ id }) => id === source.item);
+		return item?.mode === "followUp" || item?.mode === "steer" ? item : undefined;
+	}
+	const id = source.entry;
+	const page = await read.entries({ minEntry: id, maxEntry: id, limit: 1 }, ctx);
+	const entry = page.items[0] as EntryRecord | undefined;
+	const message = entry?.model?.[0];
+	if (entry?.id === id && message?.role === "user") return { entry, content: message.content };
+}
+
+/** Pair by input, mention order and expansion offset, never by filename.
+ * Pi 1.10 keeps an emptied.type marker at each original image part, even in the queue.
  * Only ask the conversation's Read capability for those images, never the file system. */
 export async function pictures(
 	read: Reader,
 	person: PersonId,
-	id: EntryRecord["id"],
+	source: PictureSource,
 	chips: HTMLElement[],
 	signal: AbortSignal,
 	context: Context,
 ) {
 	const ctx = withAbortSignal(signal, context);
-	const page = await read.entries({ minEntry: id, maxEntry: id, limit: 1 }, ctx);
-	const entry = page.items[0] as EntryRecord | undefined;
-	const message = entry?.model?.[0];
-	if (entry?.id !== id || message?.role !== "user" || !Array.isArray(message.content)) return [];
+	const input = await inputOf(read, source, ctx);
+	if (!input?.entry || !Array.isArray(input.content) || signal.aborted) return [];
+	const { entry } = input;
 	const author = inputAuthor(entry);
-	if (author?.kind !== "person" || author.person !== person || signal.aborted) return [];
-	const content: Block[] = message.content;
+	if (author?.kind !== "person" || author.person !== person) return [];
+	const content: Block[] = input.content;
 	const mentions = inputMentions(entry);
 	if (!mentions.length || mentions.some(({ blocks }) => !Number.isSafeInteger(blocks) || blocks < 0)) return [];
 	const parts = saidParts(content, entry);
@@ -78,7 +101,7 @@ export async function pictures(
 	let total = 0;
 	for (const { button, part } of found) {
 		if (signal.aborted || !button.isConnected) return [];
-		const bytes = await read.image({ kind: "entry", entry: id, message: 0, part }, ctx);
+		const bytes = await read.image({ ...source, part }, ctx);
 		total += bytes.byteLength;
 		if (total > 32 * 1024 * 1024) break;
 		const blob = picture(bytes as Uint8Array<ArrayBuffer>);

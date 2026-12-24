@@ -3,12 +3,23 @@ import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
 import { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
 import { type EntryRecord, useAction, useHeld, useMe } from "@earendil-works/pi-roam/v1/web";
 import { useEffect, useEffectEvent } from "react";
-import { pictures, upload } from "./attachment-source.ts";
+import { type PictureSource, pictures, upload } from "./attachment-source.ts";
 
 type Tile = { button: HTMLElement; blob: Blob };
 
 const file = '[data-mention-type="pi.files.file"]';
-const own = '[data-transcript-user="own"][data-align="end"]:not([data-pending])';
+const own = '[data-transcript-user="own"][data-align="end"]';
+
+function sourceOf(message: HTMLElement): PictureSource | undefined {
+	const row = message.closest<HTMLElement>("[data-row-key]")?.dataset;
+	const id = Number(row?.rowKey?.slice(2));
+	if (!row || !Number.isSafeInteger(id) || id <= 0) return;
+	if (message.hasAttribute("data-pending")) {
+		if (row.rowKey === `q:${id}` && row.scrollAnchor === row.rowKey) return { kind: "queued", item: id };
+	} else if (row.rowKey === `e:${id}` && row.scrollAnchor === `entry:${id}`) {
+		return { kind: "entry", entry: id as EntryRecord["id"], message: 0 };
+	}
+}
 
 /** Keep only a small crop in long transcripts. The original button still opens Pi's quick look. */
 async function thumbnail(blob: Blob) {
@@ -63,6 +74,7 @@ function display(message: HTMLElement, tiles: Tile[], signal: AbortSignal) {
 		columns = cols;
 		const rows = Math.ceil(tiles.length / cols);
 		message.style.setProperty("--dc-thumbnail-rows", String(rows));
+		message.style.setProperty("--dc-thumbnail-columns", String(Math.min(tiles.length, cols)));
 		tiles.forEach(({ button }, index) => {
 			const row = Math.floor(index / cols);
 			const right = Math.min(tiles.length, (row + 1) * cols) - index - 1;
@@ -84,6 +96,7 @@ function display(message: HTMLElement, tiles: Tile[], signal: AbortSignal) {
 		cancelAnimationFrame(frame);
 		delete message.dataset.dcUploads;
 		message.style.removeProperty("--dc-thumbnail-rows");
+		message.style.removeProperty("--dc-thumbnail-columns");
 		tiles.forEach(({ button }, index) => {
 			delete button.dataset.dcThumbnail;
 			for (const key of ["--dc-thumbnail", "--dc-thumbnail-column", "--dc-thumbnail-row"])
@@ -121,22 +134,12 @@ export function SentPreviews({
 			);
 		}
 		async function show(message: HTMLElement) {
-			const row = message.closest<HTMLElement>("[data-row-key]");
-			const id = Number(row?.dataset.scrollAnchor?.split(":")[1]);
-			if (
-				!read ||
-				!person ||
-				!belongs(message) ||
-				!Number.isSafeInteger(id) ||
-				id <= 0 ||
-				row?.dataset.scrollAnchor !== `entry:${id}` ||
-				row.dataset.rowKey !== `e:${id}`
-			)
-				return;
+			const source = sourceOf(message);
+			if (!read || !person || !source || !belongs(message)) return;
 			const chips = [...message.querySelectorAll<HTMLElement>(file)];
 			const signal = active.get(message)?.signal;
 			if (!signal || !chips.some(upload)) return;
-			const result = await ask((ctx) => pictures(read, person, id as EntryRecord["id"], chips, signal, ctx));
+			const result = await ask((ctx) => pictures(read, person, source, chips, signal, ctx));
 			if (signal.aborted || result.kind !== "done") return;
 			const tiles: Tile[] = [];
 			for (const picture of result.value) {

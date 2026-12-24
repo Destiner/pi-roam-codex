@@ -155,12 +155,27 @@
 	}
 }
 
-/* Most pasted images are sent file mentions. Lift their original quick-look
+/* Most pasted images are file mentions. Lift their original quick-look
    buttons, without moving any text or changing native copy or drag sources. */
 [data-transcript-user="own"][data-dc-uploads]:not(
 		:has([data-truncated], [data-mention-unavailable] [data-file-chip="place"])
 	) {
-	padding-block-start: calc(var(--dc-thumbnail-rows) * var(--dc-thumbnail-pitch));
+	--dc-thumbnail-space: calc(var(--dc-thumbnail-rows) * var(--dc-thumbnail-pitch));
+	&:not([data-dc-queue]) {
+		padding-block-start: var(--dc-thumbnail-space);
+	}
+	/* Align the status with the first thumbnail, even with a wider caption. */
+	&[data-dc-queue] {
+		&::before {
+			justify-self: end;
+			box-sizing: border-box;
+			min-inline-size: calc(var(--dc-thumbnail-columns) * var(--dc-thumbnail-pitch) - var(--dc-thumbnail-gap));
+		}
+		& > :first-child {
+			margin-block-start: var(--dc-thumbnail-space);
+			justify-self: end;
+		}
+	}
 	& > :first-child {
 		position: relative;
 		& > [class*="message-module_text__"] {
