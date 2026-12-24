@@ -1,0 +1,209 @@
+/* The pane and phone sheet share Pi's accordion, including its follow/scroll
+   behavior. Only the pane needs an outer inset. */
+[data-transcript-steps]:has([data-step]) {
+	container-type: inline-size;
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 768px;
+	margin-inline: auto;
+	padding: 14px 16px;
+	--dc-step-height: 35px;
+	--semantic-typography-code-secondary: 400 var(--dc-code-size) / 1.6 var(--dc-code-font);
+	@media (pointer: coarse) {
+		--dc-step-height: 44px;
+	}
+}
+[class$="_steps_view_inSheet"] > [data-transcript-steps]:has([data-step]) {
+	padding: 0;
+}
+[data-transcript-steps] [class$="_timeline_root"] {
+	--timeline-icon: 16px;
+	--timeline-gap: 10px;
+	--timeline-title-font: var(--dc-body);
+	--timeline-pad: max(0px, (var(--dc-step-height) - 1lh) / 2);
+	--dc-step-indent: 32px;
+	--dc-step-rule: 9px;
+	@container (inline-size < 26rem) {
+		--dc-step-indent: 18px;
+		--dc-step-rule: 3px;
+	}
+}
+/* Adjacent tools share one hairline. Notes and thoughts break the group. */
+[data-transcript-steps] :is([data-transcript-step], [data-transcript-nested])[data-status] {
+	padding-block-end: 0;
+	padding-inline-start: var(--dc-step-indent);
+	&::before {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: var(--dc-step-rule);
+		inline-size: 1px;
+		background: var(--dc-keyline);
+		@media (forced-colors: active) {
+			background: CanvasText;
+		}
+	}
+	&:first-child::before,
+	&:is([data-transcript-step="note"], [data-transcript-step="thought"]) + [data-step]::before {
+		inset-block-start: 6px;
+	}
+	&:last-child::before,
+	&:has(+ :is([data-transcript-step="note"], [data-transcript-step="thought"]))::before {
+		inset-block-end: 6px;
+	}
+	&:is([data-transcript-step="note"], [data-transcript-step="thought"]) {
+		padding-inline-start: 0;
+		margin-block: 7px;
+		& + :is([data-transcript-step="note"], [data-transcript-step="thought"]) {
+			margin-block-start: 0;
+		}
+		&::before {
+			content: none;
+		}
+	}
+	& > [class$="_timeline_header"] {
+		padding: 0;
+		font: inherit;
+		column-gap: var(--timeline-gap);
+		color: var(--dc-quiet);
+		& > span {
+			color: inherit;
+		}
+		&:is(:has(> button:hover), :focus-within, [data-open]) {
+			color: var(--dc-ink);
+		}
+	}
+	&[data-status="running"] > [class$="_timeline_header"] {
+		color: var(--dc-ink);
+	}
+	&[data-status="failed"] > [class$="_timeline_header"] > span {
+		color: var(--semantic-color-icon-negative);
+	}
+	& > [class$="_timeline_panel"] > [class$="_timeline_content"] {
+		gap: 10px;
+		padding: 2px 0 12px;
+		padding-inline-start: calc(var(--timeline-icon) + var(--timeline-gap));
+		@container (inline-size < 32rem) {
+			padding-inline-start: 0;
+		}
+	}
+}
+/* Keep the full row pressable, but let the chevron follow its words. */
+[data-transcript-steps] [class$="_timeline_trigger"][aria-expanded] {
+	background: none;
+	border-radius: 6px;
+	padding: var(--timeline-pad) 0;
+	align-items: flex-start;
+	gap: 5px;
+	& > [class$="_timeline_words"] {
+		gap: 2px;
+		flex: 0 1 auto;
+	}
+	& [class$="_timeline_title"] :is(code, bdi, [class$="_rows_verb"]) {
+		font: inherit;
+		color: inherit;
+	}
+	& > svg {
+		color: inherit;
+		transform: rotate(-90deg);
+	}
+	&:dir(rtl) > svg {
+		transform: rotate(90deg);
+	}
+	&[aria-expanded="true"] > svg {
+		transform: none;
+	}
+	& > [class$="_timeline_end"] {
+		max-inline-size: 45%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	&[aria-expanded="false"] {
+		& [data-step-time],
+		& > [class$="_timeline_end"]:has(> [data-step-time]:only-child) {
+			display: none;
+		}
+	}
+	&[aria-expanded="true"] :is([class$="_timeline_title"], [class$="_timeline_description"], code) {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+}
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+	[data-transcript-steps]
+		:is(
+			[data-transcript-step]:not([data-transcript-step="thought"], [data-transcript-step="codemode"]),
+			[data-transcript-nested]
+		)
+		> [class$="_timeline_header"]
+		> [aria-expanded="false"]:not(:hover, :focus-visible)
+		> svg {
+		opacity: 0;
+	}
+}
+/* Keep results, paths and timings in the details, but never collapse a
+   failure reason. A note or thought already has a first-line preview. */
+[data-transcript-steps] [data-transcript-step]:not([data-status="failed"]) > [class$="_timeline_header"] {
+	& [aria-expanded="false"] [class$="_timeline_description"] {
+		display: none;
+	}
+}
+[data-transcript-steps]
+	:is([data-transcript-step="note"], [data-transcript-step="thought"], [data-transcript-step="codemode"]):not(
+		[data-status="failed"]
+	)
+	> [class$="_timeline_header"] {
+	& [aria-expanded="false"] [class$="_timeline_title"]:has(+ [class$="_timeline_description"]) {
+		position: absolute;
+		clip-path: inset(50%);
+		inline-size: 1px;
+		block-size: 1px;
+	}
+	& [aria-expanded="false"] [class$="_timeline_description"] {
+		display: block;
+		font: inherit;
+		color: inherit;
+	}
+}
+[data-transcript-steps] :is([data-transcript-step="note"], [data-transcript-step="thought"]) {
+	& [aria-expanded="true"] [class$="_timeline_description"] {
+		display: none;
+	}
+	& [class$="_steps_view_thought"] {
+		color: var(--dc-ink);
+		font: var(--dc-body);
+	}
+}
+[data-transcript-steps] [data-transcript-step="note"][data-status] {
+	& > [class$="_timeline_header"] {
+		display: flex;
+		& > span {
+			display: none;
+		}
+		& > button {
+			flex: 1;
+			color: var(--dc-ink);
+		}
+		& [aria-expanded="false"] [class$="_timeline_description"] {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+	}
+	& > [class$="_timeline_panel"] > [class$="_timeline_content"] {
+		padding-inline-start: 0;
+	}
+}
+[data-transcript-steps] [data-transcript-script-calls] {
+	font: var(--dc-body);
+	color: var(--dc-quiet);
+}
+[data-transcript-steps] [data-step-code],
+[data-transcript-steps] [data-tools-code-state] {
+	border-radius: 11px;
+}
+[data-transcript-steps] section:not([data-step-error]) > [data-step-code] > :first-child,
+[data-transcript-steps] [data-tools-code]:not([data-tools-code-error]) > [data-tools-code-state] {
+	background: var(--dc-fill);
+	box-shadow: inset 0 0 0 1px var(--dc-line);
+	border-radius: 11px;
+}

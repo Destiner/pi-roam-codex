@@ -72,6 +72,8 @@ Pi’s live and loading lists scope the column’s container name to their CSS m
 
 ## Activity
 
+`steps.css` styles Pi’s Steps pane and phone sheet, including nested script calls. It uses the Timeline module’s class suffixes, `data-transcript-step` and `data-transcript-nested`. Check them against `stand-ins/timeline.tsx` after upgrading Pi. Notes and thoughts interrupt the tool groups; their previews come from Pi. Keep the native trigger, status words, expanded descriptions, Copy, error styling and scroll targets. Test failed and cancelled calls in both a narrow split pane and a touch sheet.
+
 While a run is active, `live-work.tsx` adds a disclosure next to Pi’s native Steps button. It only reads the first line of the current description already shown by Pi. Expanding reveals Pi’s own steps; a press there opens Steps. When the run ends, the disclosure unmounts and Pi’s summary takes its place. If Pi changes its data attributes, check `activity.css`, `live-work.tsx`, `session.css` and `web.tsx` against the new version.
 
 ## Standalone tools
@@ -80,7 +82,7 @@ Completed standalone tools use Pi’s own FileCard text and press targets, style
 
 ## Workspace
 
-Quiet workspace: `workspace.css` keeps Pi's title-row clearances and drag regions, with a standard 40px desktop band. `reveal-tab.tsx` pans just the native strip when a newly active tab is clipped. `tool-panes.css` sets 30px desktop file rows and a 13px numbered code viewer. Steps use native expansion, status, errors and Copy. The terminal keeps Pi's palette, cell measurements, keyboard handling and saved list width. The plugin never reads file contents or terminal output to render these surfaces.
+Quiet workspace: `workspace.css` keeps Pi's title-row clearances and drag regions, with a standard 40px desktop band. `reveal-tab.tsx` pans just the native strip when a newly active tab is clipped. `tool-panes.css` sets 30px desktop file rows and a 13px numbered code viewer. The terminal keeps Pi's palette, cell measurements, keyboard handling and saved list width. The plugin never reads file contents or terminal output to render these surfaces.
 
 Code review threads use a FileCard for the first comment and a separate header on each reply. `tool-panes.css` matches both inside `data-vcs-thread` only. Below 26rem, check a long path, the author’s four actions, draft and resolved labels, and the order of the separator, comments and disclosure. Use simulated reviews, never real comments.
 

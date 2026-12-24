@@ -85,6 +85,15 @@
 }
 [data-transcript] [data-transcript-activity][data-value="done"] [data-current] {
 	min-inline-size: 0;
+	/* Pi already counts the operations in its summary. Keep the overall
+	   step count in the accessible name, and failures visible. */
+	& > [class$="_rows_extra"]:not([data-semantic]) {
+		position: absolute;
+		clip-path: inset(50%);
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+	}
 }
 /* Keep the summary's disclosure arrow, not the elapsed time beside it. */
 [data-transcript] [data-transcript-activity] > span[aria-hidden="true"]:last-child > span:first-child {
@@ -315,9 +324,10 @@
 /* Expand Pi's own one-item wheel into a static list. Its button still opens
    Steps. No nested scrolling, elapsed time, or duplicated command text. */
 [data-transcript] [data-transcript-activity][data-active]:has(~ [data-dc-work][aria-expanded="true"]) {
-	margin: 6px 0 5px 8px;
-	padding-inline-start: 15px;
-	border-inline-start: 1px solid var(--dc-hover);
+	margin-block: 6px;
+	margin-inline: 9px 0;
+	padding-inline-start: 22px;
+	border-inline-start: 1px solid var(--dc-keyline);
 	min-inline-size: 0;
 	block-size: auto;
 	align-items: flex-start;
@@ -337,18 +347,19 @@
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) > span:last-child {
 	align-self: end;
-	height: 32px;
+	height: 35px;
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]):not(:hover, :focus-visible) > span:last-child {
 	opacity: 0;
 }
-[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [data-semantic] {
-	block-size: 33px;
-	line-height: 33px;
+[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [class*="ticker-module_item__"] {
+	block-size: 35px;
+	line-height: 35px;
 	animation: none;
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [data-semantic] > svg {
-	margin-block-start: 8px;
+	margin-block-start: calc((1lh - 16px) / 2);
+	margin-inline-end: 10px;
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]):hover [data-semantic="neutral"]:not(:hover) {
 	color: var(--dc-quiet);

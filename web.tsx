@@ -26,6 +26,7 @@ import "./extensions.css";
 import "./sign-in.css";
 import "./workspace.css";
 import "./tool-panes.css";
+import "./steps.css";
 import "./viewers.css";
 import "./documents.css";
 import "./search.css";

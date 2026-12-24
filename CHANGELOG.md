@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Simplified Steps into readable notes and compact tool groups. Expand a row for paths, output and timing. Failures and cancellations stay visible when collapsed.
 - Added removable image previews above the prompt and a blue drop target across the conversation. Supported sent images appear as compact thumbnails above their caption, with Pi’s own viewer and file actions.
 - Grouped provider sign-in links with their waiting status and separated help from Cancel. Long method names now wrap, and device-code steps line up with their numbers.
 - Fixed the stretched edit pencil on creation sheets, softened selected rows, and kept Radius and port actions readable in narrow settings panes.

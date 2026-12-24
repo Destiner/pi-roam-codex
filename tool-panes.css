@@ -212,56 +212,8 @@
 	border-radius: 9px;
 	margin: 5px 6px;
 }
-/* Timeline panel expansion, rich tool renderers and failure states stay native. */
-[data-transcript-steps]:has([data-step]) {
-	padding: 14px 16px;
-	--semantic-typography-ui-tertiary: 400 12px / 1.45 var(--dc-sans);
-	--semantic-typography-code-secondary: 400 var(--dc-code-size) / 1.6 var(--dc-code-font);
-}
-[data-transcript-steps] > :where(div) {
-	--timeline-icon: 16px;
-	--timeline-gap: 7px;
-	--timeline-title-font: 480 13px / 1.4 var(--dc-sans);
-	--timeline-description-font: 400 12px / 1.45 var(--dc-sans);
-}
-[data-transcript-steps] [data-step] {
-	padding-bottom: calc(var(--dc-tree-row) - 20px);
-}
-[data-transcript-steps] [data-step]::before {
-	background: var(--dc-keyline);
-}
-[data-transcript-steps] [data-step] :is(h2, h3, [role="heading"]) > button[aria-expanded] {
-	border-radius: 8px;
-}
-[data-transcript-steps] [data-step] :is(h2, h3, [role="heading"]) > button[aria-expanded]:hover {
-	background: var(--dc-fill);
-}
-[data-transcript-steps] [data-step] :is(h2, h3, [role="heading"]) > button[aria-expanded] > svg {
-	width: 15px;
-	height: 15px;
-	color: var(--dc-muted);
-}
-[data-transcript-steps] [data-step][data-status="done"] :is(h2, h3) > span svg {
-	color: var(--dc-muted);
-}
-
-[data-transcript-steps] [data-step] section:not([data-step-error]) > span:first-child {
-	font: 500 12px / 1.4 var(--dc-sans);
-	color: var(--dc-muted);
-}
-[data-transcript-steps] [data-step-code] {
-	border-radius: 11px;
-}
-[data-transcript-steps] section:not([data-step-error]) > [data-step-code] > :first-child {
-	background: var(--dc-fill);
-	border: 1px solid var(--dc-line);
-	border-radius: 11px;
-}
 @media (pointer: coarse) {
 	[data-pane-body] {
 		--dc-tree-row: 42px;
-	}
-	[data-transcript-steps] [data-step] {
-		padding-bottom: 10px;
 	}
 }
