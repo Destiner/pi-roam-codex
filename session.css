@@ -332,7 +332,3 @@ div:has(> [data-coding-start-composer]) {
 	color: var(--dc-quiet);
 	margin-block-start: var(--dc-space-2);
 }
-[data-transcript-answer-foot] [data-copy-state] > svg {
-	inline-size: var(--dc-icon);
-	block-size: var(--dc-icon);
-}

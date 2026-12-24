@@ -165,12 +165,13 @@
 	font: var(--dc-body);
 	color: var(--dc-quiet);
 }
-[data-transcript-steps] [data-step-code],
-[data-transcript-steps] [data-tools-code-state] {
+[data-transcript-steps] [data-step-code] {
 	border-radius: var(--dc-radius-inset);
 }
-[data-transcript-steps] section:not([data-step-error]) > [data-step-code] > :first-child,
-[data-transcript-steps] [data-tools-code]:not([data-tools-code-error]) > [data-tools-code-state] {
+/* Keep failure color on the label, not the entire code sample. */
+[data-transcript-steps] section > [data-step-code] > [data-code-snippet],
+[data-transcript-steps] section[data-tools-code] > [data-tools-code-state] {
+	color: var(--semantic-color-text-code);
 	background: var(--dc-fill);
 	box-shadow: inset 0 0 0 1px var(--dc-line);
 	border-radius: var(--dc-radius-inset);

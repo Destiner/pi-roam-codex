@@ -84,9 +84,16 @@
 		block-size: calc(var(--dc-pencil) + 6px);
 	}
 }
+[data-transcript-steps] [data-copy-state] {
+	--semantic-color-icon-primary: var(--dc-quiet);
+}
+:is([data-transcript-answer-foot], [data-transcript-steps]) [data-copy-state] > svg {
+	inline-size: var(--dc-icon);
+	block-size: var(--dc-icon);
+}
 /* Inline actions brighten without a hover fill. Keep the native target and keyboard outline. */
 :is(
-		[data-transcript-answer-foot] [data-copy-state]:where(:enabled),
+		:is([data-transcript-answer-foot], [data-transcript-steps]) [data-copy-state]:where(:enabled),
 		[data-transcript-actions] > [data-transcript-action]:where(:enabled),
 		[data-files-foot] :is([data-files-download], [data-files-file-menu-button]):where(:enabled),
 		[data-command-menu] [data-command-more],
