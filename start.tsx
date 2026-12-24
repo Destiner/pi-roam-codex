@@ -1,7 +1,8 @@
 // Pi passes the new-session screen through TranscriptColumn, including its
-// actual Composer and ModelPicker elements. Change only the footer prop: keep
-// the editor, commands, drops, initial choices, permissions and first send.
-import { createPortal } from "@earendil-works/pi-roam/v1/web";
+// actual Composer and ModelPicker elements. Keep the native editor and session creation.
+import { type ComposerChip, Composer as Editor } from "@earendil-works/elanor-react";
+import { type PiRoamPrincipal, reportError, type SessionId } from "@earendil-works/pi-roam/v1";
+import { createPortal, useHost, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { ModelPicker, type ModelPickerProps } from "@earendil-works/pi-roam/v1/web/providers";
 import { SessionLocation } from "@earendil-works/pi-roam/v1/web/sessions";
 import { Composer, type ComposerProps, type TranscriptColumnProps } from "@earendil-works/pi-roam/v1/web/transcript";
@@ -16,6 +17,7 @@ import {
 } from "react";
 import { DraftPreviews } from "./attachment-drafts.tsx";
 import { SentPreviews } from "./attachment-sent.tsx";
+import { type StartCommand, StartCommands } from "./contract.web.ts";
 import { Picker } from "./picker.tsx";
 
 /** Contracts can be bundled separately, so compare the declared token names,
@@ -49,6 +51,29 @@ function withPicker(child: ReactNode) {
 	});
 }
 export function Column({ children }: TranscriptColumnProps) {
+	const host = useHost<PiRoamPrincipal>();
+	const commands = useRegistry(StartCommands);
+	const unsupported = useRef<(() => string | undefined) | undefined>(undefined);
+	function enhance(child: ReactNode) {
+		const picked = withPicker(child);
+		if (
+			!commands?.length ||
+			!isValidElement<ComposerProps>(picked) ||
+			typeof picked.type !== "function" ||
+			picked.type.name !== Composer.name ||
+			picked.props.where.session !== undefined
+		)
+			return picked;
+		return cloneElement(picked, {
+			send: commandSend(picked.props.send, commands, host, () => unsupported.current?.()),
+			footer: (
+				<>
+					<CommandInput unsupported={unsupported} />
+					{picked.props.footer}
+				</>
+			),
+		});
+	}
 	let content = children;
 	if (
 		isValidElement<{ "data-coding-start-composer"?: string; children?: ReactNode }>(children) &&
@@ -56,7 +81,7 @@ export function Column({ children }: TranscriptColumnProps) {
 		children.props["data-coding-start-composer"] !== undefined
 	) {
 		const parts = children.props.children;
-		if (Array.isArray(parts)) content = cloneElement(children, {}, ...parts.map(withPicker));
+		if (Array.isArray(parts)) content = cloneElement(children, {}, ...parts.map(enhance));
 	}
 	return (
 		<div data-dc-column="">
@@ -98,4 +123,55 @@ export function InlineChoice({
 			{controls && children ? createPortal(<span data-dc-choice="">{children}</span>, controls) : fallback}
 		</>
 	);
+}
+
+/** Pending uploads are flattened to filenames in SendPart; read the editor before its draft clears. */
+function CommandInput({ unsupported }: { unsupported: { current: (() => string | undefined) | undefined } }) {
+	const actions = Editor.useActions<ComposerChip & { kind: string }>();
+	useLayoutEffect(() => {
+		unsupported.current = () => {
+			const value = actions.getValue();
+			return value.some((part) => typeof part !== "string" && (part.kind === "upload" || part.kind === "mention"))
+				? value.filter((part) => typeof part === "string").join("")
+				: undefined;
+		};
+		return () => {
+			unsupported.current = undefined;
+		};
+	}, [actions, unsupported]);
+	return null;
+}
+
+/** Keep the native make and navigation, replacing only its first-message handover. */
+export function commandSend(
+	send: ComposerProps["send"],
+	commands: readonly StartCommand[],
+	host: Parameters<StartCommand["send"]>[3],
+	unsupported: () => string | undefined,
+): ComposerProps["send"] {
+	return async (parts, how, context, handOver) => {
+		if (how.to !== "agent") return send(parts, how, context, handOver);
+		const text = parts.filter((part) => typeof part === "string").join("");
+		const raw = unsupported();
+		const candidate = raw ?? text;
+		const command = candidate.trimStart().startsWith("/")
+			? commands.find((item) => item.matches(candidate))
+			: undefined;
+		if (!command) return send(parts, how, context, handOver);
+		if (parts.some((part) => typeof part !== "string") || raw !== undefined)
+			throw new Error("Send this command as plain text, without mentions or attachments.");
+		let session: SessionId | undefined;
+		try {
+			// Await both operations with the composer's action context (not a screen-lifetime signal).
+			await send(parts, how, context, (created) => {
+				session ??= created;
+			});
+			if (session === undefined) throw new Error("The command could not start a session.");
+			await command.send(session, text, context, host);
+		} catch (error) {
+			// Navigation can unmount the start screen before a command fails. Keep the refusal observable.
+			if (session !== undefined) reportError("codex-ui: new-session command failed", error, context);
+			throw error;
+		}
+	};
 }
