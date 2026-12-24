@@ -1,5 +1,10 @@
 /* Quiet workspace. Use the existing tabs, focus/drag markers and safe areas. */
 
+[data-coding-app="desktop"],
+:where([data-coding-area]) > [data-pane-layout][data-form="split"] > div {
+	--dc-band: var(--dc-session-band);
+}
+
 /* Pi measures the minimum band to decide whether all top groups can share
    the window title row. Keep that measurement and the two clearances intact,
    including a shorter native title row and enlarged text. Resolve the same
@@ -139,6 +144,107 @@
 [data-pane-tabs] :is([data-pane-group-menu], [data-coding-add])::before {
 	border-radius: var(--dc-radius-row);
 }
+/* A permanent Chat tab doubles as the session title. The native tab stays
+   the hit target; the adjacent chevron is an independent menu button. */
+[data-coding-area] > [data-pane-layout][data-form="split"] [data-pane-group] > [data-pane-tabs] {
+	--tab-edge: var(--dc-line);
+	& [data-pane-tab] {
+		block-size: min(var(--dc-session-tab), calc(var(--tab-height) - 4px));
+	}
+}
+[data-pane-tabs] [data-pane-tab="transcript"]:has([data-dc-chat-title]) {
+	& > [role="tab"] {
+		padding-inline: var(--dc-space-2) 0;
+		&:last-child {
+			padding-inline-end: var(--dc-space-2);
+		}
+		& [data-pane-title] {
+			display: none;
+		}
+	}
+	& [data-dc-chat-title] {
+		display: flex;
+		align-items: center;
+		min-inline-size: 0;
+		gap: 7px;
+		font: var(--dc-type-action);
+		pointer-events: none;
+		& > svg {
+			flex: none;
+		}
+		& > bdi {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+	&:has([data-popup-open]) {
+		background: var(--dc-press);
+		color: var(--dc-ink);
+	}
+}
+[data-pane-tabs][data-pane-solo="transcript"]:has([data-dc-chat-title]) {
+	container-type: inline-size;
+	padding-inline-start: calc(var(--dc-space-2) + var(--band-clear-left, 0px));
+	&:dir(rtl) {
+		padding-inline-start: calc(var(--dc-space-2) + var(--band-clear-right, 0px));
+	}
+	& [data-pane-tab][data-active] {
+		max-inline-size: min(30rem, 100cqi - 2 * var(--dc-control-height));
+		border-radius: calc(var(--dc-session-tab) / 2);
+		&:is(:hover, :has([data-popup-open])) {
+			background: var(--dc-selection);
+		}
+	}
+	& [data-pane-group-end] {
+		order: 1;
+		margin-inline: auto 0;
+	}
+	&:has([data-dc-share]) [data-pane-group-end] {
+		margin-inline-start: 0;
+	}
+}
+[data-pane-tabs] :is([data-dc-chat-menu-button], [data-dc-share]) {
+	--app-region: no-drag;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	padding: 0;
+	border: none;
+	background: none;
+	color: inherit;
+	block-size: 100%;
+	inline-size: var(--dc-space-6);
+	border-radius: inherit;
+	cursor: pointer;
+	&:focus-visible {
+		outline: var(--dc-focus);
+		outline-offset: var(--dc-focus-inset);
+	}
+	& svg {
+		width: var(--dc-icon-mini);
+		height: var(--dc-icon-mini);
+	}
+}
+[data-pane-tabs] [data-dc-share] {
+	display: none;
+	margin-inline-start: auto;
+	border-radius: var(--dc-radius-row);
+	inline-size: var(--dc-control-height);
+	block-size: var(--dc-session-tab);
+	color: var(--dc-ink);
+	& svg {
+		width: var(--dc-icon-tool);
+		height: var(--dc-icon-tool);
+	}
+	&:hover {
+		background: var(--dc-hover);
+	}
+}
+[data-pane-tabs][data-pane-solo="transcript"] [data-dc-share] {
+	display: inline-flex;
+}
 [data-pane-group] [data-pane-header] {
 	border-color: var(--dc-keyline);
 }
@@ -180,6 +286,9 @@
 	[data-coding-app="desktop"],
 	[data-pane-layout][data-form="split"] > div {
 		--dc-band-size: var(--dc-touch-row);
+	}
+	[data-pane-tabs] [data-dc-chat-menu-button] {
+		inline-size: var(--dc-control-height);
 	}
 	[data-pane-tabs] :is([data-pane-close], [data-pane-group-menu], [data-coding-add])[data-icon-button] {
 		min-height: 34px;

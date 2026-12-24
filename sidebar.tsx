@@ -24,9 +24,15 @@ import {
 	useMe,
 	useMessages,
 	useNarrowViewport,
+	useRegistry,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
-import { messages as chromeMessages, MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
+import {
+	messages as chromeMessages,
+	HostNeedsSeparateBar,
+	MeModalRoute,
+	TitleBarItem,
+} from "@earendil-works/pi-roam/v1/web/chrome";
 import type { RailModel, RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { useModalRouteHref } from "@earendil-works/pi-roam/v1/web/kit";
 import { type ReactElement, type ReactNode, useLayoutEffect, useRef, useState } from "react";
@@ -51,6 +57,7 @@ type Slots = {
 	label: string | null;
 	settings: HTMLElement | null;
 	collapse: HTMLElement | null;
+	collapsed: boolean;
 };
 
 /** Pi splits the rail and footer into separate components. Track only structural
@@ -60,6 +67,7 @@ function slots(sidebar: Element): Slots {
 	const inbox = foot?.querySelector<HTMLElement>("[data-coding-inbox-entry]") ?? null;
 	return {
 		foot,
+		collapsed: sidebar.hasAttribute("data-collapsed"),
 		inbox,
 		waiting: !!inbox?.querySelector("[data-coding-inbox-badge]"),
 		pressed: inbox?.getAttribute("aria-pressed") === "true",
@@ -75,6 +83,7 @@ function slots(sidebar: Element): Slots {
 
 function useSidebar() {
 	const head = useRef<HTMLDivElement>(null);
+	const toggle = useRef<HTMLButtonElement>(null);
 	const [view, setView] = useState<Slots>();
 	useLayoutEffect(() => {
 		const sidebar = head.current?.closest("[data-coding-sidebar]");
@@ -82,19 +91,28 @@ function useSidebar() {
 		const sync = () => setView(slots(sidebar));
 		// Preserve the focus of the native collapse control across the switch
 		// between the compact footer and the full sidebar header.
+		let focusFrame = 0;
 		const focusToggle = () => {
 			const compact = sidebar.hasAttribute("data-collapsed");
 			const native = sidebar.querySelector<HTMLElement>("[data-coding-rail-collapse]");
-			const toggle = sidebar.querySelector<HTMLElement>("[data-dc-collapse]");
-			if (compact && document.activeElement === toggle) native?.focus({ preventScroll: true });
-			if (!compact && document.activeElement === native) toggle?.focus({ preventScroll: true });
+			cancelAnimationFrame(focusFrame);
+			if (compact && document.activeElement === toggle.current) native?.focus({ preventScroll: true });
+			if (!compact && document.activeElement === native) {
+				// In a native window the new control mounts in Pi's title bar after the rail opens.
+				focusFrame = requestAnimationFrame(() => {
+					if (document.activeElement === native || document.activeElement === document.body)
+						toggle.current?.focus({ preventScroll: true });
+				});
+			}
 		};
 		sync();
 		const changes =
 			"[data-coding-rail-foot], [data-coding-inbox-entry], [data-coding-inbox-badge], [data-coding-pi-settings], [data-coding-rail-collapse], [data-coding-new], [data-coding-level], [data-coding-item-of]";
 		const observer = new MutationObserver((records) => {
-			if (records.some((record) => record.attributeName === "data-collapsed" && record.target === sidebar))
+			if (records.some((record) => record.attributeName === "data-collapsed" && record.target === sidebar)) {
 				focusToggle();
+				return sync();
+			}
 			for (const record of records) {
 				if (record.type === "attributes") {
 					if (record.target instanceof Element && record.target.matches("[data-coding-inbox-entry]"))
@@ -115,9 +133,12 @@ function useSidebar() {
 			childList: true,
 			attributeFilter: ["aria-pressed", "aria-label", "data-collapsed"],
 		});
-		return () => observer.disconnect();
+		return () => {
+			observer.disconnect();
+			cancelAnimationFrame(focusFrame);
+		};
 	}, []);
-	return { head, view };
+	return { head, view, toggle };
 }
 
 function RailMenu({
@@ -153,13 +174,28 @@ function DesktopHeader({ model }: { model: RailModel }) {
 	const { t: chrome } = useMessages(chromeMessages);
 	const modalHref = useModalRouteHref();
 	const href = useLinkHref();
-	const { head, view } = useSidebar();
+	const { head, view, toggle } = useSidebar();
+	const separate = useRegistry(HostNeedsSeparateBar);
 	const root = model.source.useFacts(model.root);
 	const allowed = root.kind === "ready" ? root.value.makes : [];
 	const createProject = allowed.includes(Project.name);
 	const createSession = allowed.includes(SessionWorkspace.name);
 	const [adding, setAdding] = useState<"project" | "any">();
 	const close = () => setAdding(undefined);
+	const collapse = view?.collapse && (
+		<Hint text={t("collapseRail")}>
+			<button
+				type="button"
+				data-dc-collapse=""
+				ref={toggle}
+				aria-expanded="true"
+				aria-label={t("collapseRail")}
+				onClick={() => view.collapse?.click()}
+			>
+				<DockToRightIcon />
+			</button>
+		</Hint>
+	);
 	const menu = (trigger: ReactNode, name?: string) => (
 		<RailMenu
 			label={name}
@@ -198,6 +234,7 @@ function DesktopHeader({ model }: { model: RailModel }) {
 	return (
 		<>
 			<div ref={head} data-dc-rail-head="">
+				{separate && !view?.collapsed && collapse ? <TitleBarItem>{collapse}</TitleBarItem> : collapse}
 				{menu(
 					<>
 						Pi <KeyboardArrowDownIcon />
@@ -208,7 +245,14 @@ function DesktopHeader({ model }: { model: RailModel }) {
 					align="end"
 					trigger={
 						<Menu.Trigger data-dc-layers={model.thingsShown} aria-label={t("things")}>
-							<LayersIcon />
+							<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M2 4h12M4.5 8h7M6.5 12h3"
+									stroke="currentColor"
+									strokeWidth="1.2"
+									strokeLinecap="round"
+								/>
+							</svg>
 						</Menu.Trigger>
 					}
 				>
@@ -231,19 +275,6 @@ function DesktopHeader({ model }: { model: RailModel }) {
 						</Menu.Item>
 					))}
 				</RailMenu>
-				{view?.collapse && (
-					<Hint text={t("collapseRail")}>
-						<button
-							type="button"
-							data-dc-collapse=""
-							aria-expanded="true"
-							aria-label={t("collapseRail")}
-							onClick={() => view.collapse?.click()}
-						>
-							<DockToRightIcon />
-						</button>
-					</Hint>
-				)}
 			</div>
 			{view?.inbox && (
 				<button

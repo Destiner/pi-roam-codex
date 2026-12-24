@@ -175,6 +175,8 @@
 	/* Workspace, documents and viewers. The host resolves title-bar clearances. */
 	--dc-tree-row: 30px;
 	--dc-band: 40px;
+	--dc-session-band: 46px;
+	--dc-session-tab: 28px;
 	--dc-view-inset: min(7vw, var(--dc-space-6));
 	--dc-view-target: 30px;
 	--dc-view-band: max(var(--dc-band), calc(var(--dc-view-target) + 9px));
@@ -271,6 +273,7 @@
 @media (pointer: coarse) {
 	:root {
 		--dc-control-height: var(--dc-touch-control);
+		--dc-session-tab: var(--dc-touch-control);
 		--dc-row-min: var(--dc-touch-row);
 		--dc-summary-height: 40px;
 		/* Smaller editable text can zoom the viewport on iOS. */

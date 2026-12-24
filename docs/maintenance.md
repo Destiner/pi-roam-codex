@@ -18,6 +18,12 @@ The desktop sidebar uses `CodingRailSections` and `CodingRailRows`. It defaults 
 
 ## Desktop title bar
 
+On hosts requesting `HostNeedsSeparateBar`, the expanded sidebar contributes Collapse via Pi’s `TitleBarItem`; shared rows keep it beside the Pi menu. The compact rail keeps its native control. Check focus in both directions, and keep the real Search button so it captures the active pane on pointer-down.
+
+`chat-header.tsx` enhances the desktop coding app’s permanent `transcript` tab, not a phone strip, embedded session or file. The name and project come from `useLocate` for the frame’s validated session ID. Keep Pi’s tab button for selection, dragging, right-click and keyboard switching; only a click on the selected tab or its separate menu button opens the session menu.
+
+`commandsAt(tab)` must find the `app ${CodingApp}` view scope (`plugins/things/page-view.tsx`), not the focused file, page or overlay. While the menu masks the walk, follow that scope’s current handlers with `useCommandsVersion`. Check command IDs and availability in coding’s `SessionPinCommands`, sessions’ `SessionPlaceCommandsView` and things’ `TargetCommandsView` when updating Pi. Route picks through `runCommand`: Rename, Archive and Delete return native pages; never implement them as direct writes. Test with simulated commands, including permission loss, a missing link base, and navigation while open.
+
 `chrome.tsx` passes Pi’s title, page actions and drag regions through `TitleBarView`. The avatar menu opens `MeModalRoute`. The desktop sidebar supplies a portal target above its account row for Pi’s own Plugins link and connection output. Keep the connection live region mounted while connected, with no visible row. Test both rail widths and a page without a sidebar, where the indicators return to the bar. The phone bar keeps its original account slot because it can contain more than the profile.
 
 Routine plugin changes and available updates use `--dc-quiet`. Check the full and counted `PluginsChip` plus the changed `StateWord` in both the list and detail. Restart, missing installs, policy failures and connection problems retain Pi’s warning or error colors.
@@ -88,7 +94,7 @@ Completed standalone tools use Pi’s own FileCard text and press targets, style
 
 ## Workspace
 
-Quiet workspace: `workspace.css` keeps Pi's title-row clearances and drag regions, with a standard 40px desktop band. `reveal-tab.tsx` pans just the native strip when a newly active tab is clipped. `tool-panes.css` sets 30px desktop file rows and a 13px numbered code viewer. The terminal keeps Pi's palette, cell measurements, keyboard handling and saved list width. The plugin never reads file contents or terminal output to render these surfaces.
+Quiet workspace: `workspace.css` keeps Pi's title-row clearances and drag regions, with a 46px session band and 28px tabs where the desktop host allows, leaving the standard 40px viewer toolbars alone. `reveal-tab.tsx` pans just the native strip when a newly active tab is clipped. `tool-panes.css` sets 30px desktop file rows and a 13px numbered code viewer. The terminal keeps Pi's palette, cell measurements, keyboard handling and saved list width. The plugin never reads file contents or terminal output to render these surfaces.
 
 Code review threads use a FileCard for the first comment and a separate header on each reply. `tool-panes.css` matches both inside `data-vcs-thread` only. Below 26rem, check a long path, the author’s four actions, draft and resolved labels, and the order of the separator, comments and disclosure. Use simulated reviews, never real comments.
 

@@ -1,6 +1,7 @@
 // One observer shared by the surfaces needing a local DOM anchor.
 import { createPortal } from "@earendil-works/pi-roam/v1/web";
 import { type ReactNode, useLayoutEffect, useState } from "react";
+import { ChatHeader, chatTab } from "./chat-header.tsx";
 import { Inspection } from "./inspector.tsx";
 import { Activity, StepLink } from "./live-work.tsx";
 import { ProjectActions } from "./project.tsx";
@@ -17,6 +18,10 @@ const additions: Addition[] = [
 	{
 		selector: "[data-transcript-scroller] > [data-selectable]",
 		render: (list, key) => <QueueLabels key={key} list={list} />,
+	},
+	{
+		selector: chatTab,
+		render: (tab, key) => (tab instanceof HTMLButtonElement ? <ChatHeader tab={tab} key={key} /> : null),
 	},
 	{ selector: "[data-pane-tabs]", render: (band, key) => <RevealTab key={key} band={band} /> },
 	{ selector: "[data-coding-project-make]", render: (form, key) => <ProjectActions key={key} form={form} /> },
