@@ -2,7 +2,7 @@
 import { Tooltip } from "@earendil-works/elanor-react";
 import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
 import type { ProviderRows } from "@earendil-works/pi-roam/v1/providers";
-import { CheckIcon, KeyboardArrowDownIcon, Popover, usePopup } from "@earendil-works/pi-roam/v1/web";
+import { CheckIcon, KeyboardArrowDownIcon, Popover, usePopup, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import type { ModelPickerHandle } from "@earendil-works/pi-roam/v1/web/providers";
 import {
 	isValidElement,
@@ -15,6 +15,7 @@ import {
 	useState,
 } from "react";
 
+import { ModelPreferences } from "./contract.web.ts";
 import { Hint, HintPopup } from "./hint.tsx";
 
 type Data = {
@@ -54,7 +55,11 @@ export function Picker({ models, value, onChange, picker }: Data) {
 	const id = useId();
 	const selected = models.find((row) => row.provider === value?.provider);
 	const info = selected?.models.find((m) => m.model === value?.model);
-	const name = info?.name || value?.model || "Choose model";
+	const preferences = useRegistry(ModelPreferences);
+	const label = preferences?.find(
+		(item) => item.providerName === selected?.providerName && item.model === info?.model,
+	);
+	const name = label?.name || info?.name || value?.model || "Choose model";
 	// An unavailable model still has a saved effort. Match Pi's levelsShown:
 	// hide it only for a model known not to reason. Pi renders the warning.
 	const effort = value && (info === undefined || info.reasoning) ? labels[value.thinking] : null;
@@ -129,13 +134,24 @@ function Catalog({ id, models, value, onChange }: Omit<Data, "picker"> & { id: s
 		const active = box?.querySelector<HTMLElement>("label:has(input:checked)");
 		if (box && active) box.scrollTop = Math.max(0, active.offsetTop - (box.clientHeight - active.offsetHeight) / 2);
 	}, []);
+	const preferences = useRegistry(ModelPreferences);
 	const groups = models.filter((row) => row.models.length);
+	const preferred = new Map(preferences?.map((item) => [`${item.providerName}/${item.model}`, item]));
 	const terms = query.trim().toLowerCase().split(/\s+/);
-	const filtered = groups
+	const catalog = groups.map((row) => ({
+		...row,
+		models: row.models.map((m) => ({ ...m, preference: preferred.get(`${row.providerName}/${m.model}`) })),
+	}));
+	const shortlist = !query.trim() && catalog.some((row) => row.models.some((m) => m.preference?.favorite));
+	const filtered = catalog
 		.map((row) => ({
 			...row,
 			models: row.models.filter((m) => {
-				const text = `${row.name} ${row.providerName} ${m.name} ${m.model}`.toLowerCase();
+				if (shortlist)
+					return m.preference?.favorite || (row.provider === value?.provider && m.model === value.model);
+				const text = [row.name, row.providerName, m.name, m.model, m.preference?.alias, m.preference?.name]
+					.join(" ")
+					.toLowerCase();
 				return terms.every((t) => text.includes(t));
 			}),
 		}))
@@ -143,11 +159,11 @@ function Catalog({ id, models, value, onChange }: Omit<Data, "picker"> & { id: s
 	return (
 		<fieldset>
 			<legend>Model</legend>
-			{groups.reduce((n, r) => n + r.models.length, 0) > 6 && (
+			{(shortlist || query || groups.reduce((n, r) => n + r.models.length, 0) > 6) && (
 				<input
 					type="search"
 					aria-label="Search models"
-					placeholder="Search models"
+					placeholder={shortlist ? "Search all models" : "Search models"}
 					value={query}
 					onChange={(e) => search(e.target.value)}
 				/>
@@ -176,7 +192,7 @@ function Catalog({ id, models, value, onChange }: Omit<Data, "picker"> & { id: s
 												})
 											}
 										/>
-										<span>{m.name || m.model}</span>
+										<span>{m.preference?.name || m.name || m.model}</span>
 										<CheckIcon />
 									</label>
 								}

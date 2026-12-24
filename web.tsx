@@ -13,6 +13,7 @@ import {
 } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffect } from "react";
 import { TitleBar } from "./chrome.tsx";
+import { ModelPreferences } from "./contract.web.ts";
 import { PageAdditions } from "./page-additions.tsx";
 import { SessionPicker } from "./picker.tsx";
 import { codexUI } from "./plugin.ts";
@@ -36,7 +37,8 @@ import "./sidebar.css";
 import "./narrow.css";
 import "./rounded.css";
 
-export default defineFacet((_host, self) => {
+export default defineFacet((host, self) => {
+	host.serve(ModelPreferences, { compose: (table) => table.flatMap(({ value }) => value) });
 	pageHold(self, StaticSummaries);
 	self.contribute(CodingRailSections, [
 		{ part: codexUI.id("sidebar"), slot: "header", order: 1, component: SidebarHeader },

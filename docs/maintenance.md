@@ -91,3 +91,7 @@ Use sample data in both themes. Check the following with a mouse and keyboard on
 - Check pending notes, completed and failed tools, Copy and Steps. Confirm that hovering a summary does not trap wheel scrolling.
 - Test a settings dropdown, an invalid field, an empty list, a long description and the read-only version of a form. Verify the focus ring and disabled states.
 - Switch to a clipped tab and back. Check files, terminal sizing, document reflow, comments and the source editor. Check high contrast with native icons.
+
+## Model preferences
+
+The optional `destiner.codex-ui.model-preferences` web registry (v1, `contract.web.ts`) accepts model labels and favorites. Both pickers match the provider's built-in name and physical model ID, not the editable account name. With favorites available, an empty search shows them and the current selection; typing searches the entire catalog. With no matching favorites the full catalog remains visible. No provider keys or selection handlers are passed to contributors.
