@@ -60,7 +60,7 @@ div:is([data-markdown-documents-text], [data-files-markdown]) {
 		& blockquote {
 			padding-inline-start: 1.05em;
 			color: var(--dc-quiet);
-			border-inline-start: 3px solid light-dark(#dadada, #505050);
+			border-inline-start: 3px solid var(--dc-quote-rule);
 			&::before {
 				content: none;
 			}

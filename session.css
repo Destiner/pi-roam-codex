@@ -8,6 +8,7 @@ html:root {
 	--dc-canvas: light-dark(#fff, #181818);
 	--dc-ink: light-dark(#212121, #f1f1f1);
 	--dc-quiet: light-dark(#6b6b6b, #a0a0a0);
+	--dc-quote-rule: light-dark(#909090, #828282);
 	--dc-hover: light-dark(#0000000c, #ffffff12);
 	--dc-composer: light-dark(#f5f5f5, #363636);
 	--dc-edge: light-dark(#dedede, #414141);
@@ -161,9 +162,27 @@ div:has(> [data-coding-start-composer]) {
 [data-transcript] [data-transcript-markdown] li + li {
 	margin-block-start: 3px;
 }
+/* Quoted replies and Markdown use different renderers. Keep the native
+   reference preview, but separate each quote from the reply it introduces. */
+[data-transcript] [data-transcript-quoted] {
+	background: none;
+	border-radius: 0;
+	border-inline-start: 3px solid var(--dc-quote-rule);
+	padding: 0;
+	padding-inline-start: 11px;
+	font: 400 13px / 1.55 var(--dc-sans);
+	color: light-dark(#606060, #bcbcbc);
+	&:not(:first-child) {
+		margin-block-start: 12px;
+	}
+	& + p {
+		margin-block-start: 6px;
+	}
+}
 [data-transcript] [data-transcript-markdown] blockquote {
-	border-inline-start: 3px solid var(--dc-edge);
+	border-inline-start: 3px solid var(--dc-quote-rule);
 	padding-inline-start: 14px;
+	color: var(--dc-quiet);
 }
 [data-transcript] [data-transcript-markdown] blockquote::before {
 	content: none;

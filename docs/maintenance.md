@@ -38,6 +38,8 @@ Style the Search wrapper, not just its input. Keep the invalid border and focus 
 
 `activity.css` hides icons and Cancel only on compaction markers. Keep the same marker mounted through completion so Pi announces the change and opens the summary where available.
 
+`Message.Quote` uses `data-transcript-quoted`, not the Markdown renderer. Its compact reference and Pi’s message disclosure stay native. Check both renderers plus file and document blockquotes when changing `--dc-quote-rule`.
+
 ## Requests and access
 
 `requests.css` styles Pi’s live request cards, committed reply cards, Review sheets and Inbox details. Review is portalled, so match the request heading inside the sheet rather than assuming the transcript is an ancestor. Preserve hidden and inert forms during rechecks, the current recipient, electorate, expiry, warnings and outcome. Test with sample data and inert permissions, never a live grant.
