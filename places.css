@@ -48,6 +48,18 @@
 		font: 400 13px / 1.42 var(--dc-sans);
 	}
 }
+[data-things-row-sheet] > [class$="_row_sheet_head"] {
+	--semantic-dimension-size-icon: 16px;
+	padding-inline-start: 0;
+	& > [class$="_row_sheet_icon"] {
+		border-radius: 7px;
+		color: var(--dc-quiet);
+	}
+	& [class$="_row_sheet_headText"]:has([data-mcp-status]) > :is(h2, span) {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+}
 [data-things-row-sheet] > div > div:has(> :is(h2, [data-things-row-rename]) + span) {
 	& > :first-child {
 		font: 550 17px / 1.4 var(--dc-sans);
@@ -107,6 +119,14 @@
 	[data-things-head] > div > :nth-child(2),
 	[data-things-head] > div [data-providers-status] {
 		font-size: 12px;
+	}
+	/* Don't force a long server name and its live status side by side. */
+	[data-things-row-sheet] > div > div[class$="_row_sheet_headText"]:has(> span > [data-mcp-status]) {
+		display: flex;
+		& > span:last-child {
+			align-self: flex-start;
+			text-align: start;
+		}
 	}
 }
 

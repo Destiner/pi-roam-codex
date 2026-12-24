@@ -44,6 +44,8 @@ Style the Search wrapper, not just its input. Keep the invalid border and focus 
 
 `settings.css` reserves space for actions inside the shared `ValueRow` end slot. Test narrow rows with a long description, multiple actions, translated labels and keyboard focus. Keep regular pickers and inputs on their original grid. The access popup uses this same row for Take back. Verify the dock counter and the two-icon rail mark independently.
 
+`extensions.css` styles MCP’s Text and Chip status variants without matching the not-loaded Notice. The empty tool list is an unmarked paragraph directly in the sheet rows or first in the file-server stack. Check both forms, the settings list and long server names at narrow pane widths.
+
 ## Activity
 
 While a run is active, `live-work.tsx` adds a disclosure next to Pi’s native Steps button. It only reads the first line of the current description already shown by Pi. Expanding reveals Pi’s own steps; a press there opens Steps. When the run ends, the disclosure unmounts and Pi’s summary takes its place. If Pi changes its data attributes, check `activity.css`, `live-work.tsx`, `session.css` and `web.tsx` against the new version.

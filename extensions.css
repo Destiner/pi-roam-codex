@@ -1,5 +1,24 @@
-/* Providers keep Pi's status dot, management rights, API key, sign-in and
-   warning states. No generated status text, credential inspection or overrides. */
+/* Use the same reading size for config locations and other group headings.
+   Keep the full path selectable, even for long unbroken folder names. */
+[data-mcp-files-place] [data-mcp-files-folder] {
+	font: 500 13px / 1.45 var(--dc-sans);
+	color: var(--dc-pf-sub);
+	letter-spacing: 0;
+	padding: 12px 2px 6px;
+	margin: 0;
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+[data-mcp-files-place] :is([data-mcp-file-path], [data-mcp-file-reason]) {
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+/* Live connection and sign-in states use the same dot and label in the
+   list, settings header and detail sheet. Never target a refusal notice. */
+p[data-mcp-status],
+span[data-mcp-status][data-variant="soft"],
+[data-ssh-status="ready"],
 [data-providers-status] {
 	font: 400 13px / 1.4 var(--dc-sans);
 	color: var(--dc-quiet);
@@ -7,10 +26,92 @@
 [data-providers-status="signInAgain"] {
 	color: var(--semantic-color-text-warning);
 }
+[data-mcp-files-place] {
+	container: dc-servers / inline-size;
+}
+[data-mcp-files-place] button[data-mcp-file-server] {
+	grid-template-columns: minmax(0, 1fr) fit-content(65%);
+	padding-block: 6px;
+	& [class$="_rows_label"] {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+}
+/* In a narrow settings pane give the status its own line instead of
+   breaking either the server name or the tool count into fragments. */
+@container dc-servers (inline-size < 21rem) {
+	[data-mcp-files-place] button[data-mcp-file-server] {
+		grid-template-columns: minmax(0, 1fr) 14px;
+		row-gap: 2px;
+		& [class$="_rows_end"] {
+			display: contents;
+		}
+		& [data-mcp-status] {
+			grid-area: 2 / 1;
+			justify-self: start;
+		}
+		& [class$="_rows_end"] > svg {
+			grid-area: 1 / 2 / span 2;
+		}
+	}
+}
+:is(p, span)[data-mcp-status] {
+	display: inline-flex;
+	align-items: center;
+	min-inline-size: 0;
+	margin: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	text-align: start;
+	gap: 0;
+	&[data-variant="soft"] {
+		background: none;
+		box-shadow: none;
+		padding: 0;
+		& span {
+			font: inherit;
+			margin: 0;
+			padding: 0;
+			text-box: normal;
+		}
+		&::before {
+			content: "";
+			border-radius: 50%;
+			background: var(--semantic-color-icon-warning);
+		}
+		&[data-semantic="negative"]::before {
+			background: var(--semantic-color-icon-negative);
+		}
+	}
+}
+span[data-mcp-status][data-variant="soft"]::before,
+p[data-mcp-status] > [data-status],
 [data-providers-status] > span:first-child {
+	flex: none;
 	inline-size: 7px;
 	block-size: 7px;
 	margin-inline-end: 6px;
+}
+/* ToolList's empty line has no data marker. It is first in the sheet's
+   rows, directly for a managed server or inside the file server's stack. */
+[data-things-row-sheet]:has([class$="_row_sheet_line"] > [data-mcp-status])
+	:is([class$="_row_sheet_rows"], [class$="_row_sheet_rows"] > div:first-child)
+	> p:first-child {
+	font: 400 13px / 1.5 var(--dc-sans);
+	color: var(--dc-quiet);
+	margin: 0;
+}
+:is(
+		[data-providers-models-list],
+		[data-providers-models-sheet],
+		[data-providers-headers-sheet],
+		[data-things-pick-sheet]
+	)
+	p:has(+ ul[class$="_rows_list"]:empty),
+[data-providers-no-models] > p,
+[data-ssh-host-key] > p[class*="text-module_text__"]:not([data-ssh-trusted]) {
+	font: 400 13px / 1.5 var(--dc-sans);
+	color: var(--dc-quiet);
 }
 [data-providers-settings] [data-providers-advanced] {
 	display: flex;
