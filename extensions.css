@@ -164,6 +164,9 @@ p[data-mcp-status] > [data-status],
 	font: 550 21px / 1.3 var(--dc-sans);
 	letter-spacing: -0.025em;
 }
+:is([data-chrome-plugins], [data-chrome-plugin-view]) [class$="_plugins_page_state"][data-state="changed"] {
+	color: var(--dc-quiet);
+}
 [data-chrome-plugins] [data-chrome-plugins-status] {
 	font: 400 13px / 1.4 var(--dc-sans);
 }

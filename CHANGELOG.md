@@ -1,6 +1,7 @@
 ## Unreleased
 
 - Matched Back links and secondary actions across settings, sharing, Inbox and plugin pages.
+- Muted routine plugin changes and updates without hiding warnings. Redrew nine Rounded icons, including the plugin change indicator.
 - Unified request cards, Review dialogs, Inbox decisions and confirmations, including the phone drawers.
 - Aligned temporary Admin indicators and fixed clipped Take back and other actions beside long row descriptions.
 - Simplified MCP server statuses, folder headings and empty states. Narrow panels stack metadata below names.

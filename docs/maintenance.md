@@ -16,9 +16,13 @@ The desktop sidebar uses `CodingRailSections` and `CodingRailRows`. It defaults 
 
 `chrome.tsx` passes Pi’s title, page actions and drag regions through `TitleBarView`. The avatar menu opens `MeModalRoute`. The desktop sidebar supplies a portal target above its account row for Pi’s own Plugins link and connection output. Keep the connection live region mounted while connected, with no visible row. Test both rail widths and a page without a sidebar, where the indicators return to the bar. The phone bar keeps its original account slot because it can contain more than the profile.
 
+Routine plugin changes and available updates use `--dc-quiet`. Check the full and counted `PluginsChip` plus the changed `StateWord` in both the list and detail. Restart, missing installs, policy failures and connection problems retain Pi’s warning or error colors.
+
 ## Rounded icons
 
 The Rounded set is drawn on a 24-unit grid with a 1.6 stroke and a 16px base size. Its variants keep Pi's existing SVG controls, hit targets, colors, focus states and accessible labels. `rounded.css` masks only recognized single-path Elanor symbols with `rounded.svg`, a single local sprite bundled by Pi. No icon font, external service or per-render DOM scan. Unknown shapes, print and forced colors use native artwork. After an Elanor update, regenerate the sprite and stylesheet with `node scripts/rounded.mjs /path/to/@earendil-works/elanor-icons-react/dist` from this folder. The generator is never run by Pi.
+
+Inspect changed paths both enlarged and at 16px, with the actual mask. Use absolute moves for independent shapes such as the checkmark inside `published-with-changes`; relative moves there depend on the preceding arrowhead’s endpoint. Keep strokes inside each 24-unit sprite cell.
 
 ## Model and effort picker
 

@@ -32,6 +32,11 @@
 	font: 500 12px / 1.5 var(--dc-sans);
 	gap: 5px;
 }
+/* Routine changes aren't warnings. Leave restart, failure, policy and
+   connectivity states on Pi's semantic colors. */
+[data-plugins-link] :is([data-plugins-chip="changed"], [data-plugins-chip="updates"]) {
+	color: var(--dc-quiet);
+}
 [data-connection] svg,
 [data-plugins-chip] svg {
 	width: 16px;
