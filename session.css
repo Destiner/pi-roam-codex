@@ -32,6 +32,8 @@ html:root {
 }
 /* Keep the scroller edge-to-edge. Both rows and dock use the same 736px measure. */
 [data-transcript-scroller] > [data-selectable],
+[data-transcript-handed] > div > div,
+div:has(> [data-transcript-loading]),
 div:has(> [data-main-foot]),
 div:has(> [data-coding-start-composer]) {
 	--transcript-column-padding: 16px;
@@ -40,7 +42,8 @@ div:has(> [data-coding-start-composer]) {
 	max-inline-size: 768px;
 	padding-inline: 16px;
 }
-[data-transcript-scroller] > [data-selectable] {
+[data-transcript-scroller] > [data-selectable],
+[data-transcript-handed] > div > div {
 	padding-block-start: 26px;
 }
 /* Let the last reply rest above the composer. The gap scrolls away with
@@ -75,7 +78,8 @@ div:has(> [data-coding-start-composer]) {
 		transform: rotate(1turn);
 	}
 }
-[data-transcript] [data-row-key]:has([data-transcript-user]) {
+[data-transcript] [data-row-key]:has([data-transcript-user]),
+[data-transcript-handed] div:has(> [data-transcript-handed-row]) {
 	padding-block: 16px 22px;
 }
 /* Elanor reserves the timestamp's width with an invisible ::after. Remove that too,
@@ -87,30 +91,92 @@ div:has(> [data-coding-start-composer]) {
 [data-transcript-user][data-time][data-pending] > :first-child > div > time[datetime] {
 	display: none;
 }
-[data-transcript] [data-transcript-user="own"][data-align="end"]:has(> div) {
-	grid-template-columns: minmax(0, 1fr) auto fit-content(70%);
-}
-@container conversation (width < 560px) {
-	[data-transcript] [data-transcript-user="own"][data-align="end"]:has(> div) {
-		grid-template-columns: minmax(0, 1fr) auto fit-content(88%);
+/* Live and loading lists use Pi's module-scoped column container, not
+   the plugin's named start column. Query the nearest inline-size host. */
+[data-transcript-user="own"],
+[data-transcript-loading] > [data-align="end"] {
+	--dc-own-width: 70%;
+	@container (inline-size < 560px) {
+		--dc-own-width: 88%;
+	}
+	& > :first-child {
+		max-inline-size: 100%;
+		border-radius: 22px;
+		background: light-dark(#f1f1f1, #303030);
+		padding: 10px 16px;
+		font: var(--dc-body);
 	}
 }
-[data-transcript] [data-transcript-user="own"] > :first-child {
-	max-inline-size: 100%;
-	border-radius: 22px;
-	background: light-dark(#f1f1f1, #303030);
-	padding: 10px 16px;
-	font: var(--dc-body);
+[data-transcript-user="own"][data-align="end"] {
+	grid-template-columns: minmax(0, 1fr) auto fit-content(var(--dc-own-width));
 }
-/* The native 60% pending opacity compounds with the muted queue label.
-   Keep a visible pending state without washing out delivery information. */
-[data-transcript] [data-transcript-user][data-pending]:has([data-transcript-note]) {
+[data-transcript-loading] > [data-align="end"] {
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, var(--dc-own-width));
+}
+/* Incoming messages carry their own attribution, unlike an assistant
+   answer. Let Pi's 85% grid track set the measure, not a second 480px cap. */
+[data-transcript] [data-transcript-user][data-align="start"] {
+	& > :first-child {
+		max-inline-size: 100%;
+		padding: 12px 16px;
+		gap: 6px;
+		background: var(--dc-fill);
+		border: 1px solid var(--dc-border);
+		border-radius: 16px;
+		color: var(--dc-ink);
+		font: var(--dc-body);
+	}
+	& [data-transcript-sender] {
+		display: flex;
+		align-items: flex-start;
+		gap: 6px;
+		color: var(--dc-quiet);
+		font: var(--semantic-typography-ui-label);
+		/* A subagent's failure or stop follows its name. Keep both visible. */
+		white-space: normal;
+		overflow: visible;
+		overflow-wrap: anywhere;
+		& svg {
+			flex: none;
+			inline-size: 16px;
+			block-size: 16px;
+			margin: 1px 0 0;
+		}
+	}
+	& [data-transcript-sender-open] {
+		min-inline-size: 0;
+		align-items: flex-start;
+		text-align: start;
+		white-space: normal;
+		overflow-wrap: anywhere;
+		@media (pointer: coarse) {
+			padding-block: 5px;
+			margin-block: -5px;
+		}
+		&:is(:hover, :focus-visible) {
+			color: var(--dc-ink);
+			text-decoration: none;
+		}
+	}
+	@container (inline-size < 560px) {
+		grid-template-columns: fit-content(100%) auto minmax(0, 1fr);
+		& > :first-child {
+			padding: 10px 13px;
+			border-radius: 14px;
+		}
+	}
+}
+/* Consecutive inputs can share one queue label. Keep the pending fade
+   without washing out the sender on messages without their own note. */
+[data-transcript] [data-transcript-user][data-pending]:has([data-transcript-note], [data-transcript-sender]) {
 	--semantic-number-opacity-message-pending: 0.82;
-	& [data-transcript-note] {
+	& [data-transcript-note],
+	& [data-transcript-sender] {
 		color: color-mix(in srgb, var(--dc-ink) 42%, var(--dc-quiet));
 	}
 }
-[data-transcript] :is([data-transcript-user], [data-transcript-markdown]) {
+[data-transcript-user],
+[data-transcript] [data-transcript-markdown] {
 	--semantic-typography-ui-primary: var(--dc-body);
 	--semantic-typography-prose-primary: var(--dc-body);
 	--semantic-typography-primary: var(--dc-body);
@@ -146,6 +212,10 @@ div:has(> [data-coding-start-composer]) {
 [data-transcript-markdown] {
 	--dc-link: light-dark(#1266b7, #50abff);
 	--dc-code-bg: light-dark(#f6f6f6, #232323);
+}
+/* Give code inside an incoming report contrast with its tinted card. */
+[data-transcript-agent-output] [data-transcript-markdown] {
+	--dc-code-bg: var(--dc-canvas);
 }
 [data-transcript] [data-transcript-markdown] [data-text-context="prose"] > * + * {
 	margin-block-start: 14px;

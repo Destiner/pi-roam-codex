@@ -42,6 +42,10 @@ Back navigation has two forms: session Settings, Models, Share and Inbox use but
 
 ## Transcript
 
+`data-transcript-user` with `data-align="start"` covers messages from people, agents, subagents and plugins, not ordinary assistant answers. Keep Pi’s sender label, optional Open button, outcome and Show more controls intact. Test a long sender, a queued pair sharing one note and a collapsed Markdown report with code.
+
+Pi’s live and loading lists scope the column’s container name to their CSS module. Query the nearest inline-size container, not the plugin’s named start column. Check both sides of 560px and compare `data-transcript-handed` with the same pending message after the list loads.
+
 `session.css` adds 40px to Pi’s existing dock reservation only when a composer is present. Keep that space in the scrolling content so the last reply clears the composer without shrinking the viewport. The history spinner uses the native loading row and disabled gap button; verify the row height, accessible text and Retry action when upgrading Pi.
 
 `activity.css` hides icons and Cancel only on compaction markers. Keep the same marker mounted through completion so Pi announces the change and opens the summary where available.

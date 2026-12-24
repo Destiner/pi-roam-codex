@@ -216,14 +216,15 @@
 /* Keep the existing 16px column inset. Don't replace the dock's safe-area
    calculation or the keyboard-up policy for the native footer. */
 [data-coding-strip-body] {
-	& [data-transcript] [data-transcript-user="own"][data-align="end"]:has(> div) {
-		grid-template-columns: minmax(0, 1fr) auto fit-content(87%);
+	& :is([data-transcript-user="own"], [data-transcript-loading] > [data-align="end"]) {
+		--dc-own-width: 87%;
+		& > :first-child {
+			padding: 9px 14px;
+			border-radius: 19px;
+		}
 	}
-	& [data-transcript] [data-transcript-user="own"] > :first-child {
-		padding: 9px 14px;
-		border-radius: 19px;
-	}
-	& [data-transcript-scroller] > [data-selectable] {
+	& [data-transcript-scroller] > [data-selectable],
+	& [data-transcript-handed] > div > div {
 		padding-block-start: 10px;
 	}
 	& [data-main-foot]:has([data-composer]) {
