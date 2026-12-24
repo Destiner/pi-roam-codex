@@ -1,3 +1,33 @@
+/* Match the make header's icon edge to the groups below, without changing
+   the sheet gutter or any kind's form. */
+:is([data-things-make-step], [data-things-make-group]) {
+	& > :has(> div > :is([data-things-make-name-open], [data-things-make-name])) {
+		padding-inline: 0;
+		& > span:first-child {
+			border-radius: 8px;
+		}
+	}
+	& :is([data-things-make-name-open], [data-things-make-name]) {
+		min-inline-size: 0;
+		box-sizing: border-box;
+	}
+	& [data-things-make-name-open] {
+		white-space: normal;
+		/* The icon mask follows the SVG box. Centre a square pencil on
+		   the first line instead of stretching it to the line height. */
+		& > svg {
+			flex: none;
+			inline-size: 16px;
+			block-size: 16px;
+			margin-block-start: calc((1lh - 16px) / 2);
+		}
+		&:focus-visible {
+			outline: 2px solid var(--dc-ring);
+			outline-offset: 2px;
+		}
+	}
+}
+
 /* Style Pi's make step, retaining its destination, Back, name editor, real
    model/folder pickers and every validation and permission message. */
 [data-sheet-frame="modal"]:has([data-coding-project-make]) {
@@ -39,8 +69,9 @@
 [data-things-make-step]:has([data-coding-project-make]) [data-things-make-name-open] svg {
 	font: inherit;
 	color: var(--dc-quiet);
-	width: 15px;
-	height: 15px;
+	inline-size: 15px;
+	block-size: 15px;
+	margin-block-start: 0;
 }
 [data-things-make-step]:has([data-coding-project-make])
 	:is([data-things-make-name-open], [data-things-make-name]):focus-visible {

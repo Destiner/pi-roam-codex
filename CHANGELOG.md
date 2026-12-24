@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Grouped provider sign-in links with their waiting status and separated help from Cancel. Long method names now wrap, and device-code steps line up with their numbers.
+- Fixed the stretched edit pencil on creation sheets, softened selected rows, and kept Radius and port actions readable in narrow settings panes.
 - Gave incoming messages a softer rounded background, more room for text and a sender line that wraps without hiding failed or stopped outcomes.
 - Matched the first outgoing message and loading placeholder to the loaded conversation, including in narrow panes.
 - Matched the sender and text styling in code review threads. Long names, paths and timestamps no longer compete with the action buttons in narrow panes.

@@ -153,6 +153,7 @@ div[class^="chord_"][class$="_rows_note"] {
 			min-block-size: max(48px, var(--semantic-dimension-size-x-large));
 		}
 		&[data-current] {
+			background: var(--dc-selection);
 			font-weight: var(--semantic-font-weight-ui-selected);
 		}
 		&[data-tone="action"] {
@@ -291,7 +292,9 @@ ul[class$="_rows_list"] {
    dropdowns, editable fields and plain values on their native grid. */
 ul[class$="_rows_list"]
 [class$="_rows_row"]:has(
-	> [class$="_rows_end"] > :is([data-hierarchy], [data-copy-state], [class*="stack-module_row__"])
+	> [class$="_rows_end"]
+		> :is([data-hierarchy], [data-copy-state], [class*="stack-module_row__"], [data-radius-remote-url]),
+	> [class$="_rows_end"] > :where([class$="_rows_value"]) > [data-radius-profile-account]
 ) {
 	grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr) fit-content(50%);
 	&[data-iconless] {
@@ -316,6 +319,32 @@ ul[class$="_rows_list"]
 		}
 		& > button[data-hierarchy="tertiary"][data-semantic="neutral"]:not([data-icon-button]) {
 			color: var(--dc-ink);
+		}
+	}
+}
+/* External row actions are controls, not prose. Radius puts one in the
+   normally ellipsized value slot. Keep the whole link and its focus ring. */
+[class$="_rows_row"]:has(:is([data-ports-open], [data-radius-remote-url], [data-radius-profile-account])) {
+	& > [class$="_rows_label"] {
+		padding-block: 7px;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	& [class$="_rows_value"] {
+		white-space: normal;
+		overflow: visible;
+	}
+	& a[target="_blank"] {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--dc-unit);
+		color: var(--dc-ink);
+		font: 450 13px / 1.4 var(--dc-sans);
+		text-align: end;
+		text-underline-offset: 2px;
+		overflow-wrap: anywhere;
+		@media (width < 48rem), (pointer: coarse) {
+			min-block-size: 44px;
 		}
 	}
 }
