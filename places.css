@@ -164,10 +164,9 @@
 		outline-offset: 3px;
 	}
 }
-:is([data-things-workspace-settings], [data-things-thing-settings]) [data-things-settings-up] {
-	color: var(--dc-pf-sub);
-	font: 440 13px / 1.4 var(--dc-sans);
-	margin-block-end: 6px;
+/* The larger Back target and the header's top inset supply the gap. */
+[data-coding-session-settings]:has([data-coding-session-settings-back]) {
+	gap: 0;
 }
 :is([data-things-workspace-settings], [data-things-thing-settings]) > h3,
 :is([data-things-share-actions], div:has(> div > [data-things-share-list])) > h3 {

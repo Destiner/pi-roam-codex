@@ -133,7 +133,44 @@
 	--semantic-color-background-fill-ghost-neutral-hover: var(--dc-hover);
 	--semantic-color-background-fill-ghost-neutral-active: var(--dc-press);
 }
-/* Native neutral disclosure buttons otherwise inherit the blue link color. */
+/* Back and Up can be buttons or links. Keep both flush with the heading
+   and leave actual links in prose, status notices and help text alone. */
+:is(
+		[data-coding-session-settings-back],
+		[data-things-settings-up],
+		[data-things-settings-back],
+		[data-chrome-plugin-up],
+		[data-providers-models-back],
+		[data-things-add-back],
+		[data-coding-inbox-detail] > button[class$="_inbox_back"],
+		[data-vcs-all-files]
+	)[data-hierarchy="tertiary"][data-semantic="neutral"] {
+	align-self: flex-start;
+	gap: 3px;
+	max-inline-size: 100%;
+	min-block-size: var(--dc-unit);
+	padding: 0;
+	font: 440 13px / 1.4 var(--dc-sans);
+	color: var(--dc-quiet);
+	background: transparent;
+	text-align: start;
+	text-decoration: none;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	&:is(:hover, :focus-visible, [data-touch-press]):not([data-disabled]) {
+		color: var(--dc-ink);
+	}
+	&[data-density="compact"]::after {
+		inset-block: 0;
+	}
+	&:dir(rtl) svg {
+		transform: scaleX(-1);
+	}
+	@media (width < 48rem), (pointer: coarse) {
+		min-block-size: 44px;
+	}
+}
+/* Neutral actions otherwise inherit Elanor's blue link color. */
 :is(
 		[data-sign-ins-more],
 		[data-chrome-plugins-more],
@@ -141,10 +178,31 @@
 		[data-backup-more],
 		[data-keys-show-all],
 		[data-keys-fold],
-		[data-subagents-archive-done]
-	)[data-semantic="neutral"] {
+		[data-subagents-archive-done],
+		[data-providers-doesnt-work],
+		[data-chrome-source-notice-dismiss],
+		[data-ssh-password-replace],
+		[data-ssh-key-replace],
+		[data-ssh-sign-in-replace],
+		[data-ssh-sign-in-cancel],
+		[data-ssh-check-again],
+		[data-device-link-make],
+		[data-coding-inbox-item] [class$="_inbox_undo"],
+		[data-transcript-gap=""] > button
+	)[data-hierarchy="tertiary"][data-semantic="neutral"] {
 	color: var(--dc-quiet);
-	&:enabled:hover {
+	font: 450 13px / 1.4 var(--dc-sans);
+	/* The transcript gap is a fixed 32px row, including on phones. */
+	&:not([data-transcript-gap] > button) {
+		min-block-size: var(--dc-unit);
+		max-inline-size: 100%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+		@media (width < 48rem), (pointer: coarse) {
+			min-block-size: 44px;
+		}
+	}
+	&:enabled:is(:hover, :focus-visible, [data-touch-press]) {
 		color: var(--dc-ink);
 	}
 }

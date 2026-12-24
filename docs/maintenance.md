@@ -32,6 +32,8 @@ Everyday controls (Balanced) use 32px desktop controls, 10px corners, light and 
 
 Style the Search wrapper, not just its input. Keep the invalid border and focus colors on standalone fields and multiline editors. Check touch targets with edge taps: the height of a settings row does not extend to the button inside it.
 
+Back navigation has two forms: session Settings, Models, Share and Inbox use buttons; workspace Settings and Plugins use anchors. `controls.css` targets both with the same 13px label. Check long names, RTL, keyboard focus, and the 44px narrow target without restyling links in prose.
+
 ## Transcript
 
 `session.css` adds 40px to Pi’s existing dock reservation only when a composer is present. Keep that space in the scrolling content so the last reply clears the composer without shrinking the viewport. The history spinner uses the native loading row and disabled gap button; verify the row height, accessible text and Retry action when upgrading Pi.
