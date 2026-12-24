@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Centralized shared styles, layout measurements and component patterns without changing the default look. Added a [design guide](docs/design-system.md) and `npm run check:design` to catch drift.
+- Centralized shared styles, layout measurements and component patterns without changing the default look. Added a [design guide](docs/design-system.md) and `node scripts/check-design.mjs` to catch drift.
 - Moved **Queued** and **Steered** above each pending message, including consecutive messages. Matched the visible size of Edit and Cancel without changing their hit targets.
 - Simplified Steps into readable notes and compact tool groups. Expand a row for paths, output and timing. Failures and cancellations stay visible when collapsed.
 - Added removable image previews above the prompt and a blue drop target across the conversation. Supported sent images appear as compact thumbnails above their caption, with Pi’s own viewer and file actions.

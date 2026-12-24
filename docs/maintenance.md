@@ -4,9 +4,9 @@ The plugin targets Pi Roam 1.10.0. It uses public tokens and contribution points
 
 ## Local checks
 
-For style changes, start with the [design system](design-system.md) and `npm run check:design`. This source check needs only Node.
+For style changes, start with the [design system](design-system.md) and `node scripts/check-design.mjs`. This source check needs only Node.
 
-With the Pi Roam 1.10.0 development package available, run `npm install --ignore-scripts` and `npm run check` using a Node version supported by Pi Roam. The full check runs the design checks, TypeScript, Biome and `pi-roam plugin check .`. The plugin ID contains a hyphen, which can produce a tool naming warning. This web plugin registers no tools.
+With the Pi Roam 1.10.0 development package available, run `npm install --ignore-scripts` and `npm run check` using a Node version supported by Pi Roam. The plugin check runs TypeScript, Biome and `pi-roam plugin check .`. The plugin ID contains a hyphen, which can produce a tool naming warning. This web plugin registers no tools.
 
 To work on a local copy, give **Add plugin** the absolute path of the checkout instead of the Git source. Do not enable both copies. Use **Apply** to load changes, after reviewing all pending plugins.
 

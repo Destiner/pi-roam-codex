@@ -47,6 +47,6 @@ For example, try these **independently** on the document root in developer tools
 
 ## Before merging
 
-Run `npm run check:design` (Node only) or `npm run check` for the full plugin checks. [`scripts/check-design.mjs`](../scripts/check-design.mjs) checks import order, token references and cycles, common literal color and font mistakes, icon props, registered thumbnail lengths and selected cross-file dependencies. It scans the source, not computed styles or selector reachability.
+Run `node scripts/check-design.mjs` (Node only), then `npm run check` for the plugin checks. [`scripts/check-design.mjs`](../scripts/check-design.mjs) checks import order, token references and cycles, common literal color and font mistakes, icon props, registered thumbnail lengths and selected cross-file dependencies. It scans the source, not computed styles or selector reachability.
 
 For a refactor, compare the same sample content before and after in light and dark, desktop, narrow split and touch. Then deliberately change one role: verify the intended consumers **and** one unrelated surface. Test keyboard focus and a portal, plus forced colors when changing contrast or icons. See the [maintenance checklist](maintenance.md) for native behavior and upgrade checks.
