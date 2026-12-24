@@ -32,6 +32,12 @@ Everyday controls (Balanced) use 32px desktop controls, 10px corners, light and 
 
 Style the Search wrapper, not just its input. Keep the invalid border and focus colors on standalone fields and multiline editors. Check touch targets with edge taps: the height of a settings row does not extend to the button inside it.
 
+## Transcript
+
+`session.css` adds 40px to Pi’s existing dock reservation only when a composer is present. Keep that space in the scrolling content so the last reply clears the composer without shrinking the viewport. The history spinner uses the native loading row and disabled gap button; verify the row height, accessible text and Retry action when upgrading Pi.
+
+`activity.css` hides icons and Cancel only on compaction markers. Keep the same marker mounted through completion so Pi announces the change and opens the summary where available.
+
 ## Activity
 
 While a run is active, `live-work.tsx` adds a disclosure next to Pi’s native Steps button. It only reads the first line of the current description already shown by Pi. Expanding reveals Pi’s own steps; a press there opens Steps. When the run ends, the disclosure unmounts and Pi’s summary takes its place. If Pi changes its data attributes, check `activity.css`, `live-work.tsx`, `session.css` and `web.tsx` against the new version.

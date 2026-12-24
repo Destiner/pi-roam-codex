@@ -42,6 +42,38 @@ div:has(> [data-coding-start-composer]) {
 [data-transcript-scroller] > [data-selectable] {
 	padding-block-start: 26px;
 }
+/* Let the last reply rest above the composer. The gap scrolls away with
+   the transcript and adds to any space Pi reserves for dock notices. */
+[data-transcript]:has(~ div [data-main-foot] [data-composer]) [data-transcript-scroller] > [data-selectable] {
+	padding-block-end: calc(40px + var(--transcript-dock-overlap, 0px));
+}
+/* Preserve Pi's fixed-height history row and localized loading text for
+   screen readers. Reduced motion and forced colors show the words instead. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+	[data-transcript] :is([data-transcript-edge="loading"], [data-transcript-gap=""]:has(> button:disabled)) {
+		position: relative;
+		color: transparent;
+		& > button:disabled {
+			opacity: 0;
+		}
+		&::after {
+			content: "";
+			position: absolute;
+			box-sizing: border-box;
+			inline-size: 16px;
+			block-size: 16px;
+			border: 2px solid light-dark(#686868, #bcbcbc);
+			border-bottom-color: var(--dc-edge);
+			border-radius: 50%;
+			animation: dc-history-spin 0.85s linear infinite;
+		}
+	}
+}
+@keyframes dc-history-spin {
+	to {
+		transform: rotate(1turn);
+	}
+}
 [data-transcript] [data-row-key]:has([data-transcript-user]) {
 	padding-block: 16px 22px;
 }

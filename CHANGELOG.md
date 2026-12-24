@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Added 40px of space between the last message and the composer.
+- Simplified compaction to a text divider without icons or Cancel. The completed label still opens the summary when available.
+- Replaced the earlier-message loading label with a small centered spinner. Reduced motion and forced colors keep the text.
 - Moved desktop account access to the sidebar avatar menu and placed plugin and connection notices above the account row. Phone navigation is unchanged.
 
 ## [0.1.0]

@@ -264,7 +264,33 @@
 	> svg:first-child {
 	color: var(--semantic-color-text-negative);
 }
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+/* Keep Pi's single marker for both announcements and its summary action.
+   Only compaction uses a text-only divider, not handoffs or stopped runs. */
+[data-transcript] [data-transcript-marker="compacted"] {
+	--semantic-color-border-secondary: var(--dc-border);
+	min-block-size: var(--dc-summary-height);
+	gap: 14px;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--dc-quiet);
+	& :is(svg, [data-transcript-cancel-compaction]) {
+		display: none;
+	}
+	& > :first-child {
+		white-space: normal;
+		overflow-wrap: anywhere;
+		text-align: center;
+	}
+	& > [data-transcript-view-context] {
+		min-block-size: inherit;
+		&:is(:hover, :focus-visible) {
+			color: var(--dc-ink);
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+	}
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+	[data-transcript] [data-transcript-marker="compacted"][data-active] > span,
 	[data-transcript] [data-dc-work]:not(:hover, :focus-visible) > span {
 		background:
 			linear-gradient(100deg, var(--dc-quiet) 35%, var(--dc-ink) 50%, var(--dc-quiet) 65%) 100% 0 / 300% 100%;
