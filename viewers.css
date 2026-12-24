@@ -44,11 +44,21 @@
 		block-size: var(--dc-icon);
 	}
 }
+[data-files-foot] :is([data-files-download], [data-files-file-menu-button]):where(:enabled) {
+	color: var(--dc-quiet);
+}
 [data-files-pane-file] [data-files-foot] [data-files-viewers] {
+	padding-inline: var(--dc-space-2) 6px;
+	@media (width >= 48rem) and (pointer: fine) {
+		min-block-size: calc(var(--dc-view-target) - var(--dc-space-1));
+	}
 	flex-shrink: 1;
 	min-inline-size: 0;
 	overflow-wrap: anywhere;
 	white-space: normal;
+}
+[data-files-viewer-menu] [class*="menu-module_groupLabel__"] {
+	padding: var(--dc-space-1) 10px;
 }
 [data-coding-view]:has(
 		> :is([data-markdown-documents-view], [data-markdown-documents-editing], [data-html-widgets-view])

@@ -88,6 +88,7 @@
 :is(
 		[data-transcript-answer-foot] [data-copy-state]:where(:enabled),
 		[data-transcript-actions] > [data-transcript-action]:where(:enabled),
+		[data-files-foot] :is([data-files-download], [data-files-file-menu-button]):where(:enabled),
 		[data-command-menu] [data-command-more],
 		[data-coding-inbox-item] [data-coding-inbox-more],
 		[data-subagents-row] [data-icon-button],
