@@ -176,6 +176,16 @@
 	border-radius: var(--dc-radius-inset);
 }
 
+:is([data-tools-code-state], [data-step-code]) + button[aria-expanded][data-icon-end] {
+	--semantic-dimension-size-icon: var(--dc-icon-mini);
+	margin-block-start: var(--dc-space-1);
+	padding-inline: var(--dc-space-2) 6px;
+	gap: var(--dc-space-1);
+	max-inline-size: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
 /* Inline rows are destinations, not accordions. Pi scrolls a step's box into
    view on mount and append. Only the header needs a box in the transcript. */
 [data-dc-inline] [data-transcript-steps] > [class$="_timeline_root"] > [data-step] {
