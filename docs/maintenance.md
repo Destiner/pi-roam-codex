@@ -22,9 +22,11 @@ Routine plugin changes and available updates use `--dc-quiet`. Check the full an
 
 ## Rounded icons
 
-The Rounded set is drawn on a 24-unit grid with a 1.6 stroke and a 16px base size. Its variants keep Pi's existing SVG controls, hit targets, colors, focus states and accessible labels. `rounded.css` masks only recognized single-path Elanor symbols with `rounded.svg`, a single local sprite bundled by Pi. No icon font, external service or per-render DOM scan. Unknown shapes, print and forced colors use native artwork. After an Elanor update, regenerate the sprite and stylesheet with `node scripts/rounded.mjs /path/to/@earendil-works/elanor-icons-react/dist` from this folder. The generator is never run by Pi.
+The Rounded set is drawn on a 24-unit grid with a 1.6 stroke and a 16px base size. Its variants keep Pi's existing SVG controls, hit targets, colors, focus states and accessible labels. `rounded.css` masks recognized single-path Elanor symbols, Pi’s three layer states and its Share glyph with `rounded.svg`, a single local sprite bundled by Pi. No icon font, external service or per-render DOM scan. Unknown shapes, print and forced colors use native artwork. After an Elanor update, regenerate the sprite and stylesheet with `node scripts/rounded.mjs /path/to/@earendil-works/elanor-icons-react/dist` from this folder. The generator is never run by Pi.
 
-Inspect changed paths both enlarged and at 16px, with the actual mask. Use absolute moves for independent shapes such as the checkmark inside `published-with-changes`; relative moves there depend on the preceding arrowhead’s endpoint. Keep strokes inside each 24-unit sprite cell.
+Compare the actual masks at 13–24px with the drawings enlarged. Check stroke weight, open counters and optical centres, not just SVG dimensions. Keep strokes inside their 24-unit cells. The two arrows in `published-with-changes` indicate pending changes, not success. Preserve confirmation and selection checks elsewhere.
+
+Check `rail-things-icons.tsx` and `share-glyph.tsx` after a Pi upgrade. The native rail and command palette use one, two or three layers; the desktop trigger and menu select the same drawings via `data-dc-layers`. Keep the Share mask square inside Pi’s slightly taller slot. Test both image viewers and the attachment remove button with a coarse pointer; their glyph size is independent of their touch targets.
 
 ## Model and effort picker
 

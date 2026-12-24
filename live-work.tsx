@@ -23,7 +23,7 @@ export function WorkToggle({ root }: { root: Element }) {
 		<button type="button" data-dc-work="" aria-expanded={expanded} onClick={() => setExpanded((open) => !open)}>
 			<TerminalIcon size={16} />
 			<span dir="auto">{label}</span>
-			<ChevronRightIcon size={13} />
+			<ChevronRightIcon size={16} />
 		</button>
 	);
 }

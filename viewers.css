@@ -36,7 +36,8 @@
 	max-inline-size: 520px;
 	margin-inline: auto;
 }
-[data-files-viewer=""] button[data-icon-button] {
+:is([data-files-viewer=""], [data-transcript-viewer=""]) button[data-icon-button] {
+	--semantic-dimension-size-icon: 18px;
 	border-radius: 50%;
 }
 [data-files-pane-file] [data-files-foot] button {

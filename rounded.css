@@ -4,6 +4,12 @@
 	:root {
 		--dc-chevron-position: 10% 10%;
 	}
+	/* Pi's Share slot is slightly taller than it is wide. */
+	[data-coding-here-glyph="share"] > svg[viewBox="63 -876 834 897"][stroke="currentColor"] {
+		align-self: center;
+		block-size: auto;
+		aspect-ratio: 1;
+	}
 	/* dock-to-right */
 	svg[viewBox="0 -960 960 960"][fill="currentColor"][focusable="false"]:has(
 			> path:only-child[d^="M211-144q-27.64 "][d$="Zm-72 0H216h120Z"]
@@ -56,6 +62,9 @@
 	/* layers */
 	svg[viewBox="0 -960 960 960"][fill="currentColor"][focusable="false"]:has(
 			> path:only-child[d^="M480-144 144-408"][d$="219 172 219 172Z"]
+		),
+	svg[viewBox="0 -960 960 960"][fill="currentColor"][focusable="false"]:has(
+			> path:only-child[d^="M480 -394L180 -630"][d$="L780 -330Z"]
 		) {
 		background-color: currentColor;
 		mask: url("./rounded.svg") 70% 0% / 1100% 1100% no-repeat;
@@ -399,7 +408,8 @@
 	/* person-add */
 	svg[viewBox="0 -960 960 960"][fill="currentColor"][focusable="false"]:has(
 			> path:only-child[d^="M708-432v-84h-84"][d$="m-.21-73Zm0 361Z"]
-		) {
+		),
+	[data-coding-here-glyph="share"] > svg[viewBox="63 -876 834 897"][stroke="currentColor"] {
 		background-color: currentColor;
 		mask: url("./rounded.svg") 10% 50% / 1100% 1100% no-repeat;
 	}
@@ -731,5 +741,27 @@
 		) {
 		background-color: currentColor;
 		mask: url("./rounded.svg") 40% 90% / 1100% 1100% no-repeat;
+	}
+	/* things-none */
+	svg[viewBox="0 -960 960 960"][fill="currentColor"][focusable="false"]:has(
+			> path:only-child[d^="M480 -216L144 -480"][d$="L261.1 -480Z"]
+		),
+	[data-dc-layers="none"]
+		svg[viewBox="0 -960 960 960"][fill="currentColor"][focusable="false"]:has(
+			> path:only-child[d^="M480-144 144-408"][d$="219 172 219 172Z"]
+		) {
+		background-color: currentColor;
+		mask: url("./rounded.svg") 50% 90% / 1100% 1100% no-repeat;
+	}
+	/* things-content */
+	svg[viewBox="0 -960 960 960"][fill="currentColor"][focusable="false"]:has(
+			> path:only-child[d^="M480 -312L144 -576"][d$="L816 -384Z"]
+		),
+	[data-dc-layers="content"]
+		svg[viewBox="0 -960 960 960"][fill="currentColor"][focusable="false"]:has(
+			> path:only-child[d^="M480-144 144-408"][d$="219 172 219 172Z"]
+		) {
+		background-color: currentColor;
+		mask: url("./rounded.svg") 60% 90% / 1100% 1100% no-repeat;
 	}
 }

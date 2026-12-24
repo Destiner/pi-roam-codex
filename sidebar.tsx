@@ -202,6 +202,7 @@ function DesktopHeader({ model }: { model: RailModel }) {
 									<Menu.Item
 										key={mode}
 										closeOnClick
+										data-dc-layers={mode}
 										icon={<LayersIcon />}
 										endAdornment={model.thingsShown === mode ? <CheckIcon /> : null}
 										onClick={() => model.showThings(mode)}

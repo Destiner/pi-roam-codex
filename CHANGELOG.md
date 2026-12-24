@@ -8,7 +8,8 @@
 - Matched the sender and text styling in code review threads. Long names, paths and timestamps no longer compete with the action buttons in narrow panes.
 - Aligned the desktop sidebar header, Search and compact expand button with the workspace tabs.
 - Matched Back links and secondary actions across settings, sharing, Inbox and plugin pages.
-- Muted routine plugin changes and updates without hiding warnings. Redrew nine Rounded icons, including the plugin change indicator.
+- Simplified the pending plugin changes icon to two arrows. Routine changes and updates stay quiet without hiding warnings.
+- Rebalanced icon sizes and strokes across the app, including the sidebar’s three layer states, live and completed activity, sharing, attachments and both image viewers.
 - Unified request cards, Review dialogs, Inbox decisions and confirmations, including the phone drawers.
 - Aligned temporary Admin indicators and fixed clipped Take back and other actions beside long row descriptions.
 - Simplified MCP server statuses, folder headings and empty states. Narrow panels stack metadata below names.
