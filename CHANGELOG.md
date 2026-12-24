@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Moved **Queued** and **Steered** above each pending message, including consecutive messages. Matched the visible size of Edit and Cancel without changing their hit targets.
 - Simplified Steps into readable notes and compact tool groups. Expand a row for paths, output and timing. Failures and cancellations stay visible when collapsed.
 - Added removable image previews above the prompt and a blue drop target across the conversation. Supported sent images appear as compact thumbnails above their caption, with Pi’s own viewer and file actions.
 - Grouped provider sign-in links with their waiting status and separated help from Cancel. Long method names now wrap, and device-code steps line up with their numbers.

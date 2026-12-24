@@ -3,10 +3,12 @@ import { createPortal } from "@earendil-works/pi-roam/v1/web";
 import { useLayoutEffect, useState } from "react";
 import { WorkToggle } from "./live-work.tsx";
 import { ProjectActions } from "./project.tsx";
+import { QueueLabels } from "./queue-labels.ts";
 import { RevealTab } from "./reveal-tab.tsx";
 
-type Mount = { kind: "work" | "project" | "tabs"; root: Element; key: number };
-const selector = "[data-transcript-working], [data-coding-project-make], [data-pane-tabs]";
+type Mount = { kind: "work" | "project" | "tabs" | "queue"; root: Element; key: number };
+const list = "[data-transcript-scroller] > [data-selectable]";
+const selector = `[data-transcript-working], [data-coding-project-make], [data-pane-tabs], ${list}`;
 
 export function PageAdditions() {
 	const [mounts, setMounts] = useState<Mount[]>([]);
@@ -15,6 +17,10 @@ export function PageAdditions() {
 		const live = new Map<Element, Mount>();
 		function add(mark: Element) {
 			if (live.has(mark)) return;
+			if (mark.matches(list)) {
+				live.set(mark, { root: mark, kind: "queue", key: ++next });
+				return;
+			}
 			if (mark.matches("[data-pane-tabs]")) {
 				live.set(mark, { root: mark, kind: "tabs", key: ++next });
 				return;
@@ -38,7 +44,7 @@ export function PageAdditions() {
 				for (const node of record.addedNodes) {
 					if (!(node instanceof Element) || !node.isConnected) continue;
 					if (node.matches(selector)) add(node);
-					else if (node.childElementCount) node.querySelectorAll(selector).forEach(add);
+					if (node.childElementCount) node.querySelectorAll(selector).forEach(add);
 				}
 			}
 			for (const marker of live.keys()) if (!marker.isConnected) live.delete(marker);
@@ -50,6 +56,8 @@ export function PageAdditions() {
 	return mounts.map(({ kind, root, key }) =>
 		kind === "work" ? (
 			createPortal(<WorkToggle root={root} />, root, String(key))
+		) : kind === "queue" ? (
+			<QueueLabels key={key} list={root} />
 		) : kind === "tabs" ? (
 			<RevealTab key={key} band={root} />
 		) : (

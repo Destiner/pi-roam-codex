@@ -1,5 +1,5 @@
 // Keep Pi's native editor, commands, message list and Copy action.
-import { defineFacet } from "@earendil-works/pi-roam/v1";
+import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { Components, componentOf, pageHold } from "@earendil-works/pi-roam/v1/web";
 import { TitleBarView } from "@earendil-works/pi-roam/v1/web/chrome";
@@ -17,6 +17,7 @@ import { ModelPreferences, StartCommands } from "./contract.web.ts";
 import { PageAdditions } from "./page-additions.tsx";
 import { SessionPicker } from "./picker.tsx";
 import { codexUI } from "./plugin.ts";
+import { queueLabels } from "./queue-labels.ts";
 import { ProjectCompose, SidebarHeader } from "./sidebar.tsx";
 import { Column, InlineChoice } from "./start.tsx";
 import "./session.css";
@@ -46,6 +47,7 @@ export default defineFacet((host, self) => {
 	host.serve(ModelPreferences, { compose: (table) => table.flatMap(({ value }) => value) });
 	host.serve(StartCommands, { compose: (table) => table.map(({ value }) => value) });
 	pageHold(self, StaticSummaries);
+	self.contribute(Translations, queueLabels.translations);
 	self.contribute(CodingRailSections, [
 		{ part: codexUI.id("sidebar"), slot: "header", order: 1, component: SidebarHeader },
 	]);

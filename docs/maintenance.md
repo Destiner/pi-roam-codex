@@ -52,7 +52,9 @@ Test an image-only message, repeated filenames, paste, both drop targets, Remove
 
 ## Transcript
 
-`data-transcript-user` with `data-align="start"` covers messages from people, agents, subagents and plugins, not ordinary assistant answers. Keep Pi’s sender label, optional Open button, outcome and Show more controls intact. Test a long sender, a queued pair sharing one note and a collapsed Markdown report with code.
+`data-transcript-user` with `data-align="start"` covers messages from people, agents, subagents and plugins, not ordinary assistant answers. Keep Pi’s sender label, optional Open button, outcome and Show more controls intact. Test a long sender and a collapsed Markdown report with code.
+
+Pi 1.10’s `QueuedRow` puts one localized note on the last message of each run by sender and mode. `queue-labels.ts` reads those notes backwards across adjacent `q:` rows in each list. Only recognized statuses get a label above the bubble; keep upload, send and unknown notes native. Test mixed modes, removal of the last item, split conversations and a language switch. Compare the visible pencil and cross in `controls.css`, not their different SVG boxes.
 
 Pi’s live and loading lists scope the column’s container name to their CSS module. Query the nearest inline-size container, not the plugin’s named start column. Check both sides of 560px and compare `data-transcript-handed` with the same pending message after the list loads.
 

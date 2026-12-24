@@ -166,9 +166,33 @@ div:has(> [data-coding-start-composer]) {
 		}
 	}
 }
-/* Consecutive inputs can share one queue label. Keep the pending fade
-   without washing out the sender on messages without their own note. */
-[data-transcript] [data-transcript-user][data-pending]:has([data-transcript-note], [data-transcript-sender]) {
+[data-transcript] [data-row-key^="q:"]:has(+ [data-row-key^="q:"]) {
+	padding-block-end: 6px;
+}
+/* Give every queued message the same fade. The label uses the bubble's
+   grid track, outside the faded content and above any attachments. */
+[data-transcript] [data-transcript-user][data-pending][data-dc-queue] {
+	grid-template-areas: "status . ." "bubble actions ." "footer footer footer";
+	&[data-align="end"] {
+		grid-template-areas: ". . status" ". actions bubble" "footer footer footer";
+	}
+	&::before {
+		content: attr(data-dc-queue);
+		grid-area: status;
+		justify-self: start;
+		margin-block-end: 6px;
+		padding-inline-start: 4px;
+		font: 450 12px / 16px var(--dc-sans);
+		color: var(--dc-quiet);
+		overflow-wrap: anywhere;
+		user-select: none;
+	}
+	& > :first-child > div:has(> [data-transcript-note]) {
+		display: none;
+	}
+}
+[data-transcript]
+	[data-transcript-user][data-pending]:is([data-dc-queue], :has([data-transcript-note], [data-transcript-sender])) {
 	--semantic-number-opacity-message-pending: 0.82;
 	& [data-transcript-note],
 	& [data-transcript-sender] {
