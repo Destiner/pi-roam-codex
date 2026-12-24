@@ -2,11 +2,11 @@
 	order: -1;
 	display: flex;
 	flex: none;
-	gap: 8px;
-	padding: 12px 12px 6px;
-	margin: -9px -8px 0;
-	border-start-start-radius: 22px;
-	border-start-end-radius: 22px;
+	gap: var(--dc-thumbnail-gap);
+	padding: var(--dc-space-3) var(--dc-space-3) 6px;
+	margin: calc(-1 * (var(--dc-composer-inset) + 1px)) calc(-1 * var(--dc-composer-inset)) 0;
+	border-start-start-radius: var(--dc-composer-radius);
+	border-start-end-radius: var(--dc-composer-radius);
 	overflow-x: auto;
 	overscroll-behavior-inline: contain;
 	scrollbar-width: thin;
@@ -16,27 +16,27 @@
 }
 @media (pointer: coarse) {
 	[data-composer-field] > [data-dc-previews] {
-		margin: -7px -7px 0;
+		margin: calc(-1 * var(--dc-phone-composer-inset)) calc(-1 * var(--dc-phone-composer-inset)) 0;
 	}
 }
 [data-dc-tile] {
 	position: relative;
 	flex: none;
-	inline-size: clamp(76px, 18dvh, 122px);
+	inline-size: var(--dc-tile);
 	aspect-ratio: 1;
 	& > img {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		border-radius: 10px;
+		border-radius: var(--dc-radius);
 	}
 	&::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		border-radius: 10px;
-		border: 1px solid light-dark(#0002, #fff2);
+		border-radius: var(--dc-radius);
+		border: 1px solid var(--dc-tile-edge);
 		pointer-events: none;
 	}
 	& > button {
@@ -52,7 +52,7 @@
 		border-radius: 50%;
 		inline-size: 28px;
 		block-size: 28px;
-		color: #222;
+		color: var(--dc-remove-ink);
 		cursor: pointer;
 		&::before,
 		& > svg {
@@ -62,25 +62,27 @@
 			content: "";
 			inline-size: 16px;
 			block-size: 16px;
-			background: light-dark(#ddd, #aaa);
+			background: var(--dc-remove);
 			border-radius: 50%;
 		}
 		& > svg {
+			inline-size: var(--dc-icon-small);
+			block-size: var(--dc-icon-small);
 			position: relative;
 			color: inherit;
 			@media (pointer: coarse) {
-				inline-size: 18px;
-				block-size: 18px;
+				inline-size: var(--dc-icon-large);
+				block-size: var(--dc-icon-large);
 			}
 		}
 		&:hover::before {
-			background: white;
+			background: var(--dc-remove-hover);
 		}
 		&:focus-visible {
 			outline: none;
 		}
 		&:focus-visible::before {
-			outline: 2px solid var(--semantic-color-focus-ring);
+			outline: var(--dc-focus-width) solid var(--semantic-color-focus-ring);
 			outline-offset: 2px;
 		}
 		&:disabled {
@@ -95,8 +97,8 @@
 	}
 	@media (pointer: coarse) {
 		& > button {
-			inline-size: 44px;
-			block-size: 44px;
+			inline-size: var(--dc-touch-target);
+			block-size: var(--dc-touch-target);
 		}
 		& > button::before {
 			inline-size: 24px;
@@ -106,7 +108,7 @@
 }
 /* Keep three screenshots within reach on phones; longer runs scroll. */
 [data-dc-previews]:has(> [data-dc-tile]:nth-child(3)) > [data-dc-tile] {
-	max-inline-size: max(74px, calc((100% - 16px) / 3));
+	max-inline-size: max(74px, calc((100% - 2 * var(--dc-thumbnail-gap)) / 3));
 }
 [data-composer-field]:has([data-dc-tile]:not([hidden])) [data-message] {
 	--composer-indent: 3px;

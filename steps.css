@@ -4,25 +4,25 @@
 	container-type: inline-size;
 	box-sizing: border-box;
 	inline-size: 100%;
-	max-inline-size: 768px;
+	max-inline-size: var(--dc-column);
 	margin-inline: auto;
-	padding: 14px 16px;
-	--dc-step-height: 35px;
-	--semantic-typography-code-secondary: 400 var(--dc-code-size) / 1.6 var(--dc-code-font);
+	padding: 14px var(--dc-transcript-inset);
+	--dc-step-height: var(--dc-step-row);
+	--semantic-typography-code-secondary: var(--dc-type-code);
 	@media (pointer: coarse) {
-		--dc-step-height: 44px;
+		--dc-step-height: var(--dc-touch-target);
 	}
 }
 [class$="_steps_view_inSheet"] > [data-transcript-steps]:has([data-step]) {
 	padding: 0;
 }
 [data-transcript-steps] [class$="_timeline_root"] {
-	--timeline-icon: 16px;
-	--timeline-gap: 10px;
+	--timeline-icon: var(--dc-icon);
+	--timeline-gap: var(--dc-step-gap);
 	--timeline-title-font: var(--dc-body);
 	--timeline-pad: max(0px, (var(--dc-step-height) - 1lh) / 2);
-	--dc-step-indent: 32px;
-	--dc-step-rule: 9px;
+	--dc-step-indent: var(--dc-step-inset);
+	--dc-step-rule: var(--dc-step-guide);
 	@container (inline-size < 26rem) {
 		--dc-step-indent: 18px;
 		--dc-step-rule: 3px;
@@ -80,8 +80,8 @@
 		color: var(--semantic-color-icon-negative);
 	}
 	& > [class$="_timeline_panel"] > [class$="_timeline_content"] {
-		gap: 10px;
-		padding: 2px 0 12px;
+		gap: var(--dc-step-gap);
+		padding: 2px 0 var(--dc-space-3);
 		padding-inline-start: calc(var(--timeline-icon) + var(--timeline-gap));
 		@container (inline-size < 32rem) {
 			padding-inline-start: 0;
@@ -91,7 +91,7 @@
 /* Keep the full row pressable, but let the chevron follow its words. */
 [data-transcript-steps] [class$="_timeline_trigger"][aria-expanded] {
 	background: none;
-	border-radius: 6px;
+	border-radius: var(--dc-radius-disclosure);
 	padding: var(--timeline-pad) 0;
 	align-items: flex-start;
 	gap: 5px;
@@ -199,11 +199,11 @@
 }
 [data-transcript-steps] [data-step-code],
 [data-transcript-steps] [data-tools-code-state] {
-	border-radius: 11px;
+	border-radius: var(--dc-radius-inset);
 }
 [data-transcript-steps] section:not([data-step-error]) > [data-step-code] > :first-child,
 [data-transcript-steps] [data-tools-code]:not([data-tools-code-error]) > [data-tools-code-state] {
 	background: var(--dc-fill);
 	box-shadow: inset 0 0 0 1px var(--dc-line);
-	border-radius: 11px;
+	border-radius: var(--dc-radius-inset);
 }

@@ -1,10 +1,10 @@
 /* Use the same reading size for config locations and other group headings.
    Keep the full path selectable, even for long unbroken folder names. */
 [data-mcp-files-place] [data-mcp-files-folder] {
-	font: 500 13px / 1.45 var(--dc-sans);
-	color: var(--dc-pf-sub);
+	font: var(--dc-type-label);
+	color: var(--dc-group-sub);
 	letter-spacing: 0;
-	padding: 12px 2px 6px;
+	padding: var(--dc-space-3) 2px 6px;
 	margin: 0;
 	overflow-wrap: anywhere;
 	-webkit-user-select: text;
@@ -20,7 +20,7 @@ p[data-mcp-status],
 span[data-mcp-status][data-variant="soft"],
 [data-ssh-status="ready"],
 [data-providers-status] {
-	font: 400 13px / 1.4 var(--dc-sans);
+	font: var(--dc-type-ui);
 	color: var(--dc-quiet);
 }
 [data-providers-status="signInAgain"] {
@@ -97,7 +97,7 @@ p[data-mcp-status] > [data-status],
 [data-things-row-sheet]:has([class$="_row_sheet_line"] > [data-mcp-status])
 	:is([class$="_row_sheet_rows"], [class$="_row_sheet_rows"] > div:first-child)
 	> p:first-child {
-	font: 400 13px / 1.5 var(--dc-sans);
+	font: var(--dc-type-detail);
 	color: var(--dc-quiet);
 	margin: 0;
 }
@@ -110,7 +110,7 @@ p[data-mcp-status] > [data-status],
 	p:has(+ ul[class$="_rows_list"]:empty),
 [data-providers-no-models] > p,
 [data-ssh-host-key] > p[class*="text-module_text__"]:not([data-ssh-trusted]) {
-	font: 400 13px / 1.5 var(--dc-sans);
+	font: var(--dc-type-detail);
 	color: var(--dc-quiet);
 }
 [data-providers-settings] [data-providers-advanced] {
@@ -118,27 +118,27 @@ p[data-mcp-status] > [data-status],
 	align-self: flex-start;
 	margin-block: 7px 4px;
 	padding-inline: 10px 7px;
-	min-block-size: var(--dc-unit);
+	min-block-size: var(--dc-control-height);
 	border-radius: var(--dc-radius);
-	font: 440 13px / 1.5 var(--dc-sans);
-	color: var(--dc-pf-sub);
+	font: 440 var(--dc-size-ui) / 1.5 var(--dc-sans);
+	color: var(--dc-group-sub);
 	gap: 5px;
 }
 [data-providers-settings] [data-providers-advanced]:is(:hover, :focus-visible) {
 	color: var(--dc-ink);
 }
 [data-providers-settings] [data-providers-advanced] svg {
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 }
 [data-providers-settings] [data-providers-models-list] {
-	padding: 6px 8px 8px;
+	padding: 6px var(--dc-space-2) var(--dc-space-2);
 }
 [data-providers-settings] [data-providers-models-list] [data-providers-model] svg {
-	color: var(--dc-pf-sub);
+	color: var(--dc-group-sub);
 }
 [data-providers-settings] [data-providers-sign-in-again] {
-	margin-block-start: 8px;
+	margin-block-start: var(--dc-space-2);
 }
 :is([data-providers-settings], [data-providers-key-sheet], [data-providers-headers-sheet])
 	:is([role="alert"], [data-error-line]):not(:empty) {
@@ -148,12 +148,12 @@ p[data-mcp-status] > [data-status],
 /* The chrome's plugin pages are routes, not sheets. Do not style readmes or
    override state-word, warning, destructive or policy colors. */
 [data-chrome-plugins-app] {
-	background: var(--dc-pf-canvas);
+	background: var(--dc-group-canvas);
 }
 [data-chrome-plugins],
 [data-chrome-plugin-view] {
 	gap: 0;
-	max-inline-size: 665px;
+	max-inline-size: var(--dc-settings-width);
 }
 :is([data-chrome-plugins], [data-chrome-plugin-view]) > :has(> div > h2) {
 	padding: 10px 0 6px;
@@ -161,52 +161,34 @@ p[data-mcp-status] > [data-status],
 	gap: 11px;
 }
 :is([data-chrome-plugins], [data-chrome-plugin-view]) > div > div > h2:not([data-chrome-plugin-text] *) {
-	font: 550 21px / 1.3 var(--dc-sans);
+	font: var(--dc-weight-heading) var(--dc-size-page) / 1.3 var(--dc-sans);
 	letter-spacing: -0.025em;
 }
 :is([data-chrome-plugins], [data-chrome-plugin-view]) [class$="_plugins_page_state"][data-state="changed"] {
 	color: var(--dc-quiet);
 }
 [data-chrome-plugins] [data-chrome-plugins-status] {
-	font: 400 13px / 1.4 var(--dc-sans);
+	font: var(--dc-type-ui);
 }
 [data-chrome-plugin-view] > :has(> div > h2) {
-	padding-bottom: 16px;
+	padding-bottom: var(--dc-space-4);
 }
 [data-chrome-plugins] [data-chrome-plugins-pending] {
 	margin-top: 14px;
 }
 :is([data-chrome-plugins], [data-chrome-plugin-view])
 	[data-hierarchy]:not([data-icon-button], [data-hierarchy="tertiary"]) {
-	border-radius: var(--dc-key-radius);
-	min-height: var(--dc-unit);
-	font: 500 13px / 1.38 var(--dc-sans);
-	padding: 6px 13px;
-}
-:is([data-chrome-plugins], [data-chrome-plugin-view])
-	[data-hierarchy="secondary"][data-semantic="neutral"]:not([data-icon-button]) {
-	background: transparent;
-	box-shadow: inset 0 0 0 1px var(--dc-border);
-	color: var(--dc-ink);
-}
-:is([data-chrome-plugins], [data-chrome-plugin-view])
-	[data-hierarchy="secondary"][data-semantic="neutral"]:enabled:hover {
-	background: var(--dc-pf-soft);
+	font: var(--dc-weight-label) var(--dc-size-ui) / 1.38 var(--dc-sans);
 }
 [data-chrome-plugins] > div:has(> [data-chrome-plugins-apply]) {
 	padding-inline: 0;
 	margin-top: 10px;
 }
 [data-chrome-plugins] [data-chrome-plugins-apply][data-hierarchy] {
-	background: var(--dc-action);
-	color: var(--dc-inverse);
 	align-self: flex-end;
 	inline-size: auto;
 	min-inline-size: 82px;
 	max-inline-size: 100%;
-}
-[data-chrome-plugins] [data-chrome-plugins-apply]:enabled:hover {
-	opacity: 0.87;
 }
 :is(
 		[data-chrome-plugin-warnings],
@@ -221,7 +203,7 @@ p[data-mcp-status] > [data-status],
 	overflow-wrap: anywhere;
 }
 [data-chrome-plugins] [data-chrome-plugins-group] [data-chrome-plugins-source-rows] + [data-chrome-plugins-list] {
-	margin-block-start: 8px;
+	margin-block-start: var(--dc-space-2);
 }
 @media (width < 390px) {
 	[data-chrome-plugins] [data-chrome-plugins-check] {

@@ -3,42 +3,42 @@
 [data-transcript-entry] [data-reveal-border]:is([class*="_request_card_card"], [class*="_request_entries_card"]) {
 	background: var(--dc-fill);
 	border: 1px solid var(--dc-border);
-	border-radius: 16px;
-	padding: 14px 16px;
+	border-radius: var(--dc-radius-card);
+	padding: 14px var(--dc-space-4);
 	gap: 10px;
 	& > :first-child {
-		gap: 4px 12px;
+		gap: var(--dc-space-1) var(--dc-space-3);
 	}
 	& [class*="_request_entries_label"],
 	& [class*="_request_card_label"] {
 		color: var(--dc-quiet);
-		font: 500 13px / 1.45 var(--dc-sans);
+		font: var(--dc-type-label);
 	}
 	& > :first-child > [class*="_request_card_reason"] {
-		font-size: 12px;
+		font-size: var(--dc-size-caption);
 	}
 	& [class*="_request_entries_words"] {
 		font: var(--dc-body);
 	}
 	@media (width < 48rem) {
-		padding: 12px;
+		padding: var(--dc-space-3);
 	}
 }
 :is([class*="_request_card_icon"], [class*="_request_entries_icon"]) {
-	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-size-icon: var(--dc-icon);
 	color: var(--dc-quiet);
 	display: inline-flex;
 }
 [data-sheet-frame="modal"][role="dialog"]:has(header h2[class*="_request_card_words"]) {
 	inline-size: min(33rem, 100%);
-	gap: 12px;
+	gap: var(--dc-space-3);
 }
 :is(
 		[data-sheet-frame] [class$="_sheet_frame_body"] > div:has(> header h2[class*="_request_card_words"]),
 		[data-coding-inbox-detail]
 	) {
-	gap: 16px;
-	padding-block-end: 4px;
+	gap: var(--dc-space-4);
+	padding-block-end: var(--dc-space-1);
 	& > header > div {
 		align-items: stretch;
 		gap: 10px;
@@ -52,20 +52,20 @@
 		[data-coding-inbox-detail],
 		[data-sheet-frame]:has(header h2[class*="_request_card_words"])
 	) {
-	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-size-icon: var(--dc-icon);
 	--semantic-typography-primary: var(--dc-body);
-	--semantic-typography-ui-primary: 400 14px / 1.45 var(--dc-sans);
-	--semantic-typography-ui-secondary: 400 13px / 1.5 var(--dc-sans);
+	--semantic-typography-ui-primary: var(--dc-type-primary);
+	--semantic-typography-ui-secondary: var(--dc-type-detail);
 	& :is(h2, h3)[class*="_request_card_words"] {
 		color: var(--dc-ink);
-		font: 560 15px / 1.45 var(--dc-sans);
+		font: 560 var(--dc-size-lead) / var(--dc-leading-ui) var(--dc-sans);
 		letter-spacing: -0.01em;
 	}
 	& p[class*="_request_card_words"] {
-		font: 450 14px / 1.5 var(--dc-sans);
+		font: var(--dc-weight-action) var(--dc-size-text) / 1.5 var(--dc-sans);
 	}
 	& [class*="_request_card_reason"] {
-		color: var(--dc-pf-sub);
+		color: var(--dc-group-sub);
 		font: var(--semantic-typography-ui-secondary);
 	}
 	/* Separate the recipient and the decision from the agent's own explanation. */
@@ -76,19 +76,19 @@
 	& [class*="stack-module_alignEnd__"] > div:has(> button[data-hierarchy="tertiary"]) {
 		max-inline-size: 100%;
 		justify-content: flex-end;
-		gap: 8px;
+		gap: var(--dc-space-2);
 		& > button[data-hierarchy] {
-			font: 500 13px / 1.4 var(--dc-sans);
-			min-block-size: var(--dc-unit);
+			font: var(--dc-type-option);
+			min-block-size: var(--dc-control-height);
 			border-radius: var(--dc-key-radius);
-			padding: 6px 14px;
+			padding: var(--dc-button-padding);
 			max-inline-size: 100%;
 			white-space: normal;
 			overflow-wrap: anywhere;
 		}
 		& > button[data-hierarchy="tertiary"][data-semantic="neutral"] {
 			color: var(--dc-ink);
-			box-shadow: inset 0 0 0 1px var(--dc-border);
+			box-shadow: var(--dc-button-stroke);
 		}
 	}
 	& [role="radiogroup"]:has([data-coding-answer]) {
@@ -96,8 +96,8 @@
 	}
 	& label:has([data-coding-answer]) {
 		align-items: center;
-		min-block-size: var(--dc-unit);
-		padding: 4px 8px;
+		min-block-size: var(--dc-control-height);
+		padding: var(--dc-space-1) var(--dc-space-2);
 		border-radius: var(--dc-radius);
 		overflow-wrap: anywhere;
 		&:has([data-checked]),
@@ -106,7 +106,7 @@
 		}
 	}
 	@media (pointer: coarse), (width < 48rem) {
-		--dc-unit: 44px;
+		--dc-control-height: var(--dc-touch-target);
 	}
 }
 /* Only decision labels, never attachment or sign-in chips. */
@@ -117,16 +117,16 @@
 	)
 	[data-variant="soft"][data-density="compact"] {
 	margin: 0;
-	padding: 2px 8px;
+	padding: 2px var(--dc-space-2);
 	box-shadow: none;
-	color: var(--dc-pf-sub);
-	background: var(--dc-hover);
+	color: var(--dc-group-sub);
+	background: var(--dc-tint-mid);
 	&[data-semantic="positive"] {
-		color: light-dark(#23673e, #93d7ab);
-		background: light-dark(#26864c16, #63c78618);
+		color: var(--dc-positive-ink);
+		background: var(--dc-positive-fill);
 	}
 	& span {
-		font: 500 12px / 1.45 var(--dc-sans);
+		font: var(--dc-weight-label) var(--dc-size-caption) / var(--dc-leading-ui) var(--dc-sans);
 	}
 }
 /* Active access in the dock and the rail. A bolt can sit beside a lock or
@@ -136,13 +136,13 @@
 	gap: 2px;
 	& > svg {
 		flex: none;
-		inline-size: 14px;
-		block-size: 14px;
+		inline-size: var(--dc-icon-small);
+		block-size: var(--dc-icon-small);
 	}
 }
 button[data-coding-elevated][data-hierarchy] {
-	--semantic-dimension-size-icon: 16px;
-	font: 500 12px / 1.4 var(--dc-sans);
+	--semantic-dimension-size-icon: var(--dc-icon);
+	font: var(--dc-type-caption-label);
 	font-variant-numeric: tabular-nums;
 	padding-inline: 6px;
 	border-radius: var(--dc-radius);
@@ -152,13 +152,13 @@ button[data-coding-elevated][data-hierarchy] {
 		color: var(--dc-ink);
 	}
 	@media (pointer: coarse), (width < 48rem) {
-		min-block-size: 44px;
-		min-inline-size: 44px;
+		min-block-size: var(--dc-touch-target);
+		min-inline-size: var(--dc-touch-target);
 	}
 }
 [data-coding-elevated-popup][class] {
 	inline-size: min(25rem, 90vw, var(--available-width, 100vw));
-	padding: 4px;
+	padding: var(--dc-space-1);
 	& ul[data-coding-elevated-list]:not(:empty) {
 		border: none;
 		background: transparent;
@@ -166,7 +166,7 @@ button[data-coding-elevated][data-hierarchy] {
 }
 [data-coding-elevated-list] [data-coding-elevated-row] {
 	& [class$="_rows_label"] {
-		font-weight: 500;
+		font-weight: var(--dc-weight-label);
 		white-space: normal;
 		overflow-wrap: anywhere;
 	}

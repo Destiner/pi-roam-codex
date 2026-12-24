@@ -1,15 +1,4 @@
 /* Quiet workspace. Use the existing tabs, focus/drag markers and safe areas. */
-:root {
-	--dc-tree-row: 30px;
-	--dc-band: 40px;
-	--dc-code-size: 13px;
-	--dc-code-font: ui-monospace, "SF Mono", Menlo, monospace;
-	--dc-selection: light-dark(#0000000d, #ffffff12);
-	--dc-keyline: light-dark(#00000019, #ffffff16);
-	--dc-muted: light-dark(#696969, #a8a8a8);
-	--dc-drop: light-dark(#345e91, #9ec3ed);
-	--dc-dim: light-dark(#666, #999);
-}
 
 /* Pi measures the minimum band to decide whether all top groups can share
    the window title row. Keep that measurement and the two clearances intact,
@@ -23,14 +12,14 @@
 }
 [data-coding-app="desktop"]:has([data-pane-layout][data-form="split"] > [data-title-row]),
 [data-pane-layout][data-form="split"] > [data-title-row] {
-	--dc-tab-height: max(var(--dc-band-min), min(var(--dc-band-size), var(--title-row-block-size, 40px)));
+	--dc-tab-height: max(var(--dc-band-min), min(var(--dc-band-size), var(--title-row-block-size, var(--dc-band))));
 }
 [data-pane-layout][data-form="split"] > div {
 	--tab-height: var(--dc-tab-height);
 }
 [data-connection],
 [data-plugins-chip] {
-	font: 500 12px / 1.5 var(--dc-sans);
+	font: var(--dc-weight-label) var(--dc-size-caption) / 1.5 var(--dc-sans);
 	gap: 5px;
 }
 /* Routine changes aren't warnings. Leave restart, failure, policy and
@@ -40,8 +29,8 @@
 }
 [data-connection] svg,
 [data-plugins-chip] svg {
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 }
 
 [data-pane-layout] [data-pane-group] > [data-pane-tabs] {
@@ -53,14 +42,14 @@
 	padding-right: calc(5px + var(--band-clear-right, 0px));
 	gap: 0;
 	color: var(--dc-muted);
-	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-size-icon: var(--dc-icon);
 }
 [data-pane-tabs] [data-pane-tab] {
 	min-inline-size: 56px;
 	block-size: calc(var(--tab-height) - 9px);
 	margin-inline: 1px;
 	gap: 0;
-	border-radius: 9px;
+	border-radius: var(--dc-radius-row);
 	color: var(--dc-quiet);
 	align-self: center;
 }
@@ -74,7 +63,7 @@
 	max-inline-size: 100%;
 }
 [data-coding-app] [data-coding-title] {
-	font: 500 13px / 1.4 var(--dc-sans);
+	font: var(--dc-type-option);
 }
 [data-pane-tabs] [data-pane-tab] [role="tab"] {
 	gap: 6px;
@@ -88,11 +77,11 @@
 }
 [data-pane-tabs] [role="tab"] svg {
 	color: inherit;
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 }
 [data-pane-tabs] [data-pane-tab] [data-pane-title] {
-	font: 450 13px / 1.4 var(--dc-sans);
+	font: var(--dc-type-action);
 }
 [data-pane-tabs] [data-pane-tab][data-active] [data-pane-title] {
 	font-weight: 510;
@@ -119,8 +108,8 @@
 	margin: 0;
 }
 [data-pane-tabs] [data-pane-close] > svg {
-	width: 14px;
-	height: 14px;
+	width: var(--dc-icon-small);
+	height: var(--dc-icon-small);
 }
 [data-pane-tabs] [data-pane-tab] [data-pane-close]::before {
 	inset: 0;
@@ -141,14 +130,14 @@
 	margin-inline-start: 2px;
 }
 [data-pane-tabs] :is([data-pane-group-menu], [data-coding-add]) svg {
-	width: 17px;
-	height: 17px;
+	width: var(--dc-icon-tool);
+	height: var(--dc-icon-tool);
 }
 [data-pane-tabs] :is([data-pane-group-menu], [data-coding-add]):hover {
 	color: var(--dc-ink);
 }
 [data-pane-tabs] :is([data-pane-group-menu], [data-coding-add])::before {
-	border-radius: 9px;
+	border-radius: var(--dc-radius-row);
 }
 [data-pane-group] [data-pane-header] {
 	border-color: var(--dc-keyline);
@@ -164,25 +153,25 @@
 	box-shadow: 0 0 0 1px var(--dc-ring);
 }
 [data-pane-body] > [data-drop] {
-	background: light-dark(#5798e51f, #a2cfff13);
+	background: var(--dc-drop-fill);
 	border: 1px solid var(--dc-drop);
-	border-radius: 13px;
+	border-radius: var(--dc-radius-block);
 }
 [data-pane-ghost] {
 	border: 1px solid var(--dc-border);
 	background: var(--dc-layer);
-	font: 450 13px / 1.5 var(--dc-sans);
-	border-radius: 9px;
+	font: var(--dc-weight-action) var(--dc-size-ui) / 1.5 var(--dc-sans);
+	border-radius: var(--dc-radius-row);
 	box-shadow: var(--dc-float-shadow);
 }
 /* Keep the warning, failure and reconnect colors live. The chrome still
    owns draggable areas, traffic lights, safe areas and status announcements. */
 [data-title-bar]:not([data-top-bar="phone"]) [data-title-bar-slot] {
-	font: 450 13px / 1.4 var(--dc-sans);
-	--semantic-dimension-size-icon: 16px;
+	font: var(--dc-type-action);
+	--semantic-dimension-size-icon: var(--dc-icon);
 }
 [data-title-bar] [data-title-bar-slot] [data-icon-button]::before {
-	border-radius: 9px;
+	border-radius: var(--dc-radius-row);
 }
 [data-coding-session-header] {
 	font-family: var(--dc-sans);
@@ -190,7 +179,7 @@
 @media (pointer: coarse) {
 	[data-coding-app="desktop"],
 	[data-pane-layout][data-form="split"] > div {
-		--dc-band-size: 48px;
+		--dc-band-size: var(--dc-touch-row);
 	}
 	[data-pane-tabs] :is([data-pane-close], [data-pane-group-menu], [data-coding-add])[data-icon-button] {
 		min-height: 34px;

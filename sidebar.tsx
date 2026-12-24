@@ -29,7 +29,7 @@ import {
 import { messages as chromeMessages, MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
 import type { RailModel, RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { useModalRouteHref } from "@earendil-works/pi-roam/v1/web/kit";
-import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { type ReactElement, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 import { RailStatus } from "./chrome.tsx";
 import { Hint } from "./hint.tsx";
@@ -120,6 +120,29 @@ function useSidebar() {
 	return { head, view };
 }
 
+function RailMenu({
+	trigger,
+	label,
+	align,
+	children,
+}: {
+	trigger: ReactElement;
+	label?: string;
+	align: "start" | "end";
+	children: ReactNode;
+}) {
+	return (
+		<Menu.Root>
+			<Hint text={label}>{trigger}</Hint>
+			<Menu.Portal>
+				<Menu.Positioner align={align} sideOffset={4}>
+					<Menu.Popup data-dc-rail-menu="">{children}</Menu.Popup>
+				</Menu.Positioner>
+			</Menu.Portal>
+		</Menu.Root>
+	);
+}
+
 export function SidebarHeader({ model }: { model: RailModel }) {
 	return useNarrowViewport() ? null : <DesktopHeader model={model} />;
 }
@@ -138,42 +161,39 @@ function DesktopHeader({ model }: { model: RailModel }) {
 	const [adding, setAdding] = useState<"project" | "any">();
 	const close = () => setAdding(undefined);
 	const menu = (trigger: ReactNode, name?: string) => (
-		<Menu.Root>
-			<Hint text={name}>
+		<RailMenu
+			label={name}
+			align="start"
+			trigger={
 				<Menu.Trigger data-dc-pi="" aria-label={name}>
 					{trigger}
 				</Menu.Trigger>
-			</Hint>
-			<Menu.Portal>
-				<Menu.Positioner align="start" sideOffset={4}>
-					<Menu.Popup data-dc-rail-menu="">
-						{name !== undefined && (
-							<Menu.LinkItem closeOnClick href={modalHref(MeModalRoute)} icon={<PersonIcon />}>
-								{chrome("me")}
-							</Menu.LinkItem>
-						)}
-						<Menu.LinkItem closeOnClick href={href(homePath([]))} icon={<HomeIcon />}>
-							{t("home")}
-						</Menu.LinkItem>
-						{createProject && (
-							<Menu.Item closeOnClick icon={<FolderIcon />} onClick={() => setAdding("project")}>
-								{t("newProject")}
-							</Menu.Item>
-						)}
-						{allowed.length > 0 && (
-							<Menu.Item closeOnClick icon={<AddIcon />} onClick={() => setAdding("any")}>
-								{t("newAny")}
-							</Menu.Item>
-						)}
-						{view?.settings && (
-							<Menu.Item closeOnClick icon={<SettingsIcon />} onClick={() => view.settings?.click()}>
-								{t("settings")}
-							</Menu.Item>
-						)}
-					</Menu.Popup>
-				</Menu.Positioner>
-			</Menu.Portal>
-		</Menu.Root>
+			}
+		>
+			{name !== undefined && (
+				<Menu.LinkItem closeOnClick href={modalHref(MeModalRoute)} icon={<PersonIcon />}>
+					{chrome("me")}
+				</Menu.LinkItem>
+			)}
+			<Menu.LinkItem closeOnClick href={href(homePath([]))} icon={<HomeIcon />}>
+				{t("home")}
+			</Menu.LinkItem>
+			{createProject && (
+				<Menu.Item closeOnClick icon={<FolderIcon />} onClick={() => setAdding("project")}>
+					{t("newProject")}
+				</Menu.Item>
+			)}
+			{allowed.length > 0 && (
+				<Menu.Item closeOnClick icon={<AddIcon />} onClick={() => setAdding("any")}>
+					{t("newAny")}
+				</Menu.Item>
+			)}
+			{view?.settings && (
+				<Menu.Item closeOnClick icon={<SettingsIcon />} onClick={() => view.settings?.click()}>
+					{t("settings")}
+				</Menu.Item>
+			)}
+		</RailMenu>
 	);
 	return (
 		<>
@@ -183,37 +203,34 @@ function DesktopHeader({ model }: { model: RailModel }) {
 						Pi <KeyboardArrowDownIcon />
 					</>,
 				)}
-				<Menu.Root>
-					<Hint text={t("things")}>
+				<RailMenu
+					label={t("things")}
+					align="end"
+					trigger={
 						<Menu.Trigger data-dc-layers={model.thingsShown} aria-label={t("things")}>
 							<LayersIcon />
 						</Menu.Trigger>
-					</Hint>
-					<Menu.Portal>
-						<Menu.Positioner align="end" sideOffset={4}>
-							<Menu.Popup data-dc-rail-menu="">
-								{(
-									[
-										["none", "hideThings"],
-										["content", "showContent"],
-										["all", "showAllThings"],
-									] as const
-								).map(([mode, label]) => (
-									<Menu.Item
-										key={mode}
-										closeOnClick
-										data-dc-layers={mode}
-										icon={<LayersIcon />}
-										endAdornment={model.thingsShown === mode ? <CheckIcon /> : null}
-										onClick={() => model.showThings(mode)}
-									>
-										{t(label)}
-									</Menu.Item>
-								))}
-							</Menu.Popup>
-						</Menu.Positioner>
-					</Menu.Portal>
-				</Menu.Root>
+					}
+				>
+					{(
+						[
+							["none", "hideThings"],
+							["content", "showContent"],
+							["all", "showAllThings"],
+						] as const
+					).map(([mode, label]) => (
+						<Menu.Item
+							key={mode}
+							closeOnClick
+							data-dc-layers={mode}
+							icon={<LayersIcon />}
+							endAdornment={model.thingsShown === mode ? <CheckIcon /> : null}
+							onClick={() => model.showThings(mode)}
+						>
+							{t(label)}
+						</Menu.Item>
+					))}
+				</RailMenu>
 				{view?.collapse && (
 					<Hint text={t("collapseRail")}>
 						<button

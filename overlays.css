@@ -1,0 +1,95 @@
+/* Overlays share the active session picker's contrast and density. Keep behavior in Elanor. */
+/* Elanor identifies its generic popups with a CSS-module stem. Avoid the version hash. */
+:is([role="menu"], [class*="dropdown-module_popup__"], [class*="popover-module_popup__"]:not([data-dc-popup])) {
+	color: var(--dc-ink);
+	background: var(--dc-layer);
+	border: 1px solid var(--dc-border);
+	border-radius: var(--dc-radius-popup);
+	box-shadow: var(--dc-float-shadow);
+	font: var(--dc-type-ui);
+	--semantic-dimension-size-icon: var(--dc-icon);
+}
+[role="menu"] {
+	padding: 5px;
+	min-inline-size: min(max(var(--anchor-width, 0px), 184px), var(--available-width));
+	gap: 0;
+	overscroll-behavior: contain;
+}
+[role="menu"] [role^="menuitem"],
+[class*="dropdown-list-module_item__"] {
+	color: var(--dc-ink);
+	font: var(--dc-type-ui);
+	min-block-size: var(--dc-control-height);
+	border-radius: var(--dc-radius-row);
+	padding: 5px 10px;
+	gap: 9px;
+	cursor: pointer;
+}
+[role="menu"] [role^="menuitem"] [class*="menu-module_label__"] {
+	padding: 0;
+	margin: 0;
+}
+[role="menu"] [role^="menuitem"] [class*="menu-module_icon__"] {
+	color: inherit;
+	opacity: 0.88;
+}
+[role="menu"] [role="separator"] {
+	width: auto;
+	align-self: stretch;
+	margin: 4px 5px;
+	border: 0;
+	background: var(--dc-line);
+	height: 1px;
+	flex: none;
+}
+[role="menu"] [data-coding-action="pi.coding.remove"] {
+	color: var(--dc-danger);
+}
+[role="menu"] [role^="menuitem"][data-highlighted],
+[class*="dropdown-list-module_item__"][data-highlighted] {
+	background: var(--dc-list-hover);
+}
+[role="menu"] [data-coding-action="pi.coding.remove"][data-highlighted] {
+	background: var(--dc-danger-hover);
+}
+[role="menu"] [data-disabled] {
+	cursor: default;
+}
+[class*="dropdown-module_popup__"] {
+	min-inline-size: min(max(var(--anchor-width, 0px), 156px), var(--available-width));
+	padding: var(--dc-space-1);
+}
+[class*="dropdown-module_list__"] {
+	padding: 0;
+	gap: 0;
+}
+[class*="dropdown-list-module_item__"] svg {
+	inline-size: var(--dc-icon-inline);
+	block-size: var(--dc-icon-inline);
+}
+/* Tooltip.Popup is portalled. Elanor doesn't give the painted box a role;
+   leave the positioner, max size, word wrapping, delay and dismissal alone. */
+:is([role="tooltip"], [class*="tooltip-module_popup__"]) {
+	--semantic-typography-ui-secondary: var(--dc-type-hint);
+	font: var(--semantic-typography-ui-secondary);
+	border: 1px solid var(--dc-border);
+	color: var(--dc-ink);
+	background: var(--dc-tooltip);
+	padding: 5px 9px;
+	border-radius: var(--dc-radius-row);
+	box-shadow: var(--dc-tooltip-shadow);
+}
+[role="menu"] [role^="menuitem"][data-disabled] {
+	opacity: var(--semantic-number-opacity-disabled);
+}
+@media (forced-colors: active) {
+	:is([role="tooltip"], [class*="tooltip-module_popup__"]) {
+		border-color: CanvasText;
+		box-shadow: none;
+	}
+	[role="menu"] [data-highlighted],
+	[role="listbox"] [data-highlighted] {
+		outline: 1px solid Highlight;
+		outline-offset: -2px;
+	}
+}

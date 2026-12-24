@@ -1,0 +1,253 @@
+/* The column token has a named inline-size container around its centered content. */
+[data-dc-column] {
+	container: conversation / inline-size;
+}
+[data-dc-column] > div {
+	box-sizing: border-box;
+	margin-inline: auto;
+	inline-size: 100%;
+	max-inline-size: var(--dc-column);
+	--transcript-column-padding: var(--dc-transcript-inset);
+	padding-inline: var(--transcript-column-padding);
+}
+/* Don't replace the editor: Pi owns drafts, mentions, attachment handling, sends and stops. */
+[data-main-foot]:has([data-composer]) {
+	--dock-room: var(--dc-space-4);
+}
+[data-composer][data-composer] {
+	--composer-hang: 0px;
+	min-width: 0;
+}
+[data-composer] [data-composer-field] {
+	border: 1px solid var(--dc-edge);
+	border-radius: var(--dc-composer-radius);
+	--dc-composer-pad: calc(var(--dc-composer-inset) - 1px);
+	padding: var(--dc-composer-inset) var(--dc-composer-pad) var(--dc-composer-pad);
+	gap: 0;
+	background-color: var(--dc-composer);
+}
+[data-composer] [data-composer-field]:is([data-drag-over], [data-pressed]) {
+	border-color: var(--semantic-color-focus-ring);
+}
+[data-composer-field] [data-message] {
+	--composer-indent: 6px;
+	--composer-padding: 6px;
+	min-block-size: 52px;
+	padding-block: var(--dc-space-1);
+	font: var(--dc-body);
+}
+[data-composer-field] [data-message][data-empty]::before {
+	color: var(--dc-quiet);
+}
+[data-composer-field] > :has([data-composer-send], [data-composer-stop]) {
+	display: flex;
+	align-items: center;
+	gap: var(--dc-composer-gap);
+	min-inline-size: 0;
+}
+[data-composer-field] :is([data-composer-send], [data-composer-stop], [data-composer-attach]) {
+	box-sizing: border-box;
+	display: inline-grid;
+	place-items: center;
+	place-content: center;
+	align-self: center;
+	line-height: 0;
+	flex: none;
+	inline-size: var(--dc-composer-button);
+	block-size: var(--dc-composer-button);
+	min-inline-size: var(--dc-composer-button);
+	min-block-size: var(--dc-composer-button);
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	margin: 0;
+}
+/* The default 32px icon-button fill otherwise extends down and right on a 28px control. */
+[data-composer-field]
+	[data-icon-button]:is([data-composer-send], [data-composer-stop], [data-composer-attach])::before {
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+}
+[data-composer-field] :is([data-composer-send], [data-composer-stop], [data-composer-attach]) > svg {
+	display: block;
+	margin: 0;
+}
+[data-composer-field] :is([data-composer-send], [data-composer-stop]) {
+	order: 5;
+	background: var(--dc-send);
+	color: var(--dc-send-ink);
+	--semantic-color-icon-primary: currentColor;
+}
+[data-composer-field] :is([data-composer-send], [data-composer-stop]):enabled:hover {
+	opacity: 0.85;
+}
+[data-composer-field] :is([data-composer-send], [data-composer-stop]) svg {
+	width: var(--dc-icon-large);
+	height: var(--dc-icon-large);
+	color: inherit;
+}
+[data-composer-field] [data-composer-attach] svg {
+	width: var(--dc-icon-action);
+	height: var(--dc-icon-action);
+}
+/* Order applies whether the menu wrapper uses display:contents or a flex item. */
+[data-composer-field] span:has(> [data-composer-send]) {
+	order: 5;
+}
+[data-composer] [data-composer-footer]:has(> [data-dc-anchor]:only-child) {
+	display: none;
+}
+[data-dc-choice] {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	gap: var(--dc-space-1);
+	color: var(--dc-quiet);
+	margin-inline-start: auto;
+	order: 4;
+	justify-content: end;
+}
+/* Native new-chat footer fallback: account setup, loading, or an unfamiliar picker. */
+[data-coding-start-composer] [data-composer] [data-composer-footer] {
+	margin-inline: 0;
+	justify-content: end;
+	gap: 0;
+}
+[data-coding-start-composer] [data-composer-field]:not(:has([data-dc-choice])) [data-composer-attach] {
+	margin-inline-end: auto;
+}
+[data-coding-start-composer] [data-composer-footer] [data-providers-picker] {
+	font: var(--dc-type-ui);
+}
+@media (pointer: fine) {
+	[data-coding-start-composer] [data-composer]:has([data-providers-model-trigger]) {
+		position: relative;
+	}
+	[data-coding-start-composer]
+		[data-composer]
+		[data-composer-footer]:has([data-providers-model-trigger]):not(:has(> span:empty)) {
+		position: absolute;
+		inset-inline-end: calc(var(--dc-composer-inset) + var(--dc-composer-button) + var(--dc-composer-gap));
+		inset-block-end: calc(var(--dc-composer-inset) + var(--semantic-dimension-space-padding-small));
+		max-width: 60%;
+		align-items: center;
+		height: var(--dc-composer-button);
+	}
+}
+/* Composer completions are in a portal. Let hints give way first, then
+   truncate the name rather than pushing the folder action off the edge. */
+[data-suggestions][role] {
+	--semantic-dimension-size-icon: var(--dc-icon);
+	--row: var(--dc-control-height);
+	padding: 5px;
+	scroll-padding-block: 5px;
+	& [data-suggestion-group] > [aria-hidden="true"] {
+		padding: 7px 10px 5px;
+		font: var(--dc-type-caption-label);
+		overflow-wrap: anywhere;
+	}
+	& [data-suggestion] {
+		min-block-size: var(--dc-control-height);
+		padding: 5px 10px;
+		border-radius: var(--dc-radius-row);
+		gap: 7px;
+		& > span:first-of-type {
+			min-inline-size: 0;
+			flex: 0 1 auto;
+		}
+		& > span + span:not([data-suggestion-enter]) {
+			flex-shrink: 1000;
+			padding-inline-start: 0;
+		}
+		&[data-highlighted]:not([data-disabled], [data-stale]) {
+			background: var(--dc-list-hover);
+		}
+	}
+}
+@media (pointer: coarse) {
+	[data-composer-field] :is([data-composer-send], [data-composer-stop], [data-composer-attach]) {
+		min-height: var(--dc-composer-touch);
+		min-width: var(--dc-composer-touch);
+	}
+	[data-composer-field] [data-message] {
+		font-size: var(--dc-touch-input);
+	}
+}
+
+[data-coding-start-composer] > div:has(> [data-coding-start-places]) {
+	gap: var(--dc-space-3);
+}
+[data-coding-start-composer] > div:has(> [data-coding-start-places]) > svg {
+	inline-size: 32px;
+	block-size: 32px;
+}
+[data-coding-start-composer] :is(h1, h2) {
+	margin: 4px 0 0;
+	font: var(--dc-type-start);
+	letter-spacing: -0.023em;
+}
+[data-coding-start-composer] [data-coding-start-places] {
+	margin: 0;
+	gap: 6px;
+	--semantic-dimension-size-icon: var(--dc-icon);
+}
+[data-coding-start-places] button:is([data-coding-where], [data-sessions-location]) {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 29px;
+	padding: var(--dc-space-1) 9px;
+	border-radius: var(--dc-radius-row);
+	border: 1px solid var(--dc-line);
+	background: var(--dc-fill);
+	color: var(--dc-ink);
+	font: var(--dc-type-ui);
+}
+[data-coding-start-places] button:is([data-coding-where], [data-sessions-location]):hover {
+	background: var(--dc-hover);
+}
+[data-coding-start-places] [data-coding-where] > [aria-hidden="true"]:last-child {
+	width: var(--dc-icon-mini);
+	height: var(--dc-icon-mini);
+}
+[data-coding-start-places] [data-coding-start-change-folder] {
+	color: var(--dc-quiet);
+	border-radius: var(--dc-radius-small);
+	font: var(--dc-type-ui);
+}
+/* With a project icon, the name already describes the location. Keep the
+   surrounding words for assistive technology, and for scratch folders. */
+[data-coding-start-places]
+	> span:has(> button[data-coding-where] > [aria-hidden="true"]:first-child)
+	> span:first-child:not([data-coding-where]) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+@media (pointer: fine) and (min-height: 550px) {
+	:is([data-coding-start], [data-coding-project]) > div:has([data-coding-start-composer]) {
+		padding-block-start: 0;
+	}
+	:is([data-coding-start], [data-coding-project]) [data-coding-start-composer] {
+		min-height: 100cqb;
+		padding-block: 0;
+		box-sizing: border-box;
+	}
+	[data-coding-start-composer] > div:has(> [data-coding-start-places]) {
+		flex: 1;
+		justify-content: center;
+		padding-top: 44px;
+	}
+}
+/* Hide just the solo invitation. Real presence, access warnings and subagents stay visible. */
+[data-main-foot] [data-coding-here-share],
+[data-main-foot] > div:has(> [data-coding-here-share]):not(:has([data-subagents-bar], [data-coding-elevated])) {
+	display: none;
+}
+div:has(> [data-transcript]):has([data-coding-here-share]):not(:has([data-subagents-bar], [data-coding-elevated])) {
+	--transcript-dock-overlap: 0px;
+}

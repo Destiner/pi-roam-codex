@@ -1,38 +1,31 @@
 /* Desktop only. Respect Pi's drag-to-resize setting, split-view cap, and the
    host's real title-bar inset. No mock window controls or fixed window offsets. */
 [data-coding-sidebar]:has([data-dc-rail-head]) {
-	--dc-rail-bg: light-dark(#f5f5f5, #212121);
-	--dc-rail-text: light-dark(#373737, #d0d0d0);
-	/* Keep even the small timestamps legible over selected rows. */
-	--dc-rail-muted: light-dark(#646464, #9c9c9c);
-	--dc-rail-over: light-dark(#0000000b, #ffffff0c);
-	--dc-rail-selected: light-dark(#e5e5e5, #323232);
-	--dc-row: 30px;
 	-webkit-font-smoothing: antialiased;
 	--rail-inset: 7px;
-	--rail-row-start: 8px;
-	--rail-row-end: 8px;
+	--rail-row-start: var(--dc-space-2);
+	--rail-row-end: var(--dc-space-2);
 	--semantic-color-background-canvas: var(--dc-rail-bg);
 	--semantic-color-background-fill-ghost-neutral-hover: var(--dc-rail-over);
 	--semantic-color-background-fill-ghost-neutral-active: var(--dc-rail-selected);
 	--semantic-color-text-secondary: var(--dc-rail-text);
 	--semantic-color-icon-secondary: var(--dc-rail-text);
 	background: var(--dc-rail-bg);
-	border-inline-end: 1px solid light-dark(#0001, #ffffff10);
+	border-inline-end: 1px solid var(--dc-rail-edge);
 	padding-block-end: 9px;
 }
 [data-coding-sidebar]:not([data-collapsed]):has([data-dc-rail-head]) {
-	inline-size: var(--rail-width, 296px);
+	inline-size: var(--rail-width, var(--dc-rail-width));
 }
 [data-coding-sidebar] [data-coding-rail]:has([data-dc-rail-head]) {
-	--rail-step: 24px;
-	--rail-group-gap: 15px;
-	--semantic-dimension-size-medium: var(--dc-row);
-	--semantic-dimension-size-icon: 16px;
-	--semantic-dimension-space-control-gap-large: 8px;
-	--semantic-typography-ui-secondary: 400 14px / 1.35 var(--dc-sans);
-	--semantic-typography-ui-tertiary: 400 12px / 1.4 var(--dc-sans);
-	gap: 15px;
+	--rail-step: var(--dc-indent);
+	--rail-group-gap: var(--dc-rail-group-gap);
+	--semantic-dimension-size-medium: var(--dc-rail-row);
+	--semantic-dimension-size-icon: var(--dc-icon);
+	--semantic-dimension-space-control-gap-large: var(--dc-space-2);
+	--semantic-typography-ui-secondary: var(--dc-type-rail);
+	--semantic-typography-ui-tertiary: var(--dc-type-caption);
+	gap: var(--dc-rail-group-gap);
 	padding-block-end: 14px;
 }
 /* A free browser row normally adds space for Pi's shorter tabs. Match
@@ -59,7 +52,7 @@
 	gap: 0;
 }
 [data-coding-sidebar] [data-coding-rail-scroll]:has([data-dc-rail-head]) {
-	scroll-padding-block-start: calc(var(--dc-tab-height) + 2 * var(--dc-row) + 20px);
+	scroll-padding-block-start: calc(var(--dc-tab-height) + 2 * var(--dc-rail-row) + 20px);
 }
 [data-dc-rail-head] {
 	display: flex;
@@ -68,10 +61,10 @@
 	order: -1;
 	min-block-size: var(--dc-tab-height);
 	padding-inline-start: 2px;
-	margin-block-end: 12px;
+	margin-block-end: var(--dc-space-3);
 }
 [data-coding-rail-actions]:has([data-command-menu-button]) > [data-dc-rail-head] {
-	padding-inline-end: 34px;
+	padding-inline-end: calc(var(--dc-rail-tool) + 3px);
 }
 [data-dc-rail-head] button,
 [data-dc-group] button,
@@ -86,34 +79,34 @@
 	padding: 0;
 	background: none;
 	color: var(--dc-rail-muted);
-	font: 400 14px / 1.35 var(--dc-sans);
+	font: var(--dc-type-rail);
 	cursor: pointer;
-	gap: 8px;
+	gap: var(--dc-space-2);
 	min-inline-size: 0;
-	border-radius: 8px;
-	block-size: var(--dc-row);
-	inline-size: 31px;
+	border-radius: var(--dc-radius-small);
+	block-size: var(--dc-rail-row);
+	inline-size: var(--dc-rail-tool);
 }
 [data-dc-rail-head] [data-dc-pi] {
 	margin-inline-end: auto;
 	padding-inline: 6px;
 	inline-size: auto;
 	color: var(--dc-rail-text);
-	font: 650 19px / 1.2 var(--dc-sans);
+	font: 650 var(--dc-size-brand) / 1.2 var(--dc-sans);
 	letter-spacing: -0.04em;
 	gap: 6px;
 }
 [data-coding-sidebar]
 	:is([data-dc-rail-head], [data-dc-group], [data-dc-new], [data-dc-inbox], [data-dc-project-start])
 	svg {
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 	flex: none;
 	color: inherit;
 }
 [data-coding-sidebar] [data-dc-pi] svg {
-	width: 14px;
-	height: 14px;
+	width: var(--dc-icon-small);
+	height: var(--dc-icon-small);
 	color: var(--dc-rail-muted);
 }
 [data-coding-sidebar]
@@ -131,20 +124,20 @@
 		[data-coding-pi-settings],
 		[data-dc-project-start]
 	):focus-visible {
-	outline: 2px solid var(--semantic-color-focus-ring);
-	outline-offset: -2px;
+	outline: var(--dc-focus-width) solid var(--semantic-color-focus-ring);
+	outline-offset: var(--dc-focus-inset);
 }
 /* Keep the real command button: it captures the active pane on pointer-down. */
 [data-coding-rail-actions]:has([data-dc-rail-head]) > [data-command-menu-button] {
 	position: absolute;
-	inset-block-start: calc((var(--dc-tab-height) - var(--dc-row)) / 2);
+	inset-block-start: calc((var(--dc-tab-height) - var(--dc-rail-row)) / 2);
 	inset-inline-end: 0;
 	min-inline-size: 0;
-	inline-size: 31px;
-	min-block-size: var(--dc-row);
-	block-size: var(--dc-row);
+	inline-size: var(--dc-rail-tool);
+	min-block-size: var(--dc-rail-row);
+	block-size: var(--dc-rail-row);
 	justify-content: center;
-	border-radius: 8px;
+	border-radius: var(--dc-radius-small);
 	padding: 0;
 	gap: 0;
 	color: var(--dc-rail-muted);
@@ -153,17 +146,17 @@
 	display: none;
 }
 [data-coding-sidebar] [data-coding-rail-actions] > [data-command-menu-button] svg {
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 	color: var(--dc-rail-muted);
 }
 [data-coding-sidebar] [data-coding-rail-actions] > :has(> [data-coding-new]) {
-	border-radius: 10px;
-	min-block-size: var(--dc-row);
+	border-radius: var(--dc-radius);
+	min-block-size: var(--dc-rail-row);
 }
 [data-coding-sidebar] [data-coding-new]:has(> [data-dc-new]) {
-	min-block-size: var(--dc-row);
-	block-size: var(--dc-row);
+	min-block-size: var(--dc-rail-row);
+	block-size: var(--dc-rail-row);
 	padding-block: 0;
 	padding-inline-start: var(--rail-row-start);
 }
@@ -174,14 +167,14 @@
 	display: flex;
 	align-items: center;
 	justify-content: flex-start;
-	font: 400 14px / 1.35 var(--dc-sans);
+	font: var(--dc-type-rail);
 	color: var(--dc-rail-text);
-	gap: 8px;
+	gap: var(--dc-space-2);
 }
 [data-coding-sidebar] [data-dc-inbox] {
 	inline-size: 100%;
-	padding-inline: 8px 12px;
-	border-radius: 10px;
+	padding-inline: var(--dc-space-2) var(--dc-space-3);
+	border-radius: var(--dc-radius);
 }
 [data-coding-sidebar] [data-dc-inbox][aria-pressed="true"] {
 	background: var(--dc-rail-selected);
@@ -192,13 +185,13 @@
 	height: 6px;
 	margin-inline-start: auto;
 	border-radius: 50%;
-	background: light-dark(#2670bd, #86b6f6);
+	background: var(--dc-rail-unread);
 }
 
 /* The rail model lists root sessions before places. Reorder only the root
    list; nested levels, pinned rows and things remain Pi's own components. */
 [data-coding-sidebar] [data-coding-browse] {
-	gap: 15px;
+	gap: var(--dc-rail-group-gap);
 }
 [data-coding-sidebar] [data-coding-pinned] > [role="group"] {
 	margin: 0;
@@ -207,11 +200,11 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0 5px 0 8px;
+	padding: 0 5px 0 var(--dc-space-2);
 	margin: 0 0 4px;
-	min-block-size: var(--dc-row);
+	min-block-size: var(--dc-rail-row);
 	color: var(--dc-rail-muted);
-	font: 500 14px / 1.35 var(--dc-sans);
+	font: var(--dc-weight-label) var(--dc-size-text) / var(--dc-leading-rail) var(--dc-sans);
 }
 [data-dc-group] h3 {
 	margin: 0;
@@ -242,7 +235,7 @@
 		order: -1;
 	}
 	&:has(> [data-coding-item-of="place"]) > [data-dc-group="sessions"] {
-		margin-block-start: 15px;
+		margin-block-start: var(--dc-rail-group-gap);
 	}
 	&:not(:has(> [data-coding-item-of="place"])) > [data-dc-group="projects"],
 	&:not(:has(> [data-coding-item-of="session"])) > [data-dc-group="sessions"] {
@@ -250,10 +243,10 @@
 	}
 }
 [data-coding-sidebar] [data-coding-archive] {
-	margin-block-start: 15px;
+	margin-block-start: var(--dc-rail-group-gap);
 }
 [data-coding-sidebar] [data-coding-item-of="place"]:has(> div > [data-coding-level]) + [data-coding-item-of="place"] {
-	margin-block-start: 8px;
+	margin-block-start: var(--dc-space-2);
 }
 [data-coding-sidebar]
 	[data-coding-rail]
@@ -264,14 +257,14 @@
 		[data-coding-things-group],
 		[data-coding-things-fold]
 	) {
-	min-block-size: var(--dc-row);
-	border-radius: 10px;
-	column-gap: 8px;
+	min-block-size: var(--dc-rail-row);
+	border-radius: var(--dc-radius);
+	column-gap: var(--dc-space-2);
 }
 [data-coding-sidebar] [data-coding-rail] a:is([data-coding-row], [data-coding-thing]) {
-	font: 400 14px / 1.35 var(--dc-sans);
-	min-block-size: var(--dc-row);
-	border-radius: 10px;
+	font: var(--dc-type-rail);
+	min-block-size: var(--dc-rail-row);
+	border-radius: var(--dc-radius);
 	letter-spacing: 0.06px;
 }
 [data-coding-sidebar]
@@ -289,19 +282,19 @@
 }
 /* In-place edits follow the text of the row, not the standalone field box. */
 [data-coding-rail] input[data-coding-rename] {
-	font: 400 14px / 1.35 var(--dc-sans);
+	font: var(--dc-type-rail);
 	min-block-size: 26px;
-	border-radius: 7px;
+	border-radius: var(--dc-radius-tight);
 	--semantic-color-border-edge: var(--dc-border);
 	--semantic-color-focus-ring: var(--dc-ring);
 	--semantic-color-focus-ring-negative: var(--dc-danger);
 	@media (pointer: coarse) {
 		font-size: var(--dc-input-size);
-		min-block-size: 44px;
+		min-block-size: var(--dc-touch-target);
 	}
 }
 [data-coding-sidebar] [data-coding-rail] [data-coding-session-time] {
-	font: 400 12px / 1.4 var(--dc-sans);
+	font: var(--dc-type-caption);
 	color: var(--dc-rail-muted);
 	font-variant-numeric: tabular-nums;
 }
@@ -327,7 +320,7 @@
 [data-coding-sidebar] [data-dc-more] button {
 	justify-content: flex-start;
 	width: 100%;
-	padding-inline-start: calc(8px + var(--rail-depth, 0) * var(--rail-step));
+	padding-inline-start: calc(var(--rail-row-start) + var(--rail-depth, 0) * var(--rail-step));
 }
 /* Project compose lives beside, not on top of, the native ellipsis. */
 [data-coding-sidebar]
@@ -361,7 +354,7 @@
 	place-items: center;
 	width: 24px;
 	height: 24px;
-	border-radius: 7px;
+	border-radius: var(--dc-radius-tight);
 	color: var(--dc-rail-text);
 }
 /* The whole row owns the fill. Elanor paints its small icon buttons with
@@ -407,7 +400,7 @@
 	order: -1;
 	flex: none;
 	min-inline-size: 0;
-	padding-inline: 8px;
+	padding-inline: var(--dc-space-2);
 	& [data-dc-indicator] {
 		display: flex;
 		min-inline-size: 0;
@@ -418,16 +411,16 @@
 		inline-size: 100%;
 		max-inline-size: 100%;
 		min-inline-size: 0;
-		min-block-size: 32px;
-		padding: 4px 8px;
-		border-radius: 9px;
+		min-block-size: var(--dc-control);
+		padding: var(--dc-space-1) var(--dc-space-2);
+		border-radius: var(--dc-radius-row);
 	}
 	& [data-plugins-link]:focus-visible {
 		outline-offset: -2px;
 	}
 	& :is([data-connection], [data-plugins-chip]) {
-		font: 450 13px / 1.4 var(--dc-sans);
-		gap: 8px;
+		font: var(--dc-type-action);
+		gap: var(--dc-space-2);
 	}
 	& output > span {
 		color: var(--dc-rail-text);
@@ -438,7 +431,7 @@
 	order: 1;
 	align-self: center;
 	padding: 0;
-	inline-size: 32px;
+	inline-size: var(--dc-control);
 	& :is([data-plugins-link], [data-connection]) {
 		justify-content: center;
 	}
@@ -455,7 +448,7 @@
 /* Only hide native controls where the desktop has its new counterparts.
    The phone drawer keeps Pi’s own footer. */
 [data-coding-sidebar]:not([data-collapsed]):has([data-dc-rail-head]) [data-coding-rail-foot] {
-	padding: 7px 8px 0;
+	padding: 7px var(--dc-space-2) 0;
 	gap: 2px;
 	border: 0;
 	align-items: center;
@@ -467,7 +460,7 @@
 	--dc-foot-size: 34px;
 	& > :is([data-dc-pi], [data-coding-pi-settings]) {
 		block-size: var(--dc-foot-size);
-		border-radius: 9px;
+		border-radius: var(--dc-radius-row);
 		&:is(:hover, [data-popup-open]) {
 			background: var(--dc-rail-over);
 			color: var(--dc-ink);
@@ -511,18 +504,18 @@
 	width: 19px;
 	height: 19px;
 	border-radius: 50%;
-	background: #e9a23a;
-	color: white;
-	font: 550 8px / 1 var(--dc-sans);
+	background: var(--dc-avatar);
+	color: var(--dc-avatar-ink);
+	font: 550 var(--dc-size-initial) / 1 var(--dc-sans);
 }
 
 /* Collapse to one 48px column plus the divider. The native title spacer stays
    sticky. Flatten only the footer's two layout boxes so Expand and Inbox can
    sit with the shortcuts. Pi's hidden scroll area remains the flexible spacer. */
 :root [data-coding-sidebar][data-collapsed]:has(> [data-coding-compact-top]):has([data-dc-rail-head]) {
-	--semantic-dimension-size-small: 32px;
-	--semantic-dimension-size-icon: 18px;
-	inline-size: 49px;
+	--semantic-dimension-size-small: var(--dc-control);
+	--semantic-dimension-size-icon: var(--dc-icon-large);
+	inline-size: calc(var(--dc-rail-compact) + 1px);
 	padding: 0 0 10px;
 	background: var(--dc-rail-bg);
 	border-image: none;
@@ -537,7 +530,7 @@
 		display: contents;
 	}
 	& > [data-coding-compact-top] {
-		gap: 4px;
+		gap: var(--dc-space-1);
 		padding: 0;
 		margin-block-start: 0;
 	}
@@ -548,9 +541,9 @@
 	& :is([data-coding-compact-top], [data-coding-rail-foot]) > :is(button, a) {
 		align-self: center;
 		flex: none;
-		inline-size: 32px;
-		block-size: 32px;
-		border-radius: 9px;
+		inline-size: var(--dc-control);
+		block-size: var(--dc-control);
+		border-radius: var(--dc-radius-row);
 		color: var(--dc-rail-text);
 		cursor: pointer;
 		&:is(:hover, :focus-visible, [data-popup-open]) {
@@ -562,8 +555,8 @@
 			color: var(--dc-ink);
 		}
 		&:focus-visible {
-			outline: 2px solid var(--semantic-color-focus-ring);
-			outline-offset: -2px;
+			outline: var(--dc-focus-width) solid var(--semantic-color-focus-ring);
+			outline-offset: var(--dc-focus-inset);
 		}
 		/* Use a single surface rather than Elanor's second, smaller fill. */
 		&[data-icon-button]::before {
@@ -576,7 +569,7 @@
 		color: var(--dc-rail-muted);
 	}
 	& [data-coding-inbox-entry] {
-		margin-block-start: 4px;
+		margin-block-start: var(--dc-space-1);
 	}
 	& [data-coding-inbox-badge] {
 		inset-block-start: -1px;
@@ -584,14 +577,14 @@
 		inline-size: 6px;
 		block-size: 6px;
 		border-radius: 50%;
-		background: light-dark(#2670bd, #86b6f6);
+		background: var(--dc-rail-unread);
 	}
 	& [data-coding-rail-foot] > :where([data-coding-pi-settings]) {
 		order: 2;
 	}
 	& [data-coding-rail-foot] > :is([data-dc-pi], [data-coding-pi-mark]) {
 		order: 3;
-		margin-block-start: 4px;
+		margin-block-start: var(--dc-space-1);
 	}
 	& [data-coding-rail-foot] [data-dc-pi] > span:last-child {
 		display: none;
@@ -610,31 +603,29 @@
 	display: flex;
 }
 [data-coding-compact-top] [data-dc-compact-new] > svg {
-	inline-size: 18px;
-	block-size: 18px;
+	inline-size: var(--dc-icon-large);
+	block-size: var(--dc-icon-large);
 }
 
 /* Pi portals both the context menu and the regular menu outside the sidebar. */
 :root :is([data-coding-menu], [data-coding-context-menu], [data-coding-new-menu][role="menu"], [data-dc-rail-menu]) {
-	--semantic-dimension-size-icon: 16px;
-	--semantic-dimension-size-medium: 29px;
-	--semantic-typography-ui-secondary: 400 14px / 1.35 var(--dc-sans);
+	--semantic-dimension-size-icon: var(--dc-icon);
+	--semantic-dimension-size-medium: var(--dc-rail-menu-row);
+	--semantic-typography-ui-secondary: var(--dc-type-rail);
 	--semantic-color-background-fill-ghost-neutral-hover: var(--dc-hover);
-	--semantic-color-background-surface: light-dark(#fdfdfd, #2b2b2b);
+	--semantic-color-background-surface: var(--dc-rail-menu);
 	min-inline-size: min(212px, var(--available-width, 90vw));
 	background: var(--semantic-color-background-surface);
-	border: 1px solid light-dark(#0000001a, #ffffff17);
-	border-radius: 18px;
-	box-shadow:
-		0 8px 24px #0002,
-		0 2px 5px #0001;
+	border: 1px solid var(--dc-rail-menu-edge);
+	border-radius: calc(var(--dc-radius-popup) + 3px);
+	box-shadow: var(--dc-rail-menu-shadow);
 	padding: 6px;
 	font: var(--semantic-typography-ui-secondary);
 	-webkit-font-smoothing: antialiased;
 	& [role="menuitem"] {
-		min-block-size: 29px;
-		padding: 4px 10px;
-		border-radius: 11px;
+		min-block-size: var(--dc-rail-menu-row);
+		padding: var(--dc-space-1) 10px;
+		border-radius: var(--dc-radius-inset);
 		font: inherit;
 	}
 	& [role="menuitem"][data-highlighted] {
@@ -643,13 +634,13 @@
 	& [role="separator"] {
 		margin: 4px 8px;
 		inline-size: auto;
-		background: light-dark(#00000016, #ffffff17);
+		background: var(--dc-rail-menu-rule);
 	}
 }
 
 [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] > [data-coding-pi-settings] svg {
-	width: 17px;
-	height: 17px;
+	width: var(--dc-icon-tool);
+	height: var(--dc-icon-tool);
 }
 @media (height < 360px) {
 	[data-coding-sidebar] [data-coding-rail-actions]:has([data-dc-rail-head]) {
@@ -686,7 +677,7 @@
 		bottom: -5px;
 		inset-inline: 8px;
 		height: 1px;
-		background: light-dark(#00000016, #ffffff17);
+		background: var(--dc-rail-menu-rule);
 	}
 }
 /* The row still exposes Pi's working status to assistive technology. */

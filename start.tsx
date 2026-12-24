@@ -3,13 +3,14 @@
 import { type ComposerChip, Composer as Editor } from "@earendil-works/elanor-react";
 import { type PiRoamPrincipal, reportError, type SessionId } from "@earendil-works/pi-roam/v1";
 import { createPortal, useHost, useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { ModelPicker, type ModelPickerProps } from "@earendil-works/pi-roam/v1/web/providers";
+import { ModelPicker } from "@earendil-works/pi-roam/v1/web/providers";
 import { SessionLocation } from "@earendil-works/pi-roam/v1/web/sessions";
 import { Composer, type ComposerProps, type TranscriptColumnProps } from "@earendil-works/pi-roam/v1/web/transcript";
 import {
-	type ComponentProps,
 	cloneElement,
+	type FunctionComponent,
 	isValidElement,
+	type ReactElement,
 	type ReactNode,
 	useLayoutEffect,
 	useRef,
@@ -20,18 +21,16 @@ import { SentPreviews } from "./attachment-sent.tsx";
 import { type StartCommand, StartCommands } from "./contract.web.ts";
 import { Picker } from "./picker.tsx";
 
-/** Contracts can be bundled separately, so compare the declared token names,
- * not object identity. Unknown children and variants pass through unchanged. */
+/** Contracts can be bundled separately; token names survive that boundary. */
+function isTokenElement<P>(node: ReactNode, token: FunctionComponent<P>): node is ReactElement<P> {
+	return isValidElement<P>(node) && typeof node.type === "function" && node.type.name === token.name;
+}
+
+/** Unknown children and picker variants pass through unchanged. */
 function withPicker(child: ReactNode) {
-	if (!isValidElement<ComposerProps>(child) || typeof child.type !== "function" || child.type.name !== Composer.name)
-		return child;
+	if (!isTokenElement(child, Composer)) return child;
 	const footer = child.props.footer;
-	if (
-		!isValidElement<ModelPickerProps>(footer) ||
-		typeof footer.type !== "function" ||
-		footer.type.name !== ModelPicker.name
-	)
-		return child;
+	if (!isTokenElement(footer, ModelPicker)) return child;
 	const { models, value, variant, onChange, onNone, returnFocus, ref } = footer.props;
 	if (variant !== "ghost") return child;
 	const fallback = () => cloneElement(child, { footer: <InlineChoice fallback={footer} /> });
@@ -56,13 +55,7 @@ export function Column({ children }: TranscriptColumnProps) {
 	const unsupported = useRef<(() => string | undefined) | undefined>(undefined);
 	function enhance(child: ReactNode) {
 		const picked = withPicker(child);
-		if (
-			!commands?.length ||
-			!isValidElement<ComposerProps>(picked) ||
-			typeof picked.type !== "function" ||
-			picked.type.name !== Composer.name ||
-			picked.props.where.session !== undefined
-		)
+		if (!commands?.length || !isTokenElement(picked, Composer) || picked.props.where.session !== undefined)
 			return picked;
 		return cloneElement(picked, {
 			send: commandSend(picked.props.send, commands, host, () => unsupported.current?.()),
@@ -107,12 +100,7 @@ export function InlineChoice({
 		place(panel?.querySelector("[data-composer-field] > :has([data-composer-send], [data-composer-stop])") ?? null);
 	}, []);
 	const field = controls?.parentElement;
-	const where =
-		isValidElement<ComponentProps<typeof SessionLocation>>(location) &&
-		typeof location.type === "function" &&
-		location.type.name === SessionLocation.name
-			? location.props
-			: undefined;
+	const where = isTokenElement(location, SessionLocation) ? location.props : undefined;
 	return (
 		<>
 			<i hidden ref={marker} data-dc-anchor="" />

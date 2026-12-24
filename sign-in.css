@@ -5,7 +5,7 @@
 }
 div[data-providers-sign-in],
 div[data-providers-doesnt-work-ways] {
-	gap: 12px;
+	gap: var(--dc-space-3);
 }
 /* Different methods may share the entire provider name. Don't truncate
    the part that distinguishes them. */
@@ -13,19 +13,19 @@ div[data-providers-doesnt-work-ways] {
 	button
 	> [class$="_rows_label"],
 [data-providers-attempt] [class$="_rows_label"]:has([data-providers-device-code]) {
-	padding-block: 7px;
+	padding-block: var(--dc-row-padding);
 	white-space: normal;
 	overflow-wrap: anywhere;
 }
 @media (width < 48rem), (pointer: coarse) {
 	:is([data-providers-sign-in], [data-providers-attempt], [data-providers-doesnt-work-ways]) {
-		--dc-unit: 44px;
+		--dc-control-height: var(--dc-touch-target);
 	}
 }
 [data-providers-attempt] {
-	--dc-step-height: var(--dc-pref-h);
+	--dc-auth-row: var(--dc-row-min);
 	@media (width < 48rem) {
-		--dc-step-height: 48px;
+		--dc-auth-row: var(--dc-touch-row);
 	}
 	& :is([data-providers-open], [data-providers-verify], [data-providers-question]) > span:first-child {
 		text-align: center;
@@ -33,15 +33,15 @@ div[data-providers-doesnt-work-ways] {
 	}
 	& :is([data-providers-open], [data-providers-verify]) {
 		box-sizing: border-box;
-		min-block-size: var(--dc-step-height);
-		grid-template-columns: 16px minmax(0, 1fr);
-		column-gap: 10px;
-		padding: 7px var(--dc-row-inset);
+		min-block-size: var(--dc-auth-row);
+		grid-template-columns: var(--dc-icon) minmax(0, 1fr);
+		column-gap: var(--dc-row-gap);
+		padding: var(--dc-row-padding) var(--dc-row-inset);
 		border-radius: 0;
 		color: var(--dc-ink);
 		font: var(--semantic-typography-ui-primary);
 		& [aria-hidden] {
-			color: var(--dc-pf-sub);
+			color: var(--dc-group-sub);
 		}
 		&:is(:hover, :active) {
 			background: none;
@@ -52,16 +52,16 @@ div[data-providers-doesnt-work-ways] {
 			color: inherit;
 		}
 		&:focus-visible {
-			outline: 2px solid var(--dc-ring);
-			outline-offset: -2px;
+			outline: var(--dc-focus);
+			outline-offset: var(--dc-focus-inset);
 		}
 	}
 	& > ul:has(> li[data-providers-question="secret"]:only-child):not(:empty) {
-		border-block-start: 1px solid var(--dc-pf-separator);
+		border-block-start: 1px solid var(--dc-group-separator);
 	}
 	& > ul > li[data-providers-question] {
-		padding: 12px var(--dc-row-inset);
-		column-gap: 10px;
+		padding: var(--dc-space-3) var(--dc-row-inset);
+		column-gap: var(--dc-row-gap);
 	}
 	& > ul > li > :is([class$="_rows_note"], [data-providers-detail]) {
 		padding-inline: var(--dc-row-inset);
@@ -74,26 +74,26 @@ div[data-providers-doesnt-work-ways] {
 		}
 	}
 	& > [aria-live="polite"] > div {
-		color: var(--dc-pf-sub);
+		color: var(--dc-group-sub);
 		padding: 6px 2px 0;
 	}
 	/* Keep the live status beside the last browser action. Omit the lone
 	   numeral, but preserve step numbers for device codes and longer flows. */
 	&[data-providers-attempt="working"]:has(> ul > li:last-child > :is([data-providers-open], [data-providers-verify])) {
-		border: 1px solid var(--dc-pf-separator);
-		border-radius: var(--dc-pref-r);
-		background: var(--dc-pf-surface);
+		border: 1px solid var(--dc-group-separator);
+		border-radius: var(--dc-group-radius);
+		background: var(--dc-group-surface);
 		& > ul:not(:empty) {
 			background: none;
 			border: 0;
 		}
 		& > ul > li:last-child > a {
-			padding-block: 10px 4px;
-			font-weight: 500;
+			padding-block: 10px var(--dc-space-1);
+			font-weight: var(--dc-weight-label);
 		}
 		& > ul > li:only-child > [data-providers-open] {
 			grid-template-columns: minmax(0, 1fr);
-			border-radius: calc(var(--dc-pref-r) - 1px);
+			border-radius: calc(var(--dc-group-radius) - 1px);
 			& > span:first-child {
 				display: none;
 			}
@@ -102,7 +102,7 @@ div[data-providers-doesnt-work-ways] {
 			padding: 0 var(--dc-row-inset) 10px;
 		}
 		& > ul:has(> li + li) + [aria-live="polite"] > div {
-			padding-inline-start: calc(var(--dc-row-inset) + 16px + 10px);
+			padding-inline-start: calc(var(--dc-row-inset) + var(--dc-icon) + var(--dc-row-gap));
 		}
 	}
 }
@@ -112,22 +112,22 @@ div[data-providers-doesnt-work-ways] {
 	> ul
 	> :is([data-providers-attempt], [data-providers-doesnt-work-ways], div:has(> [data-providers-doesnt-work])) {
 	--dc-row-inset: 6px;
-	--dc-pf-surface: var(--dc-fill);
-	margin-inline: 8px;
+	--dc-group-surface: var(--dc-fill);
+	margin-inline: var(--dc-space-2);
 	margin-block-end: 6px;
 }
 /* Only the form owns this footer. A secret's Cancel stays beside Continue
    (below it on phones), and Home supplies its own cancel control. */
 [data-providers-sign-in] > div:has(> [data-providers-cancel]) {
 	justify-content: flex-end;
-	gap: 8px;
+	gap: var(--dc-space-2);
 	& [data-providers-cancel] {
-		min-block-size: var(--dc-unit);
-		padding: 6px 14px;
+		min-block-size: var(--dc-control-height);
+		padding: var(--dc-button-padding);
 		color: var(--dc-ink);
-		font: 500 13px / 1.4 var(--dc-sans);
+		font: var(--dc-type-option);
 		border-radius: var(--dc-key-radius);
-		box-shadow: inset 0 0 0 1px var(--dc-border);
+		box-shadow: var(--dc-button-stroke);
 		&::after {
 			inset-block: 0;
 		}

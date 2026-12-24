@@ -16,6 +16,7 @@
 	},
 	"scripts": {
 		"format": "biome check --write .",
-		"check": "tsc -p . && biome check . && pi-roam plugin check ."
+		"check:design": "node scripts/check-design.mjs",
+		"check": "npm run check:design && tsc -p . && biome check . && pi-roam plugin check ."
 	}
 }

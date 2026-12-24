@@ -10,40 +10,40 @@
 	padding: 0;
 }
 [data-pane-layout][data-form="split"] [data-coding-view] > div:has(> [data-files-path]) {
-	padding: 3px 9px 12px;
+	padding: 3px 9px var(--dc-space-3);
 }
 [data-files-path] {
 	gap: 5px;
 }
 [data-files-path] > :has(> [data-files-crumbs]) {
 	min-height: 34px;
-	gap: 8px;
-	padding-inline: 8px 4px;
+	gap: var(--dc-space-2);
+	padding-inline: var(--dc-space-2) var(--dc-space-1);
 }
 [data-files-path] [data-files-crumbs] {
 	flex: 1;
 	overflow-wrap: anywhere;
-	--semantic-dimension-size-icon: 15px;
-	font: 400 13px / 1.4 var(--dc-sans);
+	--semantic-dimension-size-icon: var(--dc-icon-inline);
+	font: var(--dc-type-ui);
 	color: var(--dc-muted);
 }
 [data-files-crumbs] [aria-current="location"] {
-	font: 510 13px / 1.4 var(--dc-sans);
+	font: 510 var(--dc-size-ui) / var(--dc-leading-compact) var(--dc-sans);
 	color: var(--dc-ink);
 }
 [data-files-path] [data-files-crumb] {
 	font: inherit;
-	border-radius: 7px;
+	border-radius: var(--dc-radius-tight);
 }
 [data-files-path] [data-files-rows] [role="tree"] {
 	gap: 0;
 }
 [data-pane-body] :is([data-files-entry], [data-terminals-item])[role="treeitem"] {
-	border-radius: 8px;
+	border-radius: var(--dc-radius-small);
 	min-height: var(--dc-tree-row);
 	color: var(--dc-ink);
-	font: 400 13px / 1.4 var(--dc-sans);
-	--semantic-dimension-size-icon: 16px;
+	font: var(--dc-type-ui);
+	--semantic-dimension-size-icon: var(--dc-icon);
 	gap: 7px;
 	padding-block: 0;
 }
@@ -52,20 +52,20 @@
 	font: inherit;
 }
 [data-files-entry][data-folder] [class*="file-tree-module_label__"] {
-	font-weight: 450;
+	font-weight: var(--dc-weight-action);
 }
 [data-files-entry] [class*="file-tree-module_icons__"] svg,
 [data-terminals-item] [class*="file-tree-module_icons__"] svg {
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 	color: var(--dc-muted);
 }
 [data-files-entry][data-folder] [class*="file-tree-module_icons__"] svg:last-child {
 	color: var(--dc-ink);
 }
 [data-files-entry][data-folder] [class*="file-tree-module_chevron__"] {
-	width: 13px;
-	height: 13px;
+	width: var(--dc-icon-mini);
+	height: var(--dc-icon-mini);
 }
 [data-pane-body] :is([data-files-entry], [data-terminals-item])[role="treeitem"]:hover {
 	background: var(--dc-fill);
@@ -85,15 +85,16 @@
 	}
 }
 [data-pane-body] :is([data-files-entry], [data-terminals-item])[role="treeitem"]:focus-visible {
-	outline: 2px solid var(--dc-ring);
-	outline-offset: -2px;
+	outline: var(--dc-focus);
+	outline-offset: var(--dc-focus-inset);
 }
 /* Use the same type, padding and line height on both halves. Line marks
    use 1lh; keep them aligned when zoomed or scrolled. */
 [data-files-numbered] {
-	--semantic-typography-code-secondary: 400 var(--dc-code-size) / 1.65 var(--dc-code-font);
-	--semantic-dimension-space-padding-small: 12px;
-	--semantic-color-background-fill-secondary-information: light-dark(#e9f3ff, #243044);
+	--semantic-typography-code-secondary:
+		var(--dc-weight-regular) var(--dc-code-size) / var(--dc-leading-source) var(--dc-code-font);
+	--semantic-dimension-space-padding-small: var(--dc-space-3);
+	--semantic-color-background-fill-secondary-information: var(--dc-code-highlight);
 	font-variant-ligatures: none;
 }
 [data-files-numbered] [data-files-gutter] {
@@ -103,7 +104,7 @@
 	color: var(--dc-dim);
 }
 [data-files-numbered] [data-files-text] {
-	padding-inline-start: 8px;
+	padding-inline-start: var(--dc-space-2);
 }
 [data-files-pane-file] [data-files-foot],
 [data-terminals-pane] :is([data-terminals-footer], [data-terminals-opens-footer]) {
@@ -113,10 +114,10 @@
 	gap: 7px;
 	border-top: 1px solid var(--dc-keyline);
 	padding: 2px 10px 2px 14px;
-	font: 400 12px / 1.45 var(--dc-sans);
+	font: var(--dc-type-tertiary);
 }
 [data-files-pane-file] [data-files-foot] {
-	min-block-size: max(var(--dc-band), calc(var(--dc-view-target) + 9px));
+	min-block-size: var(--dc-view-band);
 	padding: 4px 9px 4px var(--dc-view-inset);
 }
 [data-files-foot] [data-files-facts] {
@@ -125,7 +126,7 @@
 /* Review threads share the transcript's attribution and type. Keep the
    file card's controls, resolved state, and disclosure on the whole thread. */
 [data-vcs-thread] {
-	border-radius: 14px;
+	border-radius: var(--dc-radius-section);
 	background: var(--dc-fill);
 	grid-template-columns: auto fit-content(36%) minmax(0, 1fr) auto;
 	grid-template-rows: minmax(40px, auto);
@@ -135,8 +136,8 @@
 	}
 	& > span[aria-hidden="true"]:first-child,
 	& [data-author] > header > span:first-child svg {
-		inline-size: 16px;
-		block-size: 16px;
+		inline-size: var(--dc-icon);
+		block-size: var(--dc-icon);
 	}
 	& > span[id],
 	& [data-author] > header > p:first-of-type {
@@ -198,7 +199,7 @@
 	flex: 0 1 auto;
 }
 [data-terminals-pane] [data-terminals-watching] {
-	font-weight: 500;
+	font-weight: var(--dc-weight-label);
 }
 [data-terminals-pane] [data-terminals-list] {
 	inline-size: var(--list-width, 128px);
@@ -209,11 +210,11 @@
 	gap: 2px;
 }
 [data-terminal] > div:has(> [data-terminal-screen]) {
-	border-radius: 9px;
+	border-radius: var(--dc-radius-row);
 	margin: 5px 6px;
 }
 @media (pointer: coarse) {
 	[data-pane-body] {
-		--dc-tree-row: 42px;
+		--dc-tree-row: var(--dc-touch-control);
 	}
 }

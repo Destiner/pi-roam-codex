@@ -1,0 +1,22 @@
+/* Pi 1.10. Scope structural changes to public data markers. Respect the person's theme. */
+html:root {
+	/* Pi sets this token on :root. Set it there too so derived labels,
+	   app headings and portal content use the same family. Leave prose alone. */
+	--semantic-font-family-ui: var(--dc-sans);
+}
+:root body {
+	--semantic-color-background-canvas: var(--dc-canvas);
+	--semantic-color-background-surface: var(--dc-surface);
+	--semantic-color-text-primary: var(--dc-ink);
+	--semantic-color-text-secondary: var(--dc-quiet);
+	--semantic-color-icon-primary: var(--dc-ink);
+	--semantic-color-icon-secondary: var(--dc-quiet);
+	--semantic-typography-ui-primary-font-family: var(--dc-sans);
+	--semantic-typography-ui-secondary-font-family: var(--dc-sans);
+	--semantic-typography-ui-primary: var(--dc-type-primary);
+	--semantic-typography-ui-secondary: var(--dc-type-secondary);
+	--semantic-typography-ui-tertiary: var(--dc-type-tertiary);
+	--semantic-typography-ui-label: var(--dc-type-label);
+	font-family: var(--dc-sans);
+	background-color: var(--dc-canvas);
+}

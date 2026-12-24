@@ -5,6 +5,8 @@ import { type EntryRecord, useAction, useHeld, useMe } from "@earendil-works/pi-
 import { useEffect, useEffectEvent } from "react";
 import { pictures, upload } from "./attachment-source.ts";
 
+type Tile = { button: HTMLElement; blob: Blob };
+
 const file = '[data-mention-type="pi.files.file"]';
 const own = '[data-transcript-user="own"][data-align="end"]:not([data-pending])';
 
@@ -16,12 +18,13 @@ async function thumbnail(blob: Blob) {
 		image.src = src;
 		await image.decode();
 		const canvas = document.createElement("canvas");
+		// Bound bitmap memory independently of the display size.
 		canvas.width = canvas.height = 160;
 		const ctx = canvas.getContext("2d");
 		if (!ctx) return;
 		const { naturalWidth: w, naturalHeight: h } = image;
 		const side = Math.min(w, h);
-		ctx.drawImage(image, (w - side) / 2, (h - side) / 2, side, side, 0, 0, 160, 160);
+		ctx.drawImage(image, (w - side) / 2, (h - side) / 2, side, side, 0, 0, canvas.width, canvas.height);
 		return await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve));
 	} catch {
 		return;
@@ -30,7 +33,7 @@ async function thumbnail(blob: Blob) {
 	}
 }
 
-function display(message: HTMLElement, tiles: { button: HTMLElement; blob: Blob }[], signal: AbortSignal) {
+function display(message: HTMLElement, tiles: Tile[], signal: AbortSignal) {
 	const urls = tiles.map(({ button, blob }) => {
 		const url = URL.createObjectURL(blob);
 		button.style.setProperty("--dc-thumbnail", `url("${url}")`);
@@ -48,15 +51,23 @@ function display(message: HTMLElement, tiles: { button: HTMLElement; blob: Blob 
 		[...body.childNodes].every((node) => node instanceof HTMLElement || !/[ \t]{2}|\t/.test(node.textContent ?? ""));
 	message.dataset.dcUploads = empty ? "only" : simple ? "simple" : "caption";
 	// The buttons stay in the paragraph for selection, drag, keyboard and the native viewer.
+	// Registered <length> tokens give us CSS pixels; CSS owns all physical offsets.
+	let columns = 0;
 	const layout = () => {
-		const cols = Math.max(1, Math.floor((message.clientWidth + 8) / 88));
+		const style = getComputedStyle(message);
+		const size = Number.parseFloat(style.getPropertyValue("--dc-thumbnail-size"));
+		const gap = Number.parseFloat(style.getPropertyValue("--dc-thumbnail-gap"));
+		if (!(size > 0 && gap >= 0)) return;
+		const cols = Math.max(1, Math.floor((message.clientWidth + gap) / (size + gap)));
+		if (columns === cols) return;
+		columns = cols;
 		const rows = Math.ceil(tiles.length / cols);
-		message.style.setProperty("--dc-strip", `${88 * rows}px`);
+		message.style.setProperty("--dc-thumbnail-rows", String(rows));
 		tiles.forEach(({ button }, index) => {
 			const row = Math.floor(index / cols);
 			const right = Math.min(tiles.length, (row + 1) * cols) - index - 1;
-			button.style.setProperty("--dc-x", `${right * 88}px`);
-			button.style.setProperty("--dc-y", `${(row - rows) * 88}px`);
+			button.style.setProperty("--dc-thumbnail-column", String(right));
+			button.style.setProperty("--dc-thumbnail-row", String(row - rows));
 		});
 	};
 	layout();
@@ -65,15 +76,18 @@ function display(message: HTMLElement, tiles: { button: HTMLElement; blob: Blob 
 		cancelAnimationFrame(frame);
 		frame = requestAnimationFrame(layout);
 	});
-	resize.observe(message);
+	resize.observe(message, { box: "border-box" });
+	// A larger tile and a smaller gap can change the column count without changing the strip height.
+	resize.observe(tiles[0].button);
 	signal.addEventListener("abort", () => {
 		resize.disconnect();
 		cancelAnimationFrame(frame);
 		delete message.dataset.dcUploads;
-		message.style.removeProperty("--dc-strip");
+		message.style.removeProperty("--dc-thumbnail-rows");
 		tiles.forEach(({ button }, index) => {
 			delete button.dataset.dcThumbnail;
-			for (const key of ["--dc-thumbnail", "--dc-x", "--dc-y"]) button.style.removeProperty(key);
+			for (const key of ["--dc-thumbnail", "--dc-thumbnail-column", "--dc-thumbnail-row"])
+				button.style.removeProperty(key);
 			URL.revokeObjectURL(urls[index]);
 		});
 	});
@@ -124,7 +138,7 @@ export function SentPreviews({
 			if (!signal || !chips.some(upload)) return;
 			const result = await ask((ctx) => pictures(read, person, id as EntryRecord["id"], chips, signal, ctx));
 			if (signal.aborted || result.kind !== "done") return;
-			const tiles: { button: HTMLElement; blob: Blob }[] = [];
+			const tiles: Tile[] = [];
 			for (const picture of result.value) {
 				const blob = await thumbnail(picture.blob);
 				if (signal.aborted) return;

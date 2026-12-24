@@ -4,7 +4,7 @@
 	& > :has(> div > :is([data-things-make-name-open], [data-things-make-name])) {
 		padding-inline: 0;
 		& > span:first-child {
-			border-radius: 8px;
+			border-radius: var(--dc-radius-small);
 		}
 	}
 	& :is([data-things-make-name-open], [data-things-make-name]) {
@@ -17,12 +17,12 @@
 		   the first line instead of stretching it to the line height. */
 		& > svg {
 			flex: none;
-			inline-size: 16px;
-			block-size: 16px;
-			margin-block-start: calc((1lh - 16px) / 2);
+			inline-size: var(--dc-icon);
+			block-size: var(--dc-icon);
+			margin-block-start: calc((1lh - var(--dc-icon)) / 2);
 		}
 		&:focus-visible {
-			outline: 2px solid var(--dc-ring);
+			outline: var(--dc-focus);
 			outline-offset: 2px;
 		}
 	}
@@ -37,7 +37,7 @@
 	min-height: 0;
 }
 [data-things-make-step]:has([data-coding-project-make]) {
-	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-size-icon: var(--dc-icon);
 	gap: 10px;
 }
 [data-things-make-step]:has([data-coding-project-make]) > :has([data-things-make-name], [data-things-make-name-open]) {
@@ -53,13 +53,9 @@
 	align-items: center;
 	justify-content: space-between;
 	inline-size: 100%;
-	min-block-size: calc(var(--dc-unit) + 2px);
-	padding: 6px 10px;
 	border: 1px solid var(--dc-border);
-	border-radius: var(--dc-radius);
-	color: var(--dc-ink);
 	background: var(--dc-fill);
-	font: 400 13px / 1.4 var(--dc-sans);
+	font: var(--dc-type-ui);
 	box-shadow: none;
 }
 [data-things-make-step]:has([data-coding-project-make]) [data-things-make-name-open] :is(h2, [role="heading"]) {
@@ -69,25 +65,20 @@
 [data-things-make-step]:has([data-coding-project-make]) [data-things-make-name-open] svg {
 	font: inherit;
 	color: var(--dc-quiet);
-	inline-size: 15px;
-	block-size: 15px;
+	inline-size: var(--dc-icon-inline);
+	block-size: var(--dc-icon-inline);
 	margin-block-start: 0;
 }
-[data-things-make-step]:has([data-coding-project-make])
-	:is([data-things-make-name-open], [data-things-make-name]):focus-visible {
-	outline: 2px solid var(--dc-ring);
-	outline-offset: 1px;
-}
 [data-coding-project-make] [data-iconless] :is([data-sessions-location], [data-providers-picker], [role="combobox"]) {
-	font: 400 13px / 1.4 var(--dc-sans);
-	border-radius: 9px;
+	font: var(--dc-type-ui);
+	border-radius: var(--dc-radius-row);
 }
 [data-coding-project-make]
 	[data-iconless]
 	:is([data-sessions-location], [data-providers-picker], [role="combobox"])
 	svg {
-	width: 15px;
-	height: 15px;
+	width: var(--dc-icon-inline);
+	height: var(--dc-icon-inline);
 }
 [data-coding-project-make] li:has([data-things-private-choice]) label {
 	padding-block: 10px;
@@ -95,36 +86,30 @@
 [data-coding-project-make] ~ [data-form-state] {
 	background: var(--dc-layer);
 	border-block-start: 0;
-	padding-block: 8px;
-	gap: 8px;
+	padding-block: var(--dc-space-2);
+	gap: var(--dc-space-2);
 }
 [data-coding-project-make] ~ [data-form-state]:not([data-narrow]) {
 	margin-block-end: -8px;
 }
 [data-coding-project-make] ~ [data-form-state] [data-things-make-missing] {
-	font: 400 12px / 1.4 var(--dc-sans);
+	font: var(--dc-type-caption);
 }
 [data-dc-project-label] {
 	order: -1;
-	font: 450 13px / 1.5 var(--dc-sans);
-	margin-block-end: 4px;
+	font: var(--dc-weight-action) var(--dc-size-ui) / 1.5 var(--dc-sans);
+	margin-block-end: var(--dc-space-1);
 }
 [data-sheet-frame="modal"] [data-dc-cancel] {
 	border: 1px solid var(--dc-border);
 	background: transparent;
 	color: var(--dc-ink);
-	border-radius: var(--dc-key-radius);
-	min-block-size: var(--dc-unit);
-	padding: 5px 14px;
-	font: 500 13px / 1.35 var(--dc-sans);
+	/* This native button has a real border instead of an inset shadow. */
+	padding-block: calc(var(--dc-button-block) - 1px);
 	cursor: pointer;
 }
 [data-sheet-frame="modal"] [data-dc-cancel]:hover {
 	background: var(--dc-list-hover);
-}
-[data-sheet-frame="modal"] [data-dc-cancel]:focus-visible {
-	outline: 2px solid var(--dc-ring);
-	outline-offset: 2px;
 }
 /* Keep the real button and the same accessible name as the visible caption. */
 [data-sheet-frame="modal"] [data-form-state] button[data-things-make-go][data-dc-create][aria-label] {
@@ -133,7 +118,7 @@
 }
 [data-sheet-frame="modal"] [data-dc-create]::after {
 	content: attr(aria-label);
-	font: 500 13px / 1.35 var(--dc-sans);
+	font: var(--dc-type-button);
 }
 
 @media (pointer: coarse) {

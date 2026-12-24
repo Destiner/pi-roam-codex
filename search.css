@@ -1,9 +1,9 @@
 /* Commands retain Pi's ordering, shortcut editor, listbox and roving focus. */
 [data-command-menu] {
-	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-size-icon: var(--dc-icon);
 	--semantic-dimension-size-medium: 28px;
-	--semantic-dimension-space-control-gap-large: 10px;
-	--semantic-dimension-space-padding-large: 12px;
+	--semantic-dimension-space-control-gap-large: var(--dc-row-gap);
+	--semantic-dimension-space-padding-large: var(--dc-space-3);
 }
 [data-command-menu][class*="search-dialog-module_popup__"] {
 	max-inline-size: 570px;
@@ -12,10 +12,10 @@
 	max-block-size: min(560px, 80dvh);
 }
 [data-command-menu] form {
-	padding: 0 12px 0 18px;
+	padding: 0 var(--dc-space-3) 0 18px;
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: var(--dc-row-gap);
 	min-block-size: 54px;
 	border-block-end: none;
 	position: relative;
@@ -32,18 +32,18 @@
 	align-items: center;
 	justify-content: center;
 	flex: none;
-	width: 19px;
-	height: 19px;
+	width: var(--dc-icon-feature);
+	height: var(--dc-icon-feature);
 	color: var(--dc-quiet);
 }
 [data-command-menu] :where(form) [aria-hidden="true"] svg {
 	flex: none;
-	width: 19px;
-	height: 19px;
+	width: var(--dc-icon-feature);
+	height: var(--dc-icon-feature);
 }
 [data-command-menu] form input {
 	text-overflow: ellipsis;
-	font: 400 15px / 1.4 var(--dc-sans);
+	font: var(--dc-weight-regular) var(--dc-size-lead) / var(--dc-leading-compact) var(--dc-sans);
 	color: var(--dc-ink);
 	min-inline-size: 0;
 }
@@ -51,8 +51,8 @@
 	color: var(--dc-quiet);
 }
 [data-command-menu] [data-command-close] svg {
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 	color: var(--dc-quiet);
 }
 [data-command-menu] [role="listbox"] {
@@ -60,12 +60,12 @@
 	padding: 6px;
 }
 [data-command-menu] [data-command-row] {
-	min-block-size: calc(var(--dc-unit) + 5px);
+	min-block-size: calc(var(--dc-control-height) + 5px);
 	border-radius: var(--dc-radius);
 	padding-block: 6px;
-	padding-inline-start: 12px;
+	padding-inline-start: var(--dc-space-3);
 	color: var(--dc-ink);
-	font: 400 14px / 1.4 var(--dc-sans);
+	font: var(--dc-type-compact);
 }
 [data-command-menu] [data-command-row] > [aria-hidden="true"]:first-child {
 	color: var(--dc-quiet);
@@ -78,7 +78,7 @@
 }
 [data-command-menu] [data-command-hint],
 [data-command-menu] [data-key-caps] {
-	font: 400 12px / 1.4 var(--dc-sans);
+	font: var(--dc-type-caption);
 	color: var(--dc-quiet);
 }
 [data-command-menu] [data-key-caps] kbd {
@@ -91,30 +91,30 @@
 	box-shadow: none;
 }
 [data-command-menu] [data-command-more] svg {
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 	color: var(--dc-quiet);
 }
 [data-command-menu] [data-command-more]:hover svg {
 	color: var(--dc-ink);
 }
 [data-command-empty] {
-	padding: 24px;
-	font: 400 14px / 1.4 var(--dc-sans);
+	padding: var(--dc-space-6);
+	font: var(--dc-type-compact);
 	color: var(--dc-quiet);
 }
 /* Command pages and nested paths are one breadcrumb trail, not a row
    of outlined inputs. The real buttons retain their Backspace and tap actions. */
 [data-command-menu] form:has([data-command-chip]) {
-	gap: 8px;
-	padding-block: 8px;
+	gap: var(--dc-space-2);
+	padding-block: var(--dc-space-2);
 	& > div:has(> [data-command-chip]) {
 		display: flex;
 		min-inline-size: 0;
 		align-items: center;
-		column-gap: 10px;
+		column-gap: var(--dc-row-gap);
 		row-gap: 2px;
-		max-block-size: max(44px, 24dvh);
+		max-block-size: max(var(--dc-touch-target), 24dvh);
 		overflow: auto;
 		overscroll-behavior: contain;
 		@media (width >= 48rem) {
@@ -131,11 +131,11 @@
 	min-inline-size: 0;
 	max-inline-size: min(12rem, 40vw);
 	min-block-size: 30px;
-	border-radius: 8px;
+	border-radius: var(--dc-radius-small);
 	box-shadow: none;
 	padding-inline: 6px;
-	font: 450 13px / 1.4 var(--dc-sans);
-	color: var(--dc-pf-sub);
+	font: var(--dc-type-action);
+	color: var(--dc-group-sub);
 	position: relative;
 	&:is(:last-child, :hover, :focus-visible) {
 		color: var(--dc-ink);
@@ -168,19 +168,19 @@
 }
 @media (pointer: coarse), (width < 48rem) {
 	[data-command-menu] form [data-command-chip] {
-		min-block-size: 44px;
+		min-block-size: var(--dc-touch-target);
 	}
 }
 [data-command-menu] [data-command-group] > [id]:first-child {
 	color: var(--dc-quiet);
-	font: 500 12px / 1.4 var(--dc-sans);
-	padding: 7px 12px 4px;
+	font: var(--dc-type-caption-label);
+	padding: 7px var(--dc-space-3) var(--dc-space-1);
 }
 @media (pointer: coarse), (width < 48rem) {
 	[data-command-menu] [data-command-row] {
-		min-block-size: 48px;
+		min-block-size: var(--dc-touch-row);
 	}
 	[data-command-menu] form input {
-		font-size: 16px;
+		font-size: var(--dc-touch-input);
 	}
 }

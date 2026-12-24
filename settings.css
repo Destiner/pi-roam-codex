@@ -1,393 +1,21 @@
-/* Grouped lists on Pi's own settings surfaces. The 36px measure is a
-   minimum: descriptions, locked choices, translations and notices can grow. */
-:root {
-	--dc-pref-r: 14px;
-	--dc-pref-h: 36px;
-	--dc-pf-surface: light-dark(#f7f7f7, #222);
-	--dc-pf-canvas: light-dark(#fff, #191919);
-	--dc-pf-separator: var(--dc-line);
-	--dc-row-inset: 14px;
-	--dc-pf-sub: light-dark(#646464, #a5a5a5);
-	--dc-pf-soft: light-dark(#0000000b, #ffffff0c);
-	--dc-pf-nav: light-dark(#f5f5f5, #131313);
-}
-:is(
-		[data-me],
-		[data-providers-settings],
-		[data-providers-models-sheet],
-		[data-providers-model-sheet],
-		[data-providers-key-sheet],
-		[data-providers-headers-sheet],
-		[data-chrome-plugins],
-		[data-chrome-plugin-view],
-		[data-chrome-add-plugin-sheet],
-		[data-chrome-plugins-changes-sheet],
-		[data-things-workspace-settings],
-		[data-things-share-actions],
-		[data-things-share-list],
-		[data-things-manage="share"],
-		[data-things-picker],
-		[data-things-add-people-sheet],
-		[data-things-invite],
-		[data-things-party-sheet],
-		[data-things-link-sheet],
-		[data-things-revoke],
-		[data-things-private-confirm],
-		[data-things-move],
-		[data-things-thing-sheet],
-		[data-things-hidden-sheet],
-		[data-things-make-choices],
-		[data-things-interface-step],
-		[data-coding-inbox-drawer]
-	) {
-	--semantic-dimension-size-icon: 16px;
-	--semantic-typography-ui-primary: 400 14px / 1.42 var(--dc-sans);
-	--semantic-typography-ui-secondary: 400 13px / 1.44 var(--dc-sans);
-	--semantic-typography-ui-tertiary: 400 12px / 1.45 var(--dc-sans);
-	--semantic-color-border-secondary: var(--dc-pf-separator);
-	--semantic-color-text-secondary: var(--dc-pf-sub);
-	font: var(--semantic-typography-ui-primary);
-	color: var(--dc-ink);
-}
-:is([data-things-thing-settings], [data-things-person], [data-things-row-sheet], [data-sheet-frame]) {
-	--semantic-color-border-secondary: var(--dc-pf-separator);
-}
-/* Chord scopes every Pi CSS module as chord_<build id>_<file>_<class>.
-   RowList has no shared data marker (and empty lists have no rows). Match
-   that component, not a list of enclosing pages or arbitrary ul elements.
-   This also covers native rows supplied by extensions and nested sheets. */
-:is(ul[class^="chord_"][class$="_rows_list"], [class^="chord_"][class$="_rows_note"], h3[class$="_rows_heading"]) {
-	--semantic-dimension-size-icon: 16px;
-	--semantic-typography-ui-primary: 400 14px / 1.42 var(--dc-sans);
-	--semantic-typography-ui-secondary: 400 13px / 1.44 var(--dc-sans);
-	--semantic-color-border-secondary: var(--dc-pf-separator);
-	--semantic-color-text-secondary: var(--dc-pf-sub);
-}
-div[class^="chord_"][class$="_rows_note"] {
-	padding-inline: 2px;
-	padding-block: 5px;
-	overflow-wrap: anywhere;
-}
-/* No orphan rules on empty, loading, filtered or access-restricted lists. */
-:is(
-		ul[class^="chord_"][class$="_rows_list"],
-		div[class$="_value_rows_rows"],
-		[data-home-providers] > ul,
-		ul[class$="_backup_rows"]
-	):empty {
-	display: none;
-	border: 0;
-}
-/* The shared frame also fits Home's value groups. Their contents and
-   hit areas are different from the settings grid, so keep those native. */
-:is(
-		ul[class^="chord_"][class$="_rows_list"],
-		div[class$="_value_rows_rows"],
-		[data-home-providers] > ul,
-		ul[class$="_backup_rows"]
-	):not(:empty) {
-	box-sizing: border-box;
-	min-inline-size: 0;
-	gap: 0;
-	--dc-row-radius: var(--dc-pref-r);
-	background: var(--dc-pf-surface);
-	border: 1px solid var(--dc-pf-separator);
-	border-radius: var(--dc-row-radius);
-	margin: 0;
-	&:is([data-things-inherit], [data-things-hidden-here]) {
-		margin-block-start: 8px;
-	}
-	padding: 0;
-	list-style: none;
-	& > li,
-	& > [class$="_value_rows_row"] {
-		border: none;
-		min-width: 0;
-		position: relative;
-	}
-	& > [data-backup-session] {
-		padding: 8px var(--dc-row-inset);
-	}
-	& > li:has(> [data-more] + [data-icon-button]:is(:hover, [data-popup-open])) > [data-more] {
-		background: var(--dc-pf-soft);
-	}
-	&:is([data-chrome-plugins-sources] > ul:not(:empty) + ul, [data-chrome-plugin-view] > ul:not(:empty) + ul)
-		> li:first-child::before,
-	& > li + li::before,
-	& > [class$="_value_rows_row"] + [class$="_value_rows_row"]::before {
-		content: "";
-		border-block-start: 1px solid var(--dc-pf-separator);
-		position: absolute;
-		inset-inline: var(--dc-row-inset);
-		top: 0;
-		pointer-events: none;
-	}
-	& > [class$="_value_rows_row"],
-	& > li > [class*="_value_rows_row"] {
-		padding-inline: var(--dc-row-inset);
-	}
-	& > [class$="_value_rows_row"]::after {
-		content: none;
-	}
-	& > li > [data-error-line] {
-		padding-inline: var(--dc-row-inset);
-		overflow-wrap: anywhere;
-	}
-	& > li:has(> [data-error-line])::before {
-		content: none;
-	}
-	& > li > [class$="_rows_row"]:first-child:not([class*="_value_rows_"]) {
-		min-block-size: var(--dc-pref-h);
-		border-radius: 0;
-		padding-inline-start: calc(
-			var(--dc-row-inset) +
-			var(--row-depth, 0) *
-			var(--dc-row-indent, var(--semantic-dimension-space-padding-large))
-		);
-		column-gap: 10px;
-		font: var(--semantic-typography-ui-primary);
-		&:not([data-aside], [data-more]) {
-			padding-inline-end: var(--dc-row-inset);
-		}
-		&[data-narrow] {
-			min-block-size: max(48px, var(--semantic-dimension-size-x-large));
-		}
-		&[data-current] {
-			background: var(--dc-selection);
-			font-weight: var(--semantic-font-weight-ui-selected);
-		}
-		&[data-tone="action"] {
-			color: var(--dc-ink);
-		}
-		&:is(a, button:enabled):hover {
-			background: var(--dc-pf-soft);
-		}
-		&:is(a, button:enabled):active {
-			background: var(--dc-press);
-		}
-		&:is(a, button):focus-visible {
-			outline: 2px solid var(--dc-ring);
-			outline-offset: -2px;
-		}
-	}
-	& > li:first-child > [class$="_rows_row"]:first-child,
-	& > [class$="_value_rows_row"]:first-child {
-		border-start-start-radius: var(--dc-top, calc(var(--dc-row-radius) - 1px));
-		border-start-end-radius: var(--dc-top, calc(var(--dc-row-radius) - 1px));
-	}
-	& > li:last-child > [class$="_rows_row"]:first-child,
-	& > [class$="_value_rows_row"]:last-child {
-		border-end-start-radius: var(--dc-bottom, calc(var(--dc-row-radius) - 1px));
-		border-end-end-radius: var(--dc-bottom, calc(var(--dc-row-radius) - 1px));
-	}
-	& > li > [class$="_rows_row"] :is([class$="_rows_labelLines"], [class$="_rows_text"]) {
-		padding-block: 7px;
-	}
-	& + ul[class$="_rows_list"]:not(:empty) {
-		margin-block-start: 8px;
-	}
-	&:has(+ ul[class$="_rows_list"]:not(:empty)):is([data-chrome-plugins-sources] > ul, [data-chrome-plugin-view] > ul) {
-		--dc-bottom: 0px;
-		border-end-start-radius: 0;
-		border-end-end-radius: 0;
-		border-block-end: 0;
-	}
-	&:is([data-chrome-plugins-sources] > ul:not(:empty) + ul, [data-chrome-plugin-view] > ul:not(:empty) + ul) {
-		margin-block-start: 0;
-		--dc-top: 0px;
-		border-block-start: 0;
-		border-start-start-radius: 0;
-		border-start-end-radius: 0;
-	}
-	&:is([data-providers-models-list] ul) {
-		--dc-row-radius: 11px;
-		background: var(--dc-pf-canvas);
-	}
-}
-/* Keep paths, identifiers and unbroken descriptions inside their grid
-   track without truncating the second line or moving the trailing control. */
-ul[class^="chord_"][class$="_rows_list"] [class$="_rows_description"] {
-	overflow-wrap: anywhere;
-}
-/* Line up the ends of linked switches and actions with plain values.
-   Make room inside the row for its secondary target, not outside its frame. */
-ul[class^="chord_"][class$="_rows_list"]:not(:empty) > li {
-	& > [data-aside] > [class$="_rows_end"] {
-		inset-inline-end: var(--dc-row-inset);
-	}
-	& > [data-aside] + span {
-		inset-inline-end: calc(var(--dc-row-inset) + 22px);
-	}
-	& > [data-aside] {
-		padding-inline-end: calc(var(--dc-row-inset) + 64px);
-	}
-	& > [data-more]:not([data-narrow]) + [data-icon-button] {
-		inset-inline-end: 9px;
-	}
-}
-/* A choice opens a menu; a single forward arrow still means navigation.
-   Don't replace warning, check, fold or disclosure icons in custom ends. */
-ul[class$="_rows_list"] {
-	& [class$="_rows_end"],
-	& [data-sessions-location] {
-		gap: 6px;
-	}
-	& :is([class$="_rows_end"], [data-sessions-location]) > svg:last-child:has(> path[d^="M522-480 333-669"]) {
-		inline-size: 14px;
-		block-size: 14px;
-	}
-	/* A percentage of a shrink-wrapped label can truncate even a short
-	   provider with space to spare. Let both halves shrink only as needed. */
-	& [data-providers-name] + [class$="_model_picker_modelProvider"] {
-		max-inline-size: none;
-		flex-shrink: 1;
-	}
-	& [class*="dropdown-trigger-module_trigger__"][data-variant="ghost"] {
-		/* The value is a separate button; the row's height doesn't extend its hit area. */
-		@media (pointer: coarse) {
-			min-block-size: 44px;
-			min-inline-size: 44px;
-			/* Let touch hit testing target the whole button rather than snapping
-			   edge taps to the short text or an adjacent row. */
-			& > span:is([id], [aria-hidden="true"]) {
-				pointer-events: none;
-			}
-		}
-		/* The containing value slot clips an outside focus ring. */
-		&:focus-visible {
-			outline-offset: -2px;
-		}
-		gap: 6px;
-		padding-inline-end: 0;
-		color: var(--dc-pf-sub);
-		font: var(--semantic-typography-ui-secondary);
-	}
-	@media screen and (forced-colors: none) {
-		/* Each cell is 14px: menu choice on the left, forward on the right. */
-		&
-			[class$="_rows_row"]
-			:is([class$="_rows_end"], [data-sessions-location])
-			> svg[fill="currentColor"]:last-child:has(> path:only-child[d^="M522-480 333-669"]) {
-			mask: url("./row-marks.svg") right center / 200% 100% no-repeat;
-		}
-		& [class*="dropdown-trigger-module_icon__"],
-		& [aria-haspopup="menu"] > [class$="_rows_end"]:has(> [class$="_rows_value"] + svg)::after {
-			content: "";
-			flex: none;
-			inline-size: 14px;
-			block-size: 14px;
-			background-color: var(--dc-quiet);
-			mask: url("./row-marks.svg") left center / 200% 100% no-repeat;
-			/* WebKit can paint a hairline at the boundary of the two cells. */
-			clip-path: inset(0 1px);
-		}
-		& [class*="dropdown-trigger-module_icon__"] > svg,
-		& [aria-haspopup="menu"] > [class$="_rows_end"] > [class$="_rows_value"] + svg {
-			display: none;
-		}
-	}
-}
-/* ValueRow's 70% label track can leave less room than the action needs.
-   Reserve its intrinsic width before wrapping the description. Leave
-   dropdowns, editable fields and plain values on their native grid. */
-ul[class$="_rows_list"]
-[class$="_rows_row"]:has(
-	> [class$="_rows_end"]
-		> :is([data-hierarchy], [data-copy-state], [class*="stack-module_row__"], [data-radius-remote-url]),
-	> [class$="_rows_end"] > :where([class$="_rows_value"]) > [data-radius-profile-account]
-) {
-	grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr) fit-content(50%);
-	&[data-iconless] {
-		grid-template-columns: minmax(0, 1fr) fit-content(50%);
-	}
-	& > [class$="_rows_end"] {
-		overflow: visible;
-		& > [class*="stack-module_row__"] {
-			flex-wrap: wrap;
-			justify-content: flex-end;
-		}
-		& > button[data-hierarchy]:not([data-icon-button]) {
-			white-space: normal;
-			overflow-wrap: anywhere;
-			max-inline-size: 100%;
-			border-radius: var(--dc-key-radius);
-			font: 500 13px / 1.4 var(--dc-sans);
-			min-block-size: var(--dc-unit);
-			@media (pointer: coarse) {
-				min-block-size: 44px;
-			}
-		}
-		& > button[data-hierarchy="tertiary"][data-semantic="neutral"]:not([data-icon-button]) {
-			color: var(--dc-ink);
-		}
-	}
-}
-/* External row actions are controls, not prose. Radius puts one in the
-   normally ellipsized value slot. Keep the whole link and its focus ring. */
-[class$="_rows_row"]:has(:is([data-ports-open], [data-radius-remote-url], [data-radius-profile-account])) {
-	& > [class$="_rows_label"] {
-		padding-block: 7px;
-		white-space: normal;
-		overflow-wrap: anywhere;
-	}
-	& [class$="_rows_value"] {
-		white-space: normal;
-		overflow: visible;
-	}
-	& a[target="_blank"] {
-		display: inline-flex;
-		align-items: center;
-		min-block-size: var(--dc-unit);
-		color: var(--dc-ink);
-		font: 450 13px / 1.4 var(--dc-sans);
-		text-align: end;
-		text-underline-offset: 2px;
-		overflow-wrap: anywhere;
-		@media (width < 48rem), (pointer: coarse) {
-			min-block-size: 44px;
-		}
-	}
-}
-h3[class^="chord_"][class$="_rows_heading"],
-:is(
-		[data-preferences],
-		[data-sign-ins],
-		[data-providers-settings],
-		[data-chrome-plugins],
-		[data-chrome-plugin-view],
-		[data-keys-editor],
-		[data-me-shown=""]
-	)
-	h3:where(:not([data-chrome-plugin-text] *, [data-chrome-source-whats-new-text] *)) {
-	color: var(--dc-pf-sub);
-	font: 500 13px / 1.45 var(--dc-sans);
-	padding: 24px 2px 8px;
-	letter-spacing: -0.005em;
-	margin: 0;
-}
-[data-keys-editor] [data-keys-group] > h3,
-[data-preferences] section:first-child > h3 {
-	padding-block-start: 0;
-}
-
 /* Modal on desktop, Pi's own navigation and keyboard-safe drawer on phones. */
 [data-me][role="dialog"] {
-	--semantic-color-background-canvas: var(--dc-pf-canvas);
+	--semantic-color-background-canvas: var(--dc-group-canvas);
 }
 [data-me="modal"][role="dialog"][class] {
 	--me-pane-inset: clamp(18px, 3vw, 32px);
-	background: var(--dc-pf-canvas);
+	background: var(--dc-group-canvas);
 	grid-template-columns: clamp(206px, 24vw, 238px) minmax(0, 1fr);
 	border: 1px solid var(--dc-border);
-	border-radius: 20px;
+	border-radius: calc(var(--dc-radius-dialog) + 1px);
 	max-inline-size: 950px;
 	box-shadow: var(--dc-modal-shadow);
 }
 [data-me="modal"] > div:has([data-me-section]) {
-	background: var(--dc-pf-nav);
+	background: var(--dc-group-nav);
 	padding: 21px 11px 13px;
-	gap: 24px;
-	border-inline-end: 1px solid var(--dc-pf-separator);
+	gap: var(--dc-space-6);
+	border-inline-end: 1px solid var(--dc-group-separator);
 }
 [data-me="modal"] > div:has([data-me-section]) > div:has(> [data-person-initial]) {
 	gap: 9px;
@@ -395,13 +23,13 @@ h3[class^="chord_"][class$="_rows_heading"],
 	--person-initial-size: 29px;
 }
 [data-me] [data-person-initial][data-size] + :is(h2, h3) {
-	font: 540 15px / 1.4 var(--dc-sans);
+	font: 540 var(--dc-size-lead) / var(--dc-leading-compact) var(--dc-sans);
 	letter-spacing: -0.01em;
 	margin: 0;
 }
 [data-me="modal"] [class*="side-navigation-module_groupLabel__"] {
-	font: 500 12px / 1.4 var(--dc-sans);
-	color: var(--dc-pf-sub);
+	font: var(--dc-type-caption-label);
+	color: var(--dc-group-sub);
 	padding-inline: 10px;
 	text-transform: none;
 	letter-spacing: 0;
@@ -410,24 +38,24 @@ h3[class^="chord_"][class$="_rows_heading"],
 	gap: 20px;
 }
 [data-me="modal"] :is([data-me-section], [data-me-sign-out]) {
-	font: 430 13px / 1.4 var(--dc-sans);
+	font: 430 var(--dc-size-ui) / var(--dc-leading-compact) var(--dc-sans);
 	align-items: center;
 	min-height: 36px;
 	gap: 9px;
 	color: var(--dc-ink);
-	border-radius: 9px;
+	border-radius: var(--dc-radius-row);
 	padding: 7px 10px;
 }
 [data-me="modal"] :is([data-me-section], [data-me-sign-out]) svg {
-	width: 16px;
-	height: 16px;
-	color: var(--dc-pf-sub);
+	width: var(--dc-icon);
+	height: var(--dc-icon);
+	color: var(--dc-group-sub);
 }
 [data-me="modal"] :is([data-me-section], [data-me-sign-out]):hover {
-	background: var(--dc-pf-soft);
+	background: var(--dc-group-hover);
 }
 [data-me="modal"] [data-me-section][aria-current="page"] {
-	background: light-dark(#00000010, #ffffff15);
+	background: var(--dc-group-selected);
 	font-weight: 510;
 	color: var(--dc-ink);
 }
@@ -435,26 +63,26 @@ h3[class^="chord_"][class$="_rows_heading"],
 	color: var(--dc-ink);
 }
 [data-me="modal"] :has(> [data-me-sign-out]) {
-	padding: 8px 0 0;
+	padding: var(--dc-space-2) 0 0;
 	margin-inline: 0;
-	border-color: var(--dc-pf-separator);
+	border-color: var(--dc-group-separator);
 }
 [data-me="modal"] :has(> [data-me-close]) {
 	padding: 18px var(--me-pane-inset) 8px;
-	gap: 8px;
+	gap: var(--dc-space-2);
 }
 [data-me="modal"] [class]:has(> [data-me-close]) > h3 {
-	font: 550 20px / 1.4 var(--dc-sans);
+	font: var(--dc-weight-heading) var(--dc-size-display) / var(--dc-leading-compact) var(--dc-sans);
 	margin: 0;
 	letter-spacing: -0.02em;
 }
 [data-me="modal"] [data-me-close] {
-	color: var(--dc-pf-sub);
+	color: var(--dc-group-sub);
 	margin-inline-end: -7px;
 }
 [data-me="modal"] [data-me-close] svg {
-	width: 17px;
-	height: 17px;
+	width: var(--dc-icon-tool);
+	height: var(--dc-icon-tool);
 }
 [data-me] [data-me-shown] :is([data-me-profile], [data-preferences], [data-sign-ins]) {
 	padding-top: 14px;
@@ -462,42 +90,39 @@ h3[class^="chord_"][class$="_rows_heading"],
 }
 
 [data-me="sheet"] :is(h2, h3)[tabindex="-1"] {
-	font: 540 17px / 1.35 var(--dc-sans);
+	font: 540 var(--dc-size-subtitle) / 1.35 var(--dc-sans);
 }
 [data-me="sheet"] :is([data-me-close], [data-me-back]) svg {
-	width: 18px;
-	height: 18px;
+	width: var(--dc-icon-large);
+	height: var(--dc-icon-large);
 }
 [data-me="sheet"] [data-me-sections] {
-	--dc-pref-h: 48px;
+	--dc-row-min: var(--dc-touch-row);
 }
 /* Keyboard shortcuts: leave Pi's subgrid, recorder and conflict indicators intact. */
 [data-keys-editor] [data-keys-list]:has(> li[data-key-command]) {
-	background: var(--dc-pf-surface);
-	border: 1px solid var(--dc-pf-separator);
-	border-radius: var(--dc-pref-r);
+	background: var(--dc-group-surface);
+	border: 1px solid var(--dc-group-separator);
+	border-radius: var(--dc-group-radius);
 	padding-inline: 6px;
 }
 [data-keys-editor] [data-keys-list] li[data-key-command] {
 	padding-block: 2px;
-	padding-inline: 8px;
-	min-block-size: var(--dc-pref-h);
+	padding-inline: var(--dc-space-2);
+	min-block-size: var(--dc-row-min);
 	font: var(--semantic-typography-ui-primary);
 }
 [data-keys-editor] [data-keys-list] > li[data-key-command] + li::before {
 	inset-inline: calc(var(--dc-row-inset) - 6px);
-	border-color: var(--dc-pf-separator);
+	border-color: var(--dc-group-separator);
 }
 [data-keys-list] [data-command-keys] [data-icon-button] svg {
-	width: 15px;
-	height: 15px;
+	width: var(--dc-icon-inline);
+	height: var(--dc-icon-inline);
 }
 @media (pointer: coarse) {
-	:root {
-		--dc-pref-h: 48px;
-	}
 	[data-me="modal"] :is([data-me-section], [data-me-sign-out]) {
-		min-block-size: 44px;
+		min-block-size: var(--dc-touch-target);
 	}
 }
 
@@ -511,12 +136,12 @@ h3[class^="chord_"][class$="_rows_heading"],
 		min-inline-size: 0;
 		min-block-size: 0;
 		@media (pointer: coarse) {
-			min-block-size: 44px;
+			min-block-size: var(--dc-touch-target);
 		}
 		block-size: auto;
 		padding: 5px 0;
 		text-align: end;
-		font: 400 var(--dc-input-size) / 1.45 var(--dc-sans);
+		font: var(--dc-type-field);
 		background: transparent;
 		box-shadow: none;
 		border: 0;
@@ -542,7 +167,7 @@ h3[class^="chord_"][class$="_rows_heading"],
 }
 @media (hover: hover) {
 	:is([data-me-name], [data-iconless]):has(> span > input:enabled:not([readonly]):hover) {
-		background: var(--dc-pf-soft);
+		background: var(--dc-group-hover);
 	}
 }
 /* Model and location controls stretch a transparent click layer over the
@@ -552,15 +177,15 @@ h3[class^="chord_"][class$="_rows_heading"],
 		background: none;
 	}
 	&:has(> span > button:is([data-providers-picker], [data-sessions-location]):focus-visible) {
-		outline: 2px solid var(--dc-ring);
-		outline-offset: -2px;
+		outline: var(--dc-focus);
+		outline-offset: var(--dc-focus-inset);
 		& > span > button::after {
 			outline: none;
 		}
 	}
 	@media (hover: hover) {
 		&:has(> span > button:is([data-providers-picker], [data-sessions-location]):enabled:hover) {
-			background: var(--dc-pf-soft);
+			background: var(--dc-group-hover);
 		}
 	}
 	&:has(> span > button:is([data-providers-picker], [data-sessions-location]):enabled:active) {

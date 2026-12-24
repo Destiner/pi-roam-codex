@@ -7,18 +7,18 @@
 /* Only the standalone phone bar pairs these labels. The shared native bar
    owns its button sizes and safe areas. Keep Pi's title folding and ellipsis. */
 [data-title-bar][data-standalone-phone-bar] {
-	--semantic-dimension-size-icon: 18px;
-	--semantic-typography-ui-primary: 400 14px / 1.42 var(--dc-sans);
+	--semantic-dimension-size-icon: var(--dc-icon-large);
+	--semantic-typography-ui-primary: var(--dc-type-row);
 	gap: 3px;
 	border-block-end: none;
 	& :is([data-phone-menu], [data-coding-rail-open]) {
-		min-block-size: 44px;
-		min-inline-size: 44px;
+		min-block-size: var(--dc-touch-target);
+		min-inline-size: var(--dc-touch-target);
 		color: var(--dc-ink);
-		border-radius: 12px;
+		border-radius: var(--dc-radius-panel);
 		& svg {
-			width: 19px;
-			height: 19px;
+			width: var(--dc-icon-feature);
+			height: var(--dc-icon-feature);
 		}
 	}
 	/* The native 24px strut lifts the heading and slash above the project
@@ -42,8 +42,8 @@
    control, unread dots, and reveal/close behavior with SessionStripView. */
 [data-coding-strip-form] [data-coding-strip] {
 	--edge: var(--dc-keyline);
-	--semantic-dimension-size-icon: 16px;
-	min-block-size: 44px;
+	--semantic-dimension-size-icon: var(--dc-icon);
+	min-block-size: var(--dc-touch-target);
 	padding-inline: 6px;
 	gap: 1px;
 	background: var(--dc-canvas);
@@ -52,7 +52,7 @@
 		align-items: center;
 	}
 	& [data-coding-chip] {
-		block-size: 44px;
+		block-size: var(--dc-touch-target);
 		align-items: center;
 		color: var(--dc-quiet);
 		background: none;
@@ -66,15 +66,15 @@
 		&[data-active] {
 			color: var(--dc-ink);
 			&::before {
-				background: light-dark(#efefef, #303030);
+				background: var(--dc-phone-tab);
 				border: none;
 			}
 		}
 		& [role="tab"] {
-			font: 450 13px / 1.4 var(--dc-sans);
-			padding-inline: 12px;
+			font: var(--dc-type-action);
+			padding-inline: var(--dc-space-3);
 			color: inherit;
-			min-block-size: 44px;
+			min-block-size: var(--dc-touch-target);
 			border-radius: var(--dc-radius);
 			background: none;
 			gap: 6px;
@@ -87,13 +87,13 @@
 		}
 	}
 	& [data-icon-button] {
-		min-inline-size: 44px;
-		min-block-size: 44px;
-		border-radius: 11px;
+		min-inline-size: var(--dc-touch-target);
+		min-block-size: var(--dc-touch-target);
+		border-radius: var(--dc-radius-inset);
 		color: var(--dc-quiet);
 		& svg {
-			width: 16px;
-			height: 16px;
+			width: var(--dc-icon);
+			height: var(--dc-icon);
 		}
 	}
 	& [data-coding-chip-close] {
@@ -103,7 +103,7 @@
 		}
 	}
 	& :is(button, [role="tab"]):focus-visible {
-		outline: 2px solid var(--dc-ring);
+		outline: var(--dc-focus);
 		outline-offset: -3px;
 	}
 }
@@ -124,22 +124,22 @@
 	--rail-inset: 9px;
 	--rail-row-start: 10px;
 	--rail-row-end: 8px;
-	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-size-icon: var(--dc-icon);
 	--semantic-color-text-primary: var(--dc-ink);
 	--semantic-color-text-secondary: var(--dc-muted);
-	--semantic-color-background-canvas: light-dark(#f6f6f6, #212121);
+	--semantic-color-background-canvas: var(--dc-phone-rail);
 	--semantic-color-background-fill-ghost-neutral-hover: var(--dc-hover);
-	--semantic-color-background-fill-ghost-neutral-active: light-dark(#e7e7e7, #343434);
+	--semantic-color-background-fill-ghost-neutral-active: var(--dc-phone-selected);
 	background: var(--semantic-color-background-canvas);
 	color: var(--dc-ink);
 	gap: 7px;
-	box-shadow: 12px 0 44px #0002;
+	box-shadow: var(--dc-drawer-shadow);
 	border: none;
 	& [data-coding-rail] {
-		--rail-step: 24px;
-		gap: 12px;
-		--semantic-typography-ui-primary: 400 14px / 1.42 var(--dc-sans);
-		--semantic-typography-ui-secondary: 400 13px / 1.4 var(--dc-sans);
+		--rail-step: var(--dc-indent);
+		gap: var(--dc-space-3);
+		--semantic-typography-ui-primary: var(--dc-type-row);
+		--semantic-typography-ui-secondary: var(--dc-type-ui);
 	}
 	& [data-coding-rail-actions] > button,
 	& [data-coding-rail-actions] > :has(> [data-coding-new]),
@@ -151,31 +151,31 @@
 			[data-coding-things-group],
 			[data-coding-things-fold]
 		) {
-		min-block-size: 44px;
-		border-radius: 9px;
-		column-gap: 8px;
+		min-block-size: var(--dc-touch-target);
+		border-radius: var(--dc-radius-row);
+		column-gap: var(--dc-space-2);
 	}
 	& [data-coding-rail-actions] [data-icon-start] {
-		font: 460 14px / 1.42 var(--dc-sans);
+		font: 460 var(--dc-size-text) / 1.42 var(--dc-sans);
 		color: var(--dc-ink);
-		min-block-size: 44px;
-		gap: 8px;
+		min-block-size: var(--dc-touch-target);
+		gap: var(--dc-space-2);
 	}
 	& [data-coding-section] > h3 {
-		font: 480 12px / 1.45 var(--dc-sans);
+		font: 480 var(--dc-size-caption) / var(--dc-leading-ui) var(--dc-sans);
 		color: var(--dc-muted);
-		padding: 4px 10px 2px;
+		padding: var(--dc-space-1) 10px 2px;
 		margin: 0;
 	}
 	& [data-coding-row] {
-		font: 400 14px / 1.42 var(--dc-sans);
+		font: var(--dc-type-row);
 		color: var(--dc-ink);
 		&[aria-current="page"] {
 			font-weight: 520;
 		}
 	}
 	& [data-coding-session-time] {
-		font: 400 12px / 1.45 var(--dc-sans);
+		font: var(--dc-type-tertiary);
 		font-variant-numeric: tabular-nums;
 		color: var(--dc-muted);
 	}
@@ -185,8 +185,8 @@
 	}
 	& :is([data-coding-more], [data-coding-new-more]) {
 		color: var(--dc-quiet);
-		min-block-size: 44px;
-		min-inline-size: max(44px, var(--semantic-dimension-size-x-large));
+		min-block-size: var(--dc-touch-target);
+		min-inline-size: max(var(--dc-touch-target), var(--semantic-dimension-size-x-large));
 	}
 	& :is([data-coding-more], [data-coding-new-more], [data-coding-fold]) {
 		&::before {
@@ -199,16 +199,16 @@
 	}
 	& [data-coding-rail-foot] {
 		border-block-start: 1px solid var(--dc-keyline);
-		gap: 4px;
+		gap: var(--dc-space-1);
 		padding: 6px 10px 0;
 		& [data-icon-button]::before {
 			inline-size: 34px;
 			block-size: 34px;
-			border-radius: 9px;
+			border-radius: var(--dc-radius-row);
 		}
 		& :is([data-icon-button], [data-coding-pi-mark]) {
-			min-block-size: 44px;
-			min-inline-size: 44px;
+			min-block-size: var(--dc-touch-target);
+			min-inline-size: var(--dc-touch-target);
 			color: var(--dc-ink);
 		}
 	}
@@ -217,10 +217,10 @@
    calculation or the keyboard-up policy for the native footer. */
 [data-coding-strip-body] {
 	& :is([data-transcript-user="own"], [data-transcript-loading] > [data-align="end"]) {
-		--dc-own-width: 87%;
+		--dc-own-width: var(--dc-own-phone);
 		& > :first-child {
-			padding: 9px 14px;
-			border-radius: 19px;
+			padding: var(--dc-phone-bubble-padding);
+			border-radius: var(--dc-phone-bubble-radius);
 		}
 	}
 	& [data-transcript-scroller] > [data-selectable],
@@ -234,16 +234,16 @@
 :is([data-coding-strip-body], [data-coding-app="phone"] [data-coding-start-composer])
 	[data-composer]
 	[data-composer-field] {
-	padding: 6px;
-	border-radius: 24px;
+	padding: calc(var(--dc-phone-composer-inset) - 1px);
+	border-radius: var(--dc-phone-composer-radius);
 	& [data-message] {
-		font-size: 16px;
+		font-size: var(--dc-touch-input);
 		min-block-size: 46px;
 	}
 	& :is([data-composer-send], [data-composer-stop], [data-composer-attach], [data-dc-trigger]) {
-		min-block-size: 44px;
-		block-size: 44px;
-		min-inline-size: 44px;
+		min-block-size: var(--dc-touch-target);
+		block-size: var(--dc-touch-target);
+		min-inline-size: var(--dc-touch-target);
 	}
 	/* Keep the visible circle at 36px within the hit target. Flex gap is
 	   still measured between the picker and the entire 44px button. */
@@ -252,7 +252,7 @@
 		background: none;
 		isolation: isolate;
 		&::before {
-			inset: 4px;
+			inset: calc((var(--dc-touch-target) - var(--dc-composer-touch)) / 2);
 			inline-size: auto;
 			block-size: auto;
 			background: var(--dc-action);

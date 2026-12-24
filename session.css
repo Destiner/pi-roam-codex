@@ -1,46 +1,14 @@
-/* Pi 1.10. Scope structural changes to public data markers. Respect the person's theme. */
-html:root {
-	/* Pi sets this token on :root. Set it there too so derived labels,
-	   app headings and portal content use the same family. Leave prose alone. */
-	--semantic-font-family-ui: var(--dc-sans);
-	--dc-sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-	--dc-body: 400 14px / 1.6 var(--dc-sans);
-	--dc-canvas: light-dark(#fff, #181818);
-	--dc-ink: light-dark(#212121, #f1f1f1);
-	--dc-quiet: light-dark(#6b6b6b, #a0a0a0);
-	--dc-quote-rule: light-dark(#909090, #828282);
-	--dc-hover: light-dark(#0000000c, #ffffff12);
-	--dc-composer: light-dark(#f5f5f5, #363636);
-	--dc-edge: light-dark(#dedede, #414141);
-	--dc-gap: 8px;
-}
-:root body {
-	--semantic-color-background-canvas: var(--dc-canvas);
-	--semantic-color-background-surface: light-dark(#f8f8f8, #151515);
-	--semantic-color-text-primary: var(--dc-ink);
-	--semantic-color-text-secondary: var(--dc-quiet);
-	--semantic-color-icon-primary: var(--dc-ink);
-	--semantic-color-icon-secondary: var(--dc-quiet);
-	--semantic-typography-ui-primary-font-family: var(--dc-sans);
-	--semantic-typography-ui-secondary-font-family: var(--dc-sans);
-	--semantic-typography-ui-primary: 400 14px / 1.45 var(--dc-sans);
-	--semantic-typography-ui-secondary: 400 13px / 1.45 var(--dc-sans);
-	--semantic-typography-ui-tertiary: 400 12px / 1.45 var(--dc-sans);
-	--semantic-typography-ui-label: 500 13px / 1.45 var(--dc-sans);
-	font-family: var(--dc-sans);
-	background-color: var(--dc-canvas);
-}
 /* Keep the scroller edge-to-edge. Both rows and dock use the same 736px measure. */
 [data-transcript-scroller] > [data-selectable],
 [data-transcript-handed] > div > div,
 div:has(> [data-transcript-loading]),
 div:has(> [data-main-foot]),
 div:has(> [data-coding-start-composer]) {
-	--transcript-column-padding: 16px;
+	--transcript-column-padding: var(--dc-transcript-inset);
 	--transcript-composer-hang: 0;
 	--transcript-composer-hang-inset: 0px;
-	max-inline-size: 768px;
-	padding-inline: 16px;
+	max-inline-size: var(--dc-column);
+	padding-inline: var(--dc-transcript-inset);
 }
 [data-transcript-scroller] > [data-selectable],
 [data-transcript-handed] > div > div {
@@ -49,7 +17,7 @@ div:has(> [data-coding-start-composer]) {
 /* Let the last reply rest above the composer. The gap scrolls away with
    the transcript and adds to any space Pi reserves for dock notices. */
 [data-transcript]:has(~ div [data-main-foot] [data-composer]) [data-transcript-scroller] > [data-selectable] {
-	padding-block-end: calc(40px + var(--transcript-dock-overlap, 0px));
+	padding-block-end: calc(var(--dc-transcript-tail) + var(--transcript-dock-overlap, 0px));
 }
 /* Preserve Pi's fixed-height history row and localized loading text for
    screen readers. Reduced motion and forced colors show the words instead. */
@@ -64,9 +32,9 @@ div:has(> [data-coding-start-composer]) {
 			content: "";
 			position: absolute;
 			box-sizing: border-box;
-			inline-size: 16px;
-			block-size: 16px;
-			border: 2px solid light-dark(#686868, #bcbcbc);
+			inline-size: var(--dc-icon);
+			block-size: var(--dc-icon);
+			border: 2px solid var(--dc-spinner);
 			border-bottom-color: var(--dc-edge);
 			border-radius: 50%;
 			animation: dc-history-spin 0.85s linear infinite;
@@ -80,7 +48,7 @@ div:has(> [data-coding-start-composer]) {
 }
 [data-transcript] [data-row-key]:has([data-transcript-user]),
 [data-transcript-handed] div:has(> [data-transcript-handed-row]) {
-	padding-block: 16px 22px;
+	padding-block: var(--dc-space-4) 22px;
 }
 /* Elanor reserves the timestamp's width with an invisible ::after. Remove that too,
    but don't suppress the pending clock, queued-message notes or times in Markdown. */
@@ -95,15 +63,15 @@ div:has(> [data-coding-start-composer]) {
    the plugin's named start column. Query the nearest inline-size host. */
 [data-transcript-user="own"],
 [data-transcript-loading] > [data-align="end"] {
-	--dc-own-width: 70%;
+	--dc-own-width: var(--dc-own-wide);
 	@container (inline-size < 560px) {
-		--dc-own-width: 88%;
+		--dc-own-width: var(--dc-own-narrow);
 	}
 	& > :first-child {
 		max-inline-size: 100%;
-		border-radius: 22px;
-		background: light-dark(#f1f1f1, #303030);
-		padding: 10px 16px;
+		border-radius: var(--dc-bubble-radius);
+		background: var(--dc-bubble);
+		padding: var(--dc-bubble-block) var(--dc-bubble-inline);
 		font: var(--dc-body);
 	}
 }
@@ -118,11 +86,11 @@ div:has(> [data-coding-start-composer]) {
 [data-transcript] [data-transcript-user][data-align="start"] {
 	& > :first-child {
 		max-inline-size: 100%;
-		padding: 12px 16px;
+		padding: var(--dc-space-3) var(--dc-space-4);
 		gap: 6px;
 		background: var(--dc-fill);
 		border: 1px solid var(--dc-border);
-		border-radius: 16px;
+		border-radius: var(--dc-radius-card);
 		color: var(--dc-ink);
 		font: var(--dc-body);
 	}
@@ -138,8 +106,8 @@ div:has(> [data-coding-start-composer]) {
 		overflow-wrap: anywhere;
 		& svg {
 			flex: none;
-			inline-size: 16px;
-			block-size: 16px;
+			inline-size: var(--dc-icon);
+			block-size: var(--dc-icon);
 			margin: 1px 0 0;
 		}
 	}
@@ -162,7 +130,7 @@ div:has(> [data-coding-start-composer]) {
 		grid-template-columns: fit-content(100%) auto minmax(0, 1fr);
 		& > :first-child {
 			padding: 10px 13px;
-			border-radius: 14px;
+			border-radius: var(--dc-radius-section);
 		}
 	}
 }
@@ -181,8 +149,8 @@ div:has(> [data-coding-start-composer]) {
 		grid-area: status;
 		justify-self: start;
 		margin-block-end: 6px;
-		padding-inline-start: 4px;
-		font: 450 12px / 16px var(--dc-sans);
+		padding-inline-start: var(--dc-space-1);
+		font: var(--dc-type-queue);
 		color: var(--dc-quiet);
 		overflow-wrap: anywhere;
 		user-select: none;
@@ -204,38 +172,33 @@ div:has(> [data-coding-start-composer]) {
 	--semantic-typography-ui-primary: var(--dc-body);
 	--semantic-typography-prose-primary: var(--dc-body);
 	--semantic-typography-primary: var(--dc-body);
-	--semantic-typography-prose-primary-font-size: 14px;
-	--semantic-typography-prose-primary-line-height: 1.6;
+	--semantic-typography-prose-primary-font-size: var(--dc-size-text);
+	--semantic-typography-prose-primary-line-height: var(--dc-leading-body);
 	--semantic-typography-prose-primary-font-family: var(--dc-sans);
 	font: var(--dc-body);
 	color: var(--dc-ink);
 }
 [data-transcript] [data-transcript-markdown] :is(p, li) {
-	font-size: 14px;
-	line-height: 1.6;
+	font-size: var(--dc-size-text);
+	line-height: var(--dc-leading-body);
 	font-family: var(--dc-sans);
 }
 [data-transcript] [data-transcript-markdown] :is(h1, h2, h3) {
-	font: 580 16px / 1.4 var(--dc-sans);
+	font: 580 var(--dc-size-heading) / var(--dc-leading-compact) var(--dc-sans);
 	letter-spacing: -0.01em;
 }
 [data-transcript] [data-transcript-markdown] :is(h1, h2) {
-	font-size: 21px;
+	font-size: var(--dc-size-page);
 }
 [data-transcript] [data-transcript-markdown] :is(th, td) {
 	border: 0;
-	border-bottom: 1px solid var(--dc-hover);
+	border-bottom: 1px solid var(--dc-tint-mid);
 	padding: 10px 6px 10px 0;
-	font-size: 13px;
+	font-size: var(--dc-size-ui);
 	background: none;
 }
 [data-transcript] [data-transcript-markdown] th {
 	border-color: var(--dc-edge);
-}
-/* Answer typography. Markdown maps # through ### to h2 through h4. */
-[data-transcript-markdown] {
-	--dc-link: light-dark(#1266b7, #50abff);
-	--dc-code-bg: light-dark(#f6f6f6, #232323);
 }
 /* Give code inside an incoming report contrast with its tinted card. */
 [data-transcript-agent-output] [data-transcript-markdown] {
@@ -245,13 +208,13 @@ div:has(> [data-coding-start-composer]) {
 	margin-block-start: 14px;
 }
 [data-transcript] [data-transcript-markdown] [data-text-context="prose"] > :is(h2, h3, h4, h5, h6) + * {
-	margin-block-start: 4px;
+	margin-block-start: var(--dc-space-1);
 }
 [data-transcript] [data-transcript-markdown] :is(h4, h5, h6) {
-	font: 600 14px / 1.5 var(--dc-sans);
+	font: var(--dc-weight-strong) var(--dc-size-text) / 1.5 var(--dc-sans);
 }
 [data-transcript] [data-transcript-markdown] strong {
-	font-weight: 600;
+	font-weight: var(--dc-weight-strong);
 }
 [data-transcript] [data-transcript-markdown] li + li {
 	margin-block-start: 3px;
@@ -261,20 +224,20 @@ div:has(> [data-coding-start-composer]) {
 [data-transcript] [data-transcript-quoted] {
 	background: none;
 	border-radius: 0;
-	border-inline-start: 3px solid var(--dc-quote-rule);
+	border-inline-start: var(--dc-quote-border);
 	padding: 0;
 	padding-inline-start: 11px;
-	font: 400 13px / 1.55 var(--dc-sans);
-	color: light-dark(#606060, #bcbcbc);
+	font: var(--dc-weight-regular) var(--dc-size-ui) / 1.55 var(--dc-sans);
+	color: var(--dc-quote-ink);
 	&:not(:first-child) {
-		margin-block-start: 12px;
+		margin-block-start: var(--dc-space-3);
 	}
 	& + p {
 		margin-block-start: 6px;
 	}
 }
 [data-transcript] [data-transcript-markdown] blockquote {
-	border-inline-start: 3px solid var(--dc-quote-rule);
+	border-inline-start: var(--dc-quote-border);
 	padding-inline-start: 14px;
 	color: var(--dc-quiet);
 }
@@ -285,26 +248,26 @@ div:has(> [data-coding-start-composer]) {
 	font: inherit;
 }
 [data-transcript] [data-transcript-markdown] th {
-	font-weight: 550;
+	font-weight: var(--dc-weight-heading);
 }
 [data-transcript] [data-transcript-markdown] tbody tr:last-child td {
 	border-bottom: 0;
 }
 [data-transcript] [data-transcript-markdown] :not(pre) > code:not([data-code-snippet] *) {
-	font: 400 0.91em / 1.45 var(--dc-code-font);
+	font: var(--dc-weight-regular) 0.91em / 1.45 var(--dc-code-font);
 	color: inherit;
 	padding: 2px 5px;
-	background: var(--dc-hover);
-	border-radius: 5px;
+	background: var(--dc-code-tint);
+	border-radius: var(--dc-radius-inline);
 	box-decoration-break: clone;
 	-webkit-box-decoration-break: clone;
 }
 [data-transcript] [data-transcript-markdown] [data-code-snippet] {
 	--semantic-color-background-fill-secondary: var(--dc-code-bg);
-	--semantic-typography-code-primary: 400 var(--dc-code-size) / 1.6 var(--dc-code-font);
+	--semantic-typography-code-primary: var(--dc-type-code);
 	--semantic-color-text-code: var(--dc-ink);
-	border-radius: 13px;
-	box-shadow: inset 0 0 0 1px var(--dc-hover);
+	border-radius: var(--dc-radius-block);
+	box-shadow: inset 0 0 0 1px var(--dc-code-tint);
 }
 [data-transcript] [data-transcript-markdown] [data-code-snippet] pre {
 	padding-block: 13px;
@@ -334,7 +297,7 @@ div:has(> [data-coding-start-composer]) {
 	box-shadow: none;
 	border: 0;
 	border-radius: 4px;
-	gap: 4px;
+	gap: var(--dc-space-1);
 	margin: 0;
 	padding: 0;
 }
@@ -359,419 +322,17 @@ div:has(> [data-coding-start-composer]) {
 	--semantic-color-background-surface: var(--dc-canvas);
 	--semantic-color-icon-primary: var(--dc-quiet);
 	--semantic-color-border-edge: var(--dc-edge);
-	box-shadow: 0 2px 8px #0001;
+	box-shadow: var(--dc-jump-shadow);
 }
 [data-transcript] [data-transcript-to-end] svg {
-	width: 16px;
-	height: 16px;
+	width: var(--dc-icon);
+	height: var(--dc-icon);
 }
 [data-transcript] [data-transcript-answer-foot] {
 	color: var(--dc-quiet);
-	margin-block-start: 8px;
+	margin-block-start: var(--dc-space-2);
 }
 [data-transcript-answer-foot] [data-copy-state] > svg {
-	inline-size: 16px;
-	block-size: 16px;
-}
-/* The column token has a named inline-size container around its centered content. */
-[data-dc-column] {
-	container: conversation / inline-size;
-}
-[data-dc-column] > div {
-	box-sizing: border-box;
-	margin-inline: auto;
-	inline-size: 100%;
-	max-inline-size: 768px;
-	--transcript-column-padding: 16px;
-	padding-inline: var(--transcript-column-padding);
-}
-[data-coding-start-composer] > div:has(> [data-coding-start-places]) {
-	gap: 12px;
-}
-[data-coding-start-composer] > div:has(> [data-coding-start-places]) > svg {
-	inline-size: 32px;
-	block-size: 32px;
-}
-[data-coding-start-composer] :is(h1, h2) {
-	margin: 4px 0 0;
-	font: 490 clamp(22px, 4.3cqi, 27px) / 1.3 var(--dc-sans);
-	letter-spacing: -0.023em;
-}
-[data-coding-start-composer] [data-coding-start-places] {
-	margin: 0;
-	gap: 6px;
-	--semantic-dimension-size-icon: 16px;
-}
-[data-coding-start-places] button:is([data-coding-where], [data-sessions-location]) {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	min-height: 29px;
-	padding: 4px 9px;
-	border-radius: 9px;
-	border: 1px solid var(--dc-line);
-	background: var(--dc-fill);
-	color: var(--dc-ink);
-	font: 400 13px / 1.4 var(--dc-sans);
-}
-[data-coding-start-places] button:is([data-coding-where], [data-sessions-location]):hover {
-	background: var(--dc-hover);
-}
-[data-coding-start-places] [data-coding-where] > [aria-hidden="true"]:last-child {
-	width: 13px;
-	height: 13px;
-}
-[data-coding-start-places] [data-coding-start-change-folder] {
-	color: var(--dc-quiet);
-	border-radius: 8px;
-	font: 400 13px / 1.4 var(--dc-sans);
-}
-/* With a project icon, the name already describes the location. Keep the
-   surrounding words for assistive technology, and for scratch folders. */
-[data-coding-start-places]
-	> span:has(> button[data-coding-where] > [aria-hidden="true"]:first-child)
-	> span:first-child:not([data-coding-where]) {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-}
-@media (pointer: fine) and (min-height: 550px) {
-	:is([data-coding-start], [data-coding-project]) > div:has([data-coding-start-composer]) {
-		padding-block-start: 0;
-	}
-	:is([data-coding-start], [data-coding-project]) [data-coding-start-composer] {
-		min-height: 100cqb;
-		padding-block: 0;
-		box-sizing: border-box;
-	}
-	[data-coding-start-composer] > div:has(> [data-coding-start-places]) {
-		flex: 1;
-		justify-content: center;
-		padding-top: 44px;
-	}
-}
-/* Hide just the solo invitation. Real presence, access warnings and subagents stay visible. */
-[data-main-foot] [data-coding-here-share],
-[data-main-foot] > div:has(> [data-coding-here-share]):not(:has([data-subagents-bar], [data-coding-elevated])) {
-	display: none;
-}
-div:has(> [data-transcript]):has([data-coding-here-share]):not(:has([data-subagents-bar], [data-coding-elevated])) {
-	--transcript-dock-overlap: 0px;
-}
-/* Don't replace the editor: Pi owns drafts, mentions, attachment handling, sends and stops. */
-[data-main-foot]:has([data-composer]) {
-	--dock-room: 16px;
-}
-[data-composer][data-composer] {
-	--composer-hang: 0px;
-	min-width: 0;
-}
-[data-composer] [data-composer-field] {
-	border: 1px solid var(--dc-edge);
-	border-radius: 22px;
-	padding: 8px 7px 7px;
-	gap: 0;
-	background-color: var(--dc-composer);
-}
-[data-composer] [data-composer-field]:is([data-drag-over], [data-pressed]) {
-	border-color: var(--semantic-color-focus-ring);
-}
-[data-composer-field] [data-message] {
-	--composer-indent: 6px;
-	--composer-padding: 6px;
-	min-block-size: 52px;
-	padding-block: 4px;
-	font: var(--dc-body);
-}
-[data-composer-field] [data-message][data-empty]::before {
-	color: var(--dc-quiet);
-}
-[data-composer-field] > :has([data-composer-send], [data-composer-stop]) {
-	display: flex;
-	align-items: center;
-	gap: var(--dc-gap);
-	min-inline-size: 0;
-}
-[data-composer-field] :is([data-composer-send], [data-composer-stop], [data-composer-attach]) {
-	box-sizing: border-box;
-	display: inline-grid;
-	place-items: center;
-	place-content: center;
-	align-self: center;
-	line-height: 0;
-	flex: none;
-	inline-size: 28px;
-	block-size: 28px;
-	min-inline-size: 28px;
-	min-block-size: 28px;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
-	margin: 0;
-}
-/* The default 32px icon-button fill otherwise extends down and right on a 28px control. */
-[data-composer-field]
-	[data-icon-button]:is([data-composer-send], [data-composer-stop], [data-composer-attach])::before {
-	inset: 0;
-	inline-size: 100%;
-	block-size: 100%;
-	margin: 0;
-}
-[data-composer-field] :is([data-composer-send], [data-composer-stop], [data-composer-attach]) > svg {
-	display: block;
-	margin: 0;
-}
-[data-composer-field] :is([data-composer-send], [data-composer-stop]) {
-	order: 5;
-	background: light-dark(#181818, white);
-	color: light-dark(white, #232323);
-	--semantic-color-icon-primary: currentColor;
-}
-[data-composer-field] :is([data-composer-send], [data-composer-stop]):enabled:hover {
-	opacity: 0.85;
-}
-[data-composer-field] :is([data-composer-send], [data-composer-stop]) svg {
-	width: 18px;
-	height: 18px;
-	color: inherit;
-}
-[data-composer-field] [data-composer-attach] svg {
-	width: 20px;
-	height: 20px;
-}
-/* Order applies whether the menu wrapper uses display:contents or a flex item. */
-[data-composer-field] span:has(> [data-composer-send]) {
-	order: 5;
-}
-[data-composer] [data-composer-footer]:has(> [data-dc-anchor]:only-child) {
-	display: none;
-}
-[data-dc-choice] {
-	display: flex;
-	align-items: center;
-	min-width: 0;
-	gap: 4px;
-	color: var(--dc-quiet);
-	margin-inline-start: auto;
-	order: 4;
-	justify-content: end;
-}
-/* Native new-chat footer fallback: account setup, loading, or an unfamiliar picker. */
-[data-coding-start-composer] [data-composer] [data-composer-footer] {
-	margin-inline: 0;
-	justify-content: end;
-	gap: 0;
-}
-[data-coding-start-composer] [data-composer-field]:not(:has([data-dc-choice])) [data-composer-attach] {
-	margin-inline-end: auto;
-}
-[data-coding-start-composer] [data-composer-footer] [data-providers-picker] {
-	font: 400 13px / 1.4 var(--dc-sans);
-}
-@media (pointer: fine) {
-	[data-coding-start-composer] [data-composer]:has([data-providers-model-trigger]) {
-		position: relative;
-	}
-	[data-coding-start-composer]
-		[data-composer]
-		[data-composer-footer]:has([data-providers-model-trigger]):not(:has(> span:empty)) {
-		position: absolute;
-		inset-inline-end: calc(8px + 28px + var(--dc-gap));
-		inset-block-end: calc(8px + var(--semantic-dimension-space-padding-small));
-		max-width: 60%;
-		align-items: center;
-		height: 28px;
-	}
-}
-/* Composer completions are in a portal. Let hints give way first, then
-   truncate the name rather than pushing the folder action off the edge. */
-[data-suggestions][role] {
-	--semantic-dimension-size-icon: 16px;
-	--row: var(--dc-unit);
-	padding: 5px;
-	scroll-padding-block: 5px;
-	& [data-suggestion-group] > [aria-hidden="true"] {
-		padding: 7px 10px 5px;
-		font: 500 12px / 1.4 var(--dc-sans);
-		overflow-wrap: anywhere;
-	}
-	& [data-suggestion] {
-		min-block-size: var(--dc-unit);
-		padding: 5px 10px;
-		border-radius: 9px;
-		gap: 7px;
-		& > span:first-of-type {
-			min-inline-size: 0;
-			flex: 0 1 auto;
-		}
-		& > span + span:not([data-suggestion-enter]) {
-			flex-shrink: 1000;
-			padding-inline-start: 0;
-		}
-		&[data-highlighted]:not([data-disabled], [data-stale]) {
-			background: var(--dc-list-hover);
-		}
-	}
-}
-/* Combined picker */
-[data-dc-choice] [data-dc-trigger] {
-	appearance: none;
-	display: flex;
-	align-items: center;
-	gap: 4px;
-	white-space: nowrap;
-	padding: 0 8px;
-	height: 28px;
-	min-width: 0;
-	border: 0;
-	border-radius: 9px;
-	color: var(--dc-ink);
-	background: none;
-	font: 400 13px / 1.4 var(--dc-sans);
-	cursor: pointer;
-}
-[data-dc-trigger] span:first-child,
-[data-dc-models] label span {
-	overflow: hidden;
-	white-space: nowrap;
-	text-overflow: ellipsis;
-}
-[data-dc-choice] [data-dc-trigger] > svg {
-	flex: none;
-	color: var(--dc-quiet);
-}
-[data-dc-trigger] span + span {
-	color: var(--dc-quiet);
-}
-[data-dc-choice] [data-dc-trigger]:is(:hover, [aria-expanded="true"]),
-[data-dc-popup] label:hover {
-	background: var(--dc-hover);
-}
-[data-dc-popup][role] {
-	width: 248px;
-	max-width: min(calc(100vw - 20px), var(--available-width));
-	max-height: min(80dvh, var(--available-height));
-	overflow: auto;
-	overscroll-behavior: contain;
-	background: light-dark(white, #272727);
-	color: var(--dc-ink);
-	border-radius: 15px;
-	padding: 5px;
-	border: 1px solid var(--dc-edge);
-	box-shadow:
-		0 10px 36px #0004,
-		0 2px 6px #0002;
-	font: 400 13px / 1.4 var(--dc-sans);
-}
-[data-dc-popup] fieldset {
-	flex: none;
-	border: 0;
-	padding: 0;
-	margin: 0;
-	min-width: 0;
-}
-[data-dc-popup] fieldset + fieldset {
-	padding-top: 1px;
-	margin-top: 6px;
-}
-[data-dc-popup] fieldset + fieldset legend {
-	border-top: 1px solid var(--dc-hover);
-	width: 100%;
-	box-sizing: border-box;
-}
-[data-dc-popup] :is(legend, small) {
-	display: block;
-	color: var(--dc-quiet);
-	font-size: 12px;
-	padding: 7px 10px 5px;
-}
-[data-dc-models] small {
-	overflow-wrap: anywhere;
-}
-[data-dc-popup] label {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	position: relative;
-	cursor: pointer;
-	min-height: 32px;
-	padding: 6px 10px;
-	border-radius: 9px;
-	box-sizing: border-box;
-}
-[data-dc-popup] input[type="radio"] {
-	position: absolute;
-	opacity: 0;
-	width: 1px;
-	height: 1px;
-	margin: 0;
-}
-[data-dc-popup] label:has(:focus-visible) {
-	outline: 1px solid currentColor;
-	outline-offset: -1px;
-}
-[data-dc-popup] label svg {
-	flex: none;
-	width: 15px;
-	height: 15px;
-	margin-left: auto;
-	visibility: hidden;
-}
-[data-dc-popup] :checked ~ svg {
-	visibility: visible;
-}
-[data-dc-meter] {
-	display: flex;
-	gap: 2px;
-	align-items: end;
-	width: 15px;
-	height: 12px;
-}
-[data-dc-meter] b {
-	background: currentColor;
-	width: 2px;
-	border-radius: 2px;
-}
-[data-dc-popup] input[type="search"] {
-	margin: 2px 4px 6px;
-	width: calc(100% - 8px);
-	height: 30px;
-	border: 1px solid var(--dc-edge);
-	border-radius: 8px;
-	background: var(--dc-hover);
-	color: inherit;
-	font: inherit;
-	font-size: var(--dc-input-size);
-	padding-inline: 8px;
-	user-select: text;
-}
-[data-dc-models] {
-	position: relative;
-	max-height: clamp(96px, 27dvh, 224px);
-	overflow: auto;
-	overscroll-behavior: contain;
-}
-@media (pointer: coarse) {
-	[data-composer-field] :is([data-composer-send], [data-composer-stop], [data-composer-attach]),
-	[data-dc-choice] [data-dc-trigger] {
-		min-height: 36px;
-		min-width: 36px;
-	}
-	[data-dc-popup] label,
-	[data-dc-popup] input[type="search"] {
-		min-height: 44px;
-	}
-	[data-composer-field] [data-message] {
-		font-size: 16px;
-	}
-}
-@media (forced-colors: active) {
-	[data-dc-popup] input[type="radio"] {
-		position: static;
-		opacity: 1;
-		width: auto;
-		height: auto;
-	}
+	inline-size: var(--dc-icon);
+	block-size: var(--dc-icon);
 }

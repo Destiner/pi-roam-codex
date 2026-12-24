@@ -1,0 +1,285 @@
+/* Resolve length expressions (including rem and calc) to CSS pixels before
+   attachment-sent.tsx measures them. Defaults live with the other roles below. */
+@property --dc-thumbnail-size {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --dc-thumbnail-gap {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
+/* Codex UI · Edit the role, not every surface that uses it. No host selectors here.
+   Light/dark pairs follow the consuming pane's color scheme, including portals. */
+:root {
+	/* Surfaces, content and interaction */
+	--dc-canvas: light-dark(#fff, #181818);
+	--dc-surface: light-dark(#f8f8f8, #151515);
+	--dc-layer: light-dark(#fff, #262626);
+	--dc-ink: light-dark(#212121, #f1f1f1);
+	--dc-quiet: light-dark(#6b6b6b, #a0a0a0);
+	--dc-link: light-dark(#1266b7, #50abff);
+	--dc-edge: light-dark(#dedede, #414141);
+	--dc-border: light-dark(#00000018, #ffffff1b);
+	--dc-line: light-dark(#00000010, #ffffff0f);
+	--dc-keyline: light-dark(#00000019, #ffffff16);
+	--dc-fill: light-dark(#00000008, #ffffff0d);
+	/* A shared tint is not a shared state. Tune hover and selection independently. */
+	--dc-tint-low: light-dark(#0000000b, #ffffff0c);
+	--dc-tint-mid: light-dark(#0000000c, #ffffff12);
+	--dc-tint-high: light-dark(#0000000d, #ffffff12);
+	--dc-hover: var(--dc-tint-mid);
+	--dc-code-tint: var(--dc-tint-mid);
+	--dc-list-hover: var(--dc-tint-high);
+	--dc-selection: var(--dc-tint-high);
+	--dc-press: light-dark(#00000017, #ffffff20);
+	--dc-action-hover-opacity: 0.87;
+	--dc-action: light-dark(#1e1e1e, #f4f4f4);
+	--dc-inverse: light-dark(#fff, #1b1b1b);
+	--dc-danger: light-dark(#bc3434, #ff8c88);
+	--dc-danger-hover: light-dark(#f442420d, #ff606014);
+	--dc-ring: light-dark(#2774c3, #80b5f4);
+	--dc-focus-width: 2px;
+	--dc-focus: var(--dc-focus-width) solid var(--dc-ring);
+	--dc-focus-inset: calc(-1 * var(--dc-focus-width));
+	--dc-switch-track: light-dark(#bcbcbc, #525252);
+	--dc-switch-knob: white;
+
+	/* Elevation */
+	--dc-scrim: light-dark(#12121225, #00000055);
+	--dc-tooltip: light-dark(#fff, #303030);
+	--dc-tooltip-shadow: 0 3px 12px light-dark(#00000014, #00000035);
+	--dc-float-shadow: 0 12px 38px light-dark(#00000015, #00000040), 0 2px 7px light-dark(#0000000c, #00000026);
+	--dc-modal-shadow: 0 16px 64px light-dark(#00000024, #00000059), 0 2px 10px light-dark(#0000000a, #00000030);
+	--dc-drawer-shadow: 12px 0 44px #0002;
+
+	/* Type scale and the shorthands shared by native and plugin components */
+	--dc-sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+	--dc-code-font: ui-monospace, "SF Mono", Menlo, monospace;
+	--dc-size-initial: 8px;
+	--dc-size-badge: 11px;
+	--dc-size-caption: 12px;
+	--dc-size-ui: 13px;
+	--dc-size-text: 14px;
+	--dc-size-lead: 15px;
+	--dc-size-reading: var(--dc-size-lead);
+	--dc-size-heading: 16px;
+	--dc-size-subtitle: 17px;
+	--dc-size-title: 18px;
+	--dc-size-brand: 19px;
+	--dc-size-display: 20px;
+	--dc-size-page: 21px;
+	--dc-code-size: 13px;
+	--dc-input-size: var(--dc-size-ui);
+	--dc-touch-input: 16px;
+	--dc-weight-regular: 400;
+	--dc-weight-action: 450;
+	--dc-weight-label: 500;
+	--dc-weight-heading: 550;
+	--dc-weight-strong: 600;
+	--dc-leading-ui: 1.45;
+	--dc-leading-compact: 1.4;
+	--dc-leading-body: 1.6;
+	--dc-leading-rail: 1.35;
+	--dc-leading-row: 1.42;
+	--dc-leading-source: 1.65;
+	--dc-type-start: 490 clamp(22px, 4.3cqi, 27px) / 1.3 var(--dc-sans);
+	--dc-type-primary: var(--dc-weight-regular) var(--dc-size-text) / var(--dc-leading-ui) var(--dc-sans);
+	--dc-type-secondary: var(--dc-weight-regular) var(--dc-size-ui) / var(--dc-leading-ui) var(--dc-sans);
+	--dc-type-tertiary: var(--dc-weight-regular) var(--dc-size-caption) / var(--dc-leading-ui) var(--dc-sans);
+	--dc-type-label: var(--dc-weight-label) var(--dc-size-ui) / var(--dc-leading-ui) var(--dc-sans);
+	--dc-type-ui: var(--dc-weight-regular) var(--dc-size-ui) / var(--dc-leading-compact) var(--dc-sans);
+	--dc-type-action: var(--dc-weight-action) var(--dc-size-ui) / var(--dc-leading-compact) var(--dc-sans);
+	--dc-type-option: var(--dc-weight-label) var(--dc-size-ui) / var(--dc-leading-compact) var(--dc-sans);
+	--dc-type-button: var(--dc-weight-label) var(--dc-size-ui) / 1.35 var(--dc-sans);
+	--dc-type-field: var(--dc-weight-regular) var(--dc-input-size) / var(--dc-leading-ui) var(--dc-sans);
+	--dc-type-compact: var(--dc-weight-regular) var(--dc-size-text) / var(--dc-leading-compact) var(--dc-sans);
+	--dc-type-caption: var(--dc-weight-regular) var(--dc-size-caption) / var(--dc-leading-compact) var(--dc-sans);
+	--dc-type-queue: var(--dc-weight-action) var(--dc-size-caption) / calc(4em / 3) var(--dc-sans);
+	--dc-type-caption-label: var(--dc-weight-label) var(--dc-size-caption) / var(--dc-leading-compact) var(--dc-sans);
+	--dc-type-hint: var(--dc-weight-action) var(--dc-size-caption) / var(--dc-leading-compact) var(--dc-sans);
+	--dc-type-detail: var(--dc-weight-regular) var(--dc-size-ui) / 1.5 var(--dc-sans);
+	--dc-type-description: var(--dc-weight-regular) var(--dc-size-text) / 1.5 var(--dc-sans);
+	--dc-type-row: var(--dc-weight-regular) var(--dc-size-text) / var(--dc-leading-row) var(--dc-sans);
+	--dc-type-row-detail: var(--dc-weight-regular) var(--dc-size-ui) / 1.44 var(--dc-sans);
+	--dc-type-rail: var(--dc-weight-regular) var(--dc-size-text) / var(--dc-leading-rail) var(--dc-sans);
+	--dc-type-document: var(--dc-weight-regular) var(--dc-size-reading) / 1.72 var(--dc-sans);
+	--dc-type-code: var(--dc-weight-regular) var(--dc-code-size) / 1.6 var(--dc-code-font);
+	--dc-body: var(--dc-weight-regular) var(--dc-size-text) / var(--dc-leading-body) var(--dc-sans);
+
+	/* Layout rhythm. Keep optical adjustments and native hit slop local. */
+	--dc-space-1: 4px;
+	--dc-space-2: 8px;
+	--dc-space-3: 12px;
+	--dc-space-4: 16px;
+	--dc-space-6: 24px;
+	--dc-icon: 16px;
+	--dc-icon-mini: calc(var(--dc-icon) - 3px);
+	--dc-icon-small: calc(var(--dc-icon) - 2px);
+	--dc-icon-inline: calc(var(--dc-icon) - 1px);
+	--dc-icon-tool: calc(var(--dc-icon) + 1px);
+	--dc-icon-large: calc(var(--dc-icon) + 2px);
+	--dc-icon-feature: calc(var(--dc-icon) + 3px);
+	--dc-icon-action: calc(var(--dc-icon) + 4px);
+	--dc-radius: 10px;
+	--dc-radius-disclosure: max(0px, var(--dc-radius) - 4px);
+	--dc-radius-tight: max(0px, var(--dc-radius) - 3px);
+	--dc-radius-small: max(0px, var(--dc-radius) - 2px);
+	--dc-radius-row: max(0px, var(--dc-radius) - 1px);
+	--dc-radius-inset: calc(var(--dc-radius) + 1px);
+	--dc-radius-panel: calc(var(--dc-radius) + 2px);
+	--dc-radius-block: calc(var(--dc-radius) + 3px);
+	--dc-radius-section: calc(var(--dc-radius) + 4px);
+	--dc-radius-popup: calc(var(--dc-radius) + 5px);
+	--dc-radius-card: calc(var(--dc-radius) + 6px);
+	--dc-radius-dialog: calc(var(--dc-radius) + 9px);
+	--dc-radius-inline: max(0px, var(--dc-radius) - 5px);
+	--dc-key-radius: 99px;
+	--dc-control: 32px;
+	--dc-touch-control: 42px;
+	--dc-touch-target: 44px;
+	--dc-touch-row: 48px;
+	--dc-control-height: var(--dc-control);
+	--dc-field-padding: 6px 10px;
+	--dc-button-block: 6px;
+	--dc-button-inline: 14px;
+	--dc-button-padding: var(--dc-button-block) var(--dc-button-inline);
+	--dc-button-stroke: inset 0 0 0 1px var(--dc-border);
+
+	/* Grouped rows, settings, access and Inbox */
+	--dc-group-radius: var(--dc-radius-section);
+	--dc-row-min: 36px;
+	--dc-row-inset: 14px;
+	--dc-row-gap: 10px;
+	--dc-row-padding: 7px;
+	--dc-indent: 24px;
+	--dc-settings-width: 665px;
+	--dc-group-surface: light-dark(#f7f7f7, #222);
+	--dc-group-canvas: light-dark(#fff, #191919);
+	--dc-group-separator: var(--dc-line);
+	--dc-group-sub: light-dark(#646464, #a5a5a5);
+	--dc-group-soft: var(--dc-tint-low);
+	--dc-group-hover: var(--dc-tint-low);
+	--dc-group-nav: light-dark(#f5f5f5, #131313);
+	--dc-group-selected: light-dark(#00000010, #ffffff15);
+	--dc-tab-selected: light-dark(#fff, #393939);
+	--dc-tab-shadow: 0 1px 4px #0002;
+	--dc-inbox-selected: light-dark(#0000000e, #ffffff10);
+	--dc-initial-fill: light-dark(#e5e1dc, #45403c);
+	--dc-initial-ink: light-dark(#604b33, #e7d7c4);
+	--dc-positive-ink: light-dark(#23673e, #93d7ab);
+	--dc-positive-fill: light-dark(#26864c16, #63c78618);
+
+	/* Workspace, documents and viewers. The host resolves title-bar clearances. */
+	--dc-tree-row: 30px;
+	--dc-band: 40px;
+	--dc-view-inset: min(7vw, var(--dc-space-6));
+	--dc-view-target: 30px;
+	--dc-view-band: max(var(--dc-band), calc(var(--dc-view-target) + 9px));
+	--dc-measure: 680px;
+	--dc-paper-fill: light-dark(#f6f6f6, #222);
+	--dc-muted: light-dark(#696969, #a8a8a8);
+	--dc-dim: light-dark(#666, #999);
+	--dc-drop: light-dark(#345e91, #9ec3ed);
+	--dc-drop-fill: light-dark(#5798e51f, #a2cfff13);
+	--dc-code-highlight: light-dark(#e9f3ff, #243044);
+
+	/* Navigation */
+	--dc-rail-width: 296px;
+	--dc-rail-compact: 48px;
+	--dc-rail-row: 30px;
+	--dc-rail-group-gap: 15px;
+	--dc-rail-tool: calc(var(--dc-rail-row) + 1px);
+	--dc-rail-menu-row: 29px;
+	--dc-rail-bg: light-dark(#f5f5f5, #212121);
+	--dc-rail-text: light-dark(#373737, #d0d0d0);
+	--dc-rail-muted: light-dark(#646464, #9c9c9c);
+	--dc-rail-over: var(--dc-tint-low);
+	--dc-rail-selected: light-dark(#e5e5e5, #323232);
+	--dc-rail-edge: light-dark(#0001, #ffffff10);
+	--dc-rail-unread: light-dark(#2670bd, #86b6f6);
+	--dc-avatar: #e9a23a;
+	--dc-avatar-ink: white;
+	--dc-rail-menu: light-dark(#fdfdfd, #2b2b2b);
+	--dc-rail-menu-edge: light-dark(#0000001a, #ffffff17);
+	--dc-rail-menu-rule: light-dark(#00000016, #ffffff17);
+	--dc-rail-menu-shadow: 0 8px 24px #0002, 0 2px 5px #0001;
+	--dc-phone-tab: light-dark(#efefef, #303030);
+	--dc-phone-rail: light-dark(#f6f6f6, #212121);
+	--dc-phone-selected: light-dark(#e7e7e7, #343434);
+
+	/* Conversation, activity and Steps */
+	--dc-transcript-width: 736px;
+	--dc-transcript-inset: var(--dc-space-4);
+	--dc-column: calc(var(--dc-transcript-width) + 2 * var(--dc-transcript-inset));
+	--dc-transcript-tail: 40px;
+	--dc-own-wide: 70%;
+	--dc-own-narrow: 88%;
+	--dc-own-phone: 87%;
+	--dc-bubble: light-dark(#f1f1f1, #303030);
+	--dc-bubble-radius: 22px;
+	--dc-bubble-block: 10px;
+	--dc-bubble-inline: var(--dc-space-4);
+	--dc-phone-bubble-radius: calc(var(--dc-bubble-radius) - 3px);
+	--dc-phone-bubble-padding: calc(var(--dc-bubble-block) - 1px) calc(var(--dc-bubble-inline) - 2px);
+	--dc-quote-rule: light-dark(#909090, #828282);
+	--dc-quote-border: 3px solid var(--dc-quote-rule);
+	--dc-quote-ink: light-dark(#606060, #bcbcbc);
+	--dc-code-bg: light-dark(#f6f6f6, #232323);
+	--dc-spinner: light-dark(#686868, #bcbcbc);
+	--dc-jump-shadow: 0 2px 8px #0001;
+	--dc-summary-height: var(--dc-control);
+	--dc-step-row: 35px;
+	--dc-step-inset: 32px;
+	--dc-step-guide: 9px;
+	--dc-step-gap: 10px;
+
+	/* Composer, picker and attachments */
+	--dc-composer: light-dark(#f5f5f5, #363636);
+	--dc-composer-radius: 22px;
+	--dc-phone-composer-radius: calc(var(--dc-composer-radius) + 2px);
+	--dc-composer-inset: var(--dc-space-2);
+	--dc-phone-composer-inset: 7px;
+	--dc-composer-button: 28px;
+	--dc-composer-touch: 36px;
+	--dc-composer-gap: var(--dc-space-2);
+	--dc-send: light-dark(#181818, white);
+	--dc-send-ink: light-dark(white, #232323);
+	--dc-picker: light-dark(white, #272727);
+	--dc-picker-shadow: 0 10px 36px #0004, 0 2px 6px #0002;
+	--dc-tile: clamp(76px, 18dvh, 122px);
+	--dc-tile-edge: light-dark(#0002, #fff2);
+	--dc-remove: light-dark(#ddd, #aaa);
+	--dc-remove-hover: white;
+	--dc-remove-ink: #222;
+	/* These two lengths also drive uploaded-file layout in attachment-sent.tsx. */
+	--dc-thumbnail-size: 80px;
+	--dc-thumbnail-gap: var(--dc-space-2);
+	--dc-thumbnail-pitch: calc(var(--dc-thumbnail-size) + var(--dc-thumbnail-gap));
+	--dc-file-drop-tint: light-dark(rgb(195 218 250 / 60%), rgb(26 54 97 / 56%));
+	--dc-file-drop-edge: light-dark(#b9d2f3, #294675);
+	--dc-file-drop-fill: light-dark(#c4dcfc, #203b68);
+	--dc-file-drop-ink: light-dark(#163d70, #e1ecff);
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--dc-line: light-dark(#00000040, #ffffff47);
+	}
+}
+@media (pointer: coarse) {
+	:root {
+		--dc-control-height: var(--dc-touch-control);
+		--dc-row-min: var(--dc-touch-row);
+		--dc-summary-height: 40px;
+		/* Smaller editable text can zoom the viewport on iOS. */
+		--dc-input-size: var(--dc-touch-input);
+	}
+}
+@media (width < 48rem), (pointer: coarse) {
+	:root {
+		--dc-view-target: var(--dc-touch-target);
+	}
+}

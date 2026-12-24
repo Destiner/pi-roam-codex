@@ -1,25 +1,25 @@
 /* Project and Thing settings keep Pi's two-pane and drawer layouts, including
    the space reserved for overlay scrollbars and loading/permission states. */
 :is([data-things-workspace-settings], [data-things-thing-settings], [data-coding-inbox] > :has(> [data-things-head])) {
-	max-inline-size: 665px;
+	max-inline-size: var(--dc-settings-width);
 }
 [data-things-workspace-settings] {
-	--dc-row-indent: 24px;
+	--dc-row-indent: var(--dc-indent);
 	gap: 0;
 }
 [data-things-thing-settings] {
 	/* A kind supplies its own settings panel. These are the surrounding rows. */
 	& > :is([data-things-head], [data-things-manage], [data-things-from-line], [data-things-settings-up]),
 	& > div:has(> ul > li > [data-things-where-it-lives]) {
-		--semantic-dimension-size-icon: 16px;
-		--semantic-typography-ui-primary: 400 14px / 1.42 var(--dc-sans);
-		--semantic-typography-ui-secondary: 400 13px / 1.44 var(--dc-sans);
+		--semantic-dimension-size-icon: var(--dc-icon);
+		--semantic-typography-ui-primary: var(--dc-type-row);
+		--semantic-typography-ui-secondary: var(--dc-type-row-detail);
 	}
 	/* Native negative margins join flat separators. Here each group has its own edge. */
 	& > [data-settings-drawer-head]:has(+ [data-things-from-line]),
 	& > [data-things-from-line="hide"],
 	& > div:has(> ul > li > [data-things-where-it-lives]) {
-		margin-block-end: 4px;
+		margin-block-end: var(--dc-space-1);
 	}
 }
 /* PageHeader has a single title (sometimes an editor), followed by the
@@ -35,8 +35,11 @@
 	align-self: flex-start;
 }
 [data-things-head] > div {
+	& > :not(:first-child),
+	& [data-providers-status] {
+		font: var(--dc-weight-regular) var(--dc-size-ui) / var(--dc-leading-row) var(--dc-sans);
+	}
 	& > :not(:first-child) {
-		font: 400 13px / 1.42 var(--dc-sans);
 		min-inline-size: 0;
 		overflow-wrap: anywhere;
 	}
@@ -44,15 +47,12 @@
 		color: var(--dc-quiet);
 		margin: 0;
 	}
-	& [data-providers-status] {
-		font: 400 13px / 1.42 var(--dc-sans);
-	}
 }
 [data-things-row-sheet] > [class$="_row_sheet_head"] {
-	--semantic-dimension-size-icon: 16px;
+	--semantic-dimension-size-icon: var(--dc-icon);
 	padding-inline-start: 0;
 	& > [class$="_row_sheet_icon"] {
-		border-radius: 7px;
+		border-radius: var(--dc-radius-tight);
 		color: var(--dc-quiet);
 	}
 	& [class$="_row_sheet_headText"]:has([data-mcp-status]) > :is(h2, span) {
@@ -62,7 +62,7 @@
 }
 [data-things-row-sheet] > div > div:has(> :is(h2, [data-things-row-rename]) + span) {
 	& > :first-child {
-		font: 550 17px / 1.4 var(--dc-sans);
+		font: var(--dc-weight-heading) var(--dc-size-subtitle) / var(--dc-leading-compact) var(--dc-sans);
 		letter-spacing: -0.015em;
 	}
 }
@@ -118,7 +118,7 @@
 @container dc-heading (inline-size < 21rem) {
 	[data-things-head] > div > :nth-child(2),
 	[data-things-head] > div [data-providers-status] {
-		font-size: 12px;
+		font-size: var(--dc-size-caption);
 	}
 	/* Don't force a long server name and its live status side by side. */
 	[data-things-row-sheet] > div > div[class$="_row_sheet_headText"]:has(> span > [data-mcp-status]) {
@@ -134,23 +134,23 @@
 	[data-things-head] {
 	align-items: center;
 	gap: 11px;
-	padding: 10px 0 12px;
+	padding: 10px 0 var(--dc-space-3);
 	&[data-settings-drawer-head] {
 		border-block-end: 0;
 	}
 	& > span:first-child {
 		inline-size: 40px;
 		block-size: 40px;
-		border-radius: 11px;
-		background: var(--dc-pf-soft);
+		border-radius: var(--dc-radius-inset);
+		background: var(--dc-group-soft);
 		color: var(--dc-ink);
 	}
 	& > :where(span:first-child) svg {
-		width: 19px;
-		height: 19px;
+		width: var(--dc-icon-feature);
+		height: var(--dc-icon-feature);
 	}
 	& :is([data-things-name], [data-things-rename]) {
-		font: 550 21px / 1.32 var(--dc-sans);
+		font: var(--dc-weight-heading) var(--dc-size-page) / 1.32 var(--dc-sans);
 		letter-spacing: -0.025em;
 		color: var(--dc-ink);
 	}
@@ -160,7 +160,7 @@
 		text-align: start;
 	}
 	& :is([data-things-rename-open], [data-things-rename]):focus-visible {
-		outline: 2px solid var(--dc-ring);
+		outline: var(--dc-focus);
 		outline-offset: 3px;
 	}
 }
@@ -170,21 +170,21 @@
 }
 :is([data-things-workspace-settings], [data-things-thing-settings]) > h3,
 :is([data-things-share-actions], div:has(> div > [data-things-share-list])) > h3 {
-	color: var(--dc-pf-sub);
-	font: 500 13px / 1.44 var(--dc-sans);
-	padding: 23px 2px 8px;
+	color: var(--dc-group-sub);
+	font: var(--dc-weight-label) var(--dc-size-ui) / 1.44 var(--dc-sans);
+	padding: 23px 2px var(--dc-space-2);
 	letter-spacing: -0.005em;
 	margin: 0;
 }
 [data-things-list] {
 	& :is([data-things-from], [data-things-not-in-effect]) {
 		margin-inline-start: 3px;
-		font: 400 12px / 1.4 var(--dc-sans);
-		color: var(--dc-pf-sub);
+		font: var(--dc-type-caption);
+		color: var(--dc-group-sub);
 	}
 	& [data-things-row-more] svg {
-		inline-size: 16px;
-		block-size: 16px;
+		inline-size: var(--dc-icon);
+		block-size: var(--dc-icon);
 	}
 	& [data-things-row-more]:is(:hover, [data-popup-open]) {
 		color: var(--dc-ink);
@@ -192,7 +192,7 @@
 	}
 	& li:has(> [data-things-row-more]:is(:hover, [data-popup-open])) > button:first-child,
 	& li > button[aria-expanded="true"]:is([data-things-kind-group], [data-things-interface-group]) {
-		background: var(--dc-pf-soft);
+		background: var(--dc-group-hover);
 	}
 }
 /* Keep the surrounding copy on the same UI font as the grouped rows. */
@@ -204,7 +204,7 @@
 		[data-things-revoke],
 		[data-things-move-report]
 	) {
-	--semantic-typography-primary: 400 14px / 1.5 var(--dc-sans);
+	--semantic-typography-primary: var(--dc-type-description);
 }
 /* A workspace can expose the list without granting Share. Do not depend on
    an Add or Invite button being present to lay out the people or their roles. */
@@ -216,32 +216,14 @@
 	}
 }
 :is([data-things-share-links], div:has(> [data-things-share-list])) > div > h3 {
-	font: 510 14px / 1.4 var(--dc-sans);
+	font: 510 var(--dc-size-text) / var(--dc-leading-compact) var(--dc-sans);
 	letter-spacing: -0.01em;
 	margin: 0;
 	color: var(--dc-ink);
 }
 [data-things-share-actions] :is([data-things-add-people], [data-things-invite-open]) {
-	border-radius: var(--dc-key-radius);
-	min-block-size: var(--dc-unit);
-	font: 500 13px / 1.4 var(--dc-sans);
-	padding: 6px 13px;
+	font: var(--dc-type-option);
 	gap: 6px;
-}
-[data-things-share-actions] [data-things-add-people][data-semantic="neutral"] {
-	color: var(--dc-inverse);
-	background: var(--dc-action);
-}
-[data-things-share-actions] [data-things-add-people]:enabled:hover {
-	opacity: 0.87;
-}
-[data-things-share-actions] [data-things-invite-open][data-semantic="neutral"] {
-	background: none;
-	box-shadow: inset 0 0 0 1px var(--dc-border);
-	color: var(--dc-ink);
-}
-[data-things-share-actions] [data-things-invite-open]:enabled:hover {
-	background: var(--dc-pf-soft);
 }
 /* The native scroll gutter costs a second inset even on a single owner.
    Frame the scroller itself; a scrollbar only consumes space inside it. */
@@ -251,9 +233,9 @@
 	box-sizing: border-box;
 	inline-size: 100%;
 	&:has(> [data-things-share]:not(:empty)) {
-		background: var(--dc-pf-surface);
-		border: 1px solid var(--dc-pf-separator);
-		border-radius: var(--dc-pref-r);
+		background: var(--dc-group-surface);
+		border: 1px solid var(--dc-group-separator);
+		border-radius: var(--dc-group-radius);
 	}
 	& > ul[data-things-share]:not(:empty) {
 		border: 0;
@@ -266,12 +248,12 @@
 		white-space: normal;
 		overflow-wrap: anywhere;
 		text-align: end;
-		padding-block: 4px;
+		padding-block: var(--dc-space-1);
 	}
 	& > span:nth-child(2) {
 		white-space: normal;
 		overflow-wrap: anywhere;
-		padding-block: 4px;
+		padding-block: var(--dc-space-1);
 	}
 }
 [data-things-share] [data-things-share-row] > span:first-child {
@@ -281,17 +263,17 @@
 [data-things-share] [data-person-initial] {
 	inline-size: 22px;
 	block-size: 22px;
-	font: 500 11px / 1.4 var(--dc-sans);
-	background: light-dark(#e5e1dc, #45403c);
-	color: light-dark(#604b33, #e7d7c4);
+	font: var(--dc-weight-label) var(--dc-size-badge) / var(--dc-leading-compact) var(--dc-sans);
+	background: var(--dc-initial-fill);
+	color: var(--dc-initial-ink);
 }
 [data-things-share-here] [data-person-initial] + [role="img"] {
 	inline-size: 7px;
 	block-size: 7px;
-	box-shadow: 0 0 0 1.5px var(--dc-pf-surface);
+	box-shadow: 0 0 0 1.5px var(--dc-group-surface);
 }
 [data-things-invite-to] {
-	font: 500 14px / 1.45 var(--dc-sans);
+	font: var(--dc-weight-label) var(--dc-size-text) / var(--dc-leading-ui) var(--dc-sans);
 	overflow-wrap: anywhere;
 	margin: 0 0 10px;
 	color: var(--dc-ink);
@@ -317,7 +299,7 @@
 }
 @media (width < 48rem), (pointer: coarse) {
 	[data-things-share-actions] :is([data-things-add-people], [data-things-invite-open]) {
-		min-block-size: 44px;
+		min-block-size: var(--dc-touch-target);
 		padding-inline: 10px;
 	}
 }

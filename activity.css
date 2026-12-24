@@ -16,7 +16,7 @@
 }
 [data-transcript] :is([data-transcript-activity], [data-transcript-step-row], [data-transcript-thought-row])::before {
 	inset-inline: -4px;
-	border-radius: 8px;
+	border-radius: var(--dc-radius-small);
 }
 [data-transcript]
 	button:is([data-transcript-activity], [data-transcript-step-row], [data-transcript-thought-row]):is(
@@ -39,8 +39,8 @@
 }
 [data-transcript] [data-transcript-thought] {
 	border-inline-start: 1px solid var(--dc-edge);
-	margin-inline-start: 8px;
-	padding-inline-start: 16px;
+	margin-inline-start: var(--dc-space-2);
+	padding-inline-start: var(--dc-space-4);
 }
 /* Compact consecutive tool calls without tightening the surrounding messages. */
 [data-transcript]
@@ -55,19 +55,13 @@
 	) {
 	padding-block: 2px;
 }
-[data-transcript] {
-	--dc-summary-height: 32px;
-	@media (pointer: coarse) {
-		--dc-summary-height: 40px;
-	}
-}
 [data-transcript] :is([data-transcript-step-row], [data-transcript-activity], [data-transcript-thought-row]) {
 	--semantic-dimension-size-large: var(--dc-summary-height);
 }
 /* When a run is done, the disclosure sits immediately after its words. Only the
    latest item sizes the row, even when the ticker mounts old steps on hover. */
 [data-transcript] [data-transcript-activity][data-value="done"] {
-	gap: 4px;
+	gap: var(--dc-space-1);
 }
 [data-transcript] [data-transcript-activity][data-value="done"] > span:first-child {
 	display: flex;
@@ -120,7 +114,7 @@
 	max-inline-size: 100%;
 	min-block-size: var(--dc-summary-height);
 	padding: 0;
-	border-radius: 6px;
+	border-radius: var(--dc-radius-disclosure);
 	background: transparent;
 	color: var(--dc-quiet);
 	font: var(--dc-body);
@@ -192,15 +186,15 @@
 		& > [data-icon-button] {
 			inline-size: var(--dc-summary-height);
 			block-size: var(--dc-summary-height);
-			padding-inline-start: 4px;
+			padding-inline-start: var(--dc-space-1);
 			justify-content: flex-start;
 			color: inherit;
 			&::before {
 				background: transparent;
 			}
 			& > svg:only-child {
-				width: 16px;
-				height: 16px;
+				width: var(--dc-icon);
+				height: var(--dc-icon);
 				color: inherit;
 				mask-position: var(--dc-chevron-position);
 			}
@@ -231,7 +225,7 @@
 	justify-self: start;
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: var(--dc-space-2);
 	min-width: 0;
 	max-width: 100%;
 	min-block-size: var(--dc-summary-height);
@@ -239,7 +233,7 @@
 	border: 0;
 	padding: 0;
 	margin: 0;
-	border-radius: 6px;
+	border-radius: var(--dc-radius-disclosure);
 	font: var(--dc-body);
 	cursor: pointer;
 	color: var(--dc-quiet);
@@ -252,6 +246,8 @@
 }
 [data-transcript] [data-dc-work] svg {
 	flex: none;
+	inline-size: var(--dc-icon);
+	block-size: var(--dc-icon);
 }
 [data-transcript] [data-dc-work] svg:last-child {
 	margin-inline-start: -4px;
@@ -264,7 +260,7 @@
 	color: var(--dc-ink);
 }
 [data-transcript] [data-dc-work]:focus-visible {
-	outline: 2px solid var(--semantic-color-focus-ring);
+	outline: var(--dc-focus-width) solid var(--semantic-color-focus-ring);
 	outline-offset: 2px;
 }
 [data-transcript]
@@ -317,16 +313,16 @@
 }
 [data-transcript] [data-transcript-activity][data-active] [data-semantic] > svg {
 	display: inline-block;
-	inline-size: 16px;
-	block-size: 16px;
-	margin-inline-end: 8px;
+	inline-size: var(--dc-icon);
+	block-size: var(--dc-icon);
+	margin-inline-end: var(--dc-space-2);
 }
 /* Expand Pi's own one-item wheel into a static list. Its button still opens
    Steps. No nested scrolling, elapsed time, or duplicated command text. */
 [data-transcript] [data-transcript-activity][data-active]:has(~ [data-dc-work][aria-expanded="true"]) {
 	margin-block: 6px;
-	margin-inline: 9px 0;
-	padding-inline-start: 22px;
+	margin-inline: var(--dc-step-guide) 0;
+	padding-inline-start: calc(var(--dc-step-inset) - var(--dc-step-guide) - 1px);
 	border-inline-start: 1px solid var(--dc-keyline);
 	min-inline-size: 0;
 	block-size: auto;
@@ -347,19 +343,19 @@
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) > span:last-child {
 	align-self: end;
-	height: 35px;
+	height: var(--dc-step-row);
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]):not(:hover, :focus-visible) > span:last-child {
 	opacity: 0;
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [class*="ticker-module_item__"] {
-	block-size: 35px;
-	line-height: 35px;
+	block-size: var(--dc-step-row);
+	line-height: var(--dc-step-row);
 	animation: none;
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [data-semantic] > svg {
-	margin-block-start: calc((1lh - 16px) / 2);
-	margin-inline-end: 10px;
+	margin-block-start: calc((1lh - var(--dc-icon)) / 2);
+	margin-inline-end: var(--dc-step-gap);
 }
 [data-transcript] [data-transcript-activity]:has(~ [data-dc-work]):hover [data-semantic="neutral"]:not(:hover) {
 	color: var(--dc-quiet);

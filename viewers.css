@@ -1,12 +1,8 @@
 /* Quiet. One inset inside the pane; never apply it to the widget frame or a
    custom viewer. Leave the host scroller and Pi's mounted/hidden tabs alone. */
-:root {
-	--dc-view-inset: min(7vw, 24px);
-	--dc-view-target: 30px;
-}
 [data-files-pane-file] [data-files-file] > [role="alert"],
 [data-files-pane-file] :is([data-files-status="loading"], [data-files-status="failed"]) > :first-child {
-	font: 400 13px / 1.5 var(--dc-sans);
+	font: var(--dc-type-detail);
 	padding: 12px var(--dc-view-inset);
 	overflow-wrap: anywhere;
 }
@@ -23,12 +19,12 @@
 }
 [data-files-file] [data-files-picture-open] {
 	margin-inline: auto;
-	border-radius: 12px;
+	border-radius: var(--dc-radius-panel);
 	& [data-files-image] {
 		border-radius: inherit;
 	}
 	&:focus-visible {
-		outline: 2px solid var(--dc-ring);
+		outline: var(--dc-focus);
 		outline-offset: 3px;
 	}
 }
@@ -37,15 +33,15 @@
 	margin-inline: auto;
 }
 :is([data-files-viewer=""], [data-transcript-viewer=""]) button[data-icon-button] {
-	--semantic-dimension-size-icon: 18px;
+	--semantic-dimension-size-icon: var(--dc-icon-large);
 	border-radius: 50%;
 }
 [data-files-pane-file] [data-files-foot] button {
-	border-radius: 8px;
+	border-radius: var(--dc-radius-small);
 	min-block-size: var(--dc-view-target);
 	& svg {
-		inline-size: 16px;
-		block-size: 16px;
+		inline-size: var(--dc-icon);
+		block-size: var(--dc-icon);
 	}
 }
 [data-files-pane-file] [data-files-foot] [data-files-viewers] {
@@ -64,18 +60,18 @@ div:is([data-markdown-documents-view], [data-markdown-documents-editing], [data-
 	/* The first child is Pi's bar, sticky for the reader and editor. */
 	& > div:first-child:not(:empty) {
 		flex: none;
-		min-block-size: max(var(--dc-band), calc(var(--dc-view-target) + 9px));
-		gap: 4px;
-		padding: 4px 9px;
+		min-block-size: var(--dc-view-band);
+		gap: var(--dc-space-1);
+		padding: var(--dc-space-1) 9px;
 		background: var(--dc-canvas);
 		border-block-end: 1px solid var(--dc-keyline);
-		font: 450 13px / 1.4 var(--dc-sans);
-		--semantic-dimension-size-icon: 16px;
+		font: var(--dc-type-action);
+		--semantic-dimension-size-icon: var(--dc-icon);
 	}
 	& > div:first-child button[data-hierarchy] {
 		min-block-size: var(--dc-view-target);
-		padding: 5px 12px;
-		font: 470 13px / 1.4 var(--dc-sans);
+		padding: 5px var(--dc-space-3);
+		font: 470 var(--dc-size-ui) / var(--dc-leading-compact) var(--dc-sans);
 		border-radius: var(--dc-key-radius);
 	}
 	& > div:first-child button[data-hierarchy="tertiary"]:not([data-markdown-documents-comment]) {
@@ -86,7 +82,7 @@ div:is([data-markdown-documents-view], [data-markdown-documents-editing], [data-
 		}
 	}
 	& > div:first-child button:focus-visible {
-		outline: 2px solid var(--dc-ring);
+		outline: var(--dc-focus);
 		outline-offset: 1px;
 	}
 }
@@ -94,29 +90,26 @@ div:is([data-markdown-documents-view], [data-markdown-documents-editing], [data-
    The errors label inherits its semantic negative color from Pi. */
 [data-html-widgets-view] {
 	& [data-html-widgets-version] {
-		font: 460 13px / 1.4 var(--dc-sans);
+		font: 460 var(--dc-size-ui) / var(--dc-leading-compact) var(--dc-sans);
 		color: var(--dc-ink);
 		font-variant-numeric: tabular-nums;
 	}
 	& > div:first-child button:is([data-html-widgets-older], [data-html-widgets-newer]) {
 		min-inline-size: var(--dc-view-target);
 		inline-size: var(--dc-view-target);
-		border-radius: 9px;
+		border-radius: var(--dc-radius-row);
 		padding: 0;
 		& svg {
-			inline-size: 16px;
-			block-size: 16px;
+			inline-size: var(--dc-icon);
+			block-size: var(--dc-icon);
 		}
 	}
 	& [data-html-widgets-errors] {
 		margin-inline-start: auto;
-		font: 450 12px / 1.4 var(--dc-sans);
+		font: var(--dc-type-hint);
 	}
 }
 @media (width < 48rem), (pointer: coarse) {
-	:root {
-		--dc-view-target: 44px;
-	}
 	[data-files-pane-file] [data-files-foot] :is([data-files-download], [data-files-file-menu-button]) {
 		min-inline-size: var(--dc-view-target);
 	}

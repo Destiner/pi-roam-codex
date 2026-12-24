@@ -142,7 +142,7 @@ function TileView({ field, tile }: { field: HTMLElement; tile: Tile }) {
 		<div data-dc-tile="" hidden={!loaded} title={file.name}>
 			<img src={src} alt={file.name} draggable={false} onLoad={() => ready(true)} onError={() => ready(false)} />
 			<button type="button" disabled={disabled || readOnly} aria-label={`Remove ${file.name}`} onClick={remove}>
-				<CloseIcon size={14} />
+				<CloseIcon />
 			</button>
 		</div>
 	);

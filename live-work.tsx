@@ -21,9 +21,9 @@ export function WorkToggle({ root }: { root: Element }) {
 	}, [root]);
 	return (
 		<button type="button" data-dc-work="" aria-expanded={expanded} onClick={() => setExpanded((open) => !open)}>
-			<TerminalIcon size={16} />
+			<TerminalIcon />
 			<span dir="auto">{label}</span>
-			<ChevronRightIcon size={16} />
+			<ChevronRightIcon />
 		</button>
 	);
 }

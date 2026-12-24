@@ -2,7 +2,7 @@
 import { Tooltip } from "@earendil-works/elanor-react";
 import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
 import type { ProviderRows } from "@earendil-works/pi-roam/v1/providers";
-import { CheckIcon, KeyboardArrowDownIcon, Popover, usePopup, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { KeyboardArrowDownIcon, Popover, usePopup, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import type { ModelPickerHandle } from "@earendil-works/pi-roam/v1/web/providers";
 import {
 	isValidElement,
@@ -17,6 +17,7 @@ import {
 
 import { ModelPreferences } from "./contract.web.ts";
 import { Hint, HintPopup } from "./hint.tsx";
+import { RadioChoice } from "./radio-choice.tsx";
 
 type Data = {
 	models: readonly ProviderRows[];
@@ -70,7 +71,7 @@ export function Picker({ models, value, onChange, picker }: Data) {
 				<Popover.Trigger data-dc-trigger="" aria-label={`Model: ${name}${effort ? `, effort: ${effort}` : ""}`}>
 					<span>{name}</span>
 					{effort && <span>{effort}</span>}
-					<KeyboardArrowDownIcon size={13} />
+					<KeyboardArrowDownIcon />
 				</Popover.Trigger>
 			</Hint>
 			<Popover.Portal>
@@ -92,27 +93,15 @@ export function Picker({ models, value, onChange, picker }: Data) {
 							<fieldset>
 								<legend>Reasoning effort</legend>
 								{THINKING_LEVELS.map((level, i) => (
-									<label key={level}>
-										<input
-											type="radio"
-											name={`${id}-effort`}
-											checked={value.thinking === level}
-											onChange={() => onChange({ ...value, thinking: level })}
-										/>
-										<span data-dc-meter="" aria-hidden="true">
-											{[1, 2, 3, 4].map((n) => (
-												<b
-													key={n}
-													style={{
-														height: 3 * n,
-														opacity: n <= Math.ceil((i * 4) / (THINKING_LEVELS.length - 1)) ? 1 : 0.28,
-													}}
-												/>
-											))}
-										</span>
+									<RadioChoice
+										key={level}
+										name={`${id}-effort`}
+										checked={value.thinking === level}
+										onChange={() => onChange({ ...value, thinking: level })}
+									>
+										<EffortMeter level={i} />
 										{labels[level]}
-										<CheckIcon />
-									</label>
+									</RadioChoice>
 								))}
 							</fieldset>
 						)}
@@ -120,6 +109,18 @@ export function Picker({ models, value, onChange, picker }: Data) {
 				</Popover.Positioner>
 			</Popover.Portal>
 		</Popover.Root>
+	);
+}
+
+const bars = [1, 2, 3, 4];
+function EffortMeter({ level }: { level: number }) {
+	const active = Math.ceil((level * bars.length) / (THINKING_LEVELS.length - 1));
+	return (
+		<span data-dc-meter="" aria-hidden="true">
+			{bars.map((bar) => (
+				<b key={bar} data-lit={bar <= active || undefined} />
+			))}
+		</span>
 	);
 }
 
@@ -179,22 +180,19 @@ function Catalog({ id, models, value, onChange }: Omit<Data, "picker"> & { id: s
 								handle={tips}
 								payload={`${row.name} · ${m.model}`}
 								render={
-									<label>
-										<input
-											type="radio"
-											name={`${id}-model`}
-											checked={row.provider === value?.provider && value.model === m.model}
-											onChange={() =>
-												onChange({
-													provider: row.provider,
-													model: m.model,
-													thinking: value?.thinking ?? "medium",
-												})
-											}
-										/>
+									<RadioChoice
+										name={`${id}-model`}
+										checked={row.provider === value?.provider && value.model === m.model}
+										onChange={() =>
+											onChange({
+												provider: row.provider,
+												model: m.model,
+												thinking: value?.thinking ?? "medium",
+											})
+										}
+									>
 										<span>{m.preference?.name || m.name || m.model}</span>
-										<CheckIcon />
-									</label>
+									</RadioChoice>
 								}
 							/>
 						))}

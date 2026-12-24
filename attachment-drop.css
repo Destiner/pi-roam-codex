@@ -2,8 +2,8 @@
 [data-attach-drop] > [data-attach-drop-scrim] {
 	align-items: center;
 	justify-content: center;
-	padding: 16px;
-	background: light-dark(rgb(195 218 250 / 60%), rgb(26 54 97 / 56%));
+	padding: var(--dc-space-4);
+	background: var(--dc-file-drop-tint);
 	pointer-events: none;
 	transition-duration: 120ms;
 
@@ -12,13 +12,13 @@
 		min-inline-size: 0;
 		max-inline-size: 100%;
 		box-sizing: border-box;
-		padding: 5px 12px;
+		padding: 5px var(--dc-space-3);
 		gap: 0;
-		border: 1px solid light-dark(#b9d2f3, #294675);
-		border-radius: 9px;
-		background: light-dark(#c4dcfc, #203b68);
-		color: light-dark(#163d70, #e1ecff);
-		font: 400 13px / 1.25 var(--dc-sans);
+		border: 1px solid var(--dc-file-drop-edge);
+		border-radius: var(--dc-radius-row);
+		background: var(--dc-file-drop-fill);
+		color: var(--dc-file-drop-ink);
+		font: var(--dc-weight-regular) var(--dc-size-ui) / 1.25 var(--dc-sans);
 		text-align: center;
 		overflow-wrap: anywhere;
 

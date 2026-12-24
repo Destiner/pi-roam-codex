@@ -38,6 +38,6 @@ This is a web-only plugin. It has no server or worker facet and stores no prefer
 
 Requires `pi.transcript`, `pi.providers`, `pi.coding`, `pi.sessions` and `pi.chrome`. Some styles rely on Pi’s current markup, and some labels are in English. Other plugins replacing the same title bar, transcript or composer components may conflict.
 
-[Maintenance and local checks](docs/maintenance.md) · [Changelog](CHANGELOG.md)
+[Design system and customization](docs/design-system.md) · [Maintenance and local checks](docs/maintenance.md) · [Changelog](CHANGELOG.md)
 
 This is an independent project, not an official Pi or OpenAI product. CSS selectors use short path fragments to identify Material Symbols supplied by Elanor. See the [third-party notice](third-party/elanor-icons/NOTICE) and [Apache 2.0 license](third-party/elanor-icons/LICENSE).
