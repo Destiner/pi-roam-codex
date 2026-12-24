@@ -210,9 +210,10 @@
 	max-inline-size: 100%;
 	max-block-size: 100%;
 }
-/* A second painted square stacks on top of the row's own hover. Keep
-   the native target and keyboard outline, brighten the glyph instead. */
+/* Inline row and queued-message actions brighten without a hover fill.
+   Keep the native target and keyboard outline. */
 :is(
+		[data-transcript-actions] > [data-transcript-action]:where(:enabled),
 		[data-command-menu] [data-command-more],
 		[data-coding-inbox-item] [data-coding-inbox-more],
 		[data-subagents-row] [data-icon-button],
