@@ -36,6 +36,9 @@ import "./requests.css";
 import "./activity.css";
 import "./sidebar.css";
 import "./narrow.css";
+import "./attachment-messages.css";
+import "./attachment-drop.css";
+import "./attachment-drafts.css";
 import "./rounded.css";
 
 export default defineFacet((host, self) => {
@@ -84,7 +87,7 @@ export function CopyOnly(props: AnswerFootProps) {
 /** Mount in this composer's controls, never another pane's. Keep the native row as a fallback. */
 export function SessionFooter(props: ComposerFooterViewProps) {
 	return (
-		<InlineChoice fallback={<props.BuiltIn {...props} location={null} figures={null} />}>
+		<InlineChoice location={props.location} fallback={<props.BuiltIn {...props} location={null} figures={null} />}>
 			<SessionPicker native={props.pickers} />
 		</InlineChoice>
 	);

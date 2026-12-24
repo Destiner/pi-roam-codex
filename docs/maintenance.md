@@ -40,6 +40,14 @@ Style the Search wrapper, not just its input. Keep the invalid border and focus 
 
 Back navigation has two forms: session Settings, Models, Share and Inbox use buttons; workspace Settings and Plugins use anchors. `controls.css` targets both with the same 13px label. Check long names, RTL, keyboard focus, and the 44px narrow target without restyling links in prose.
 
+## Attachments
+
+`attachment-drafts.tsx` runs inside Elanor’s shared `Composer.Root`, via `InlineChoice`. It observes the local file picker, paste and drop without taking over any event. A preview requires a matching batch of new upload chips in order (Pi 1.10 skips files over 25 MiB). `uploads.ts` replaces each landed chip in place with a fresh file mention. Keep this check in sync with Pi’s upload naming. The remove control uses the live chip ID and Elanor's one-unit chip range, not a filename or a DOM deletion. Preview URLs live only while the tile is mounted. A restored draft without the original browser file uses ordinary chips. Keep upload progress, failures, selection and permission warnings visible.
+
+`attachment-messages.css` covers native image grids and the more common uploaded file mentions. For the latter, `attachment-sent.tsx` uses the session footer’s `SessionLocation` to scope a conversation Read hold. Only visible or nearby committed own rows qualify. `attachment-source.ts` matches both entry IDs, author and every file mention in order. Pi 1.10’s `shownEntry` leaves an `emptied.type` marker in each expansion slot. Use the exact image slots with `AgentConversation.image`; never probe offsets, match by filename alone or fetch paths from message text. A small crop decorates the original quick-look button. The preview is the image in the message; opening the file still follows Pi's normal access checks. Missing images, unknown layouts, warnings and truncated messages keep their chips.
+
+Test an image-only message, repeated filenames, paste, both drop targets, Remove then Undo, a failed upload, a long caption, narrow panes and a switch of conversation. Check `attachment-drop.css` with file and mention drags: Pi owns the distinction, wording and drop handling.
+
 ## Transcript
 
 `data-transcript-user` with `data-align="start"` covers messages from people, agents, subagents and plugins, not ordinary assistant answers. Keep Pi’s sender label, optional Open button, outcome and Show more controls intact. Test a long sender, a queued pair sharing one note and a collapsed Markdown report with code.

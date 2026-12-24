@@ -3,8 +3,19 @@
 // the editor, commands, drops, initial choices, permissions and first send.
 import { createPortal } from "@earendil-works/pi-roam/v1/web";
 import { ModelPicker, type ModelPickerProps } from "@earendil-works/pi-roam/v1/web/providers";
+import { SessionLocation } from "@earendil-works/pi-roam/v1/web/sessions";
 import { Composer, type ComposerProps, type TranscriptColumnProps } from "@earendil-works/pi-roam/v1/web/transcript";
-import { cloneElement, isValidElement, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import {
+	type ComponentProps,
+	cloneElement,
+	isValidElement,
+	type ReactNode,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
+import { DraftPreviews } from "./attachment-drafts.tsx";
+import { SentPreviews } from "./attachment-sent.tsx";
 import { Picker } from "./picker.tsx";
 
 /** Contracts can be bundled separately, so compare the declared token names,
@@ -20,14 +31,15 @@ function withPicker(child: ReactNode) {
 	)
 		return child;
 	const { models, value, variant, onChange, onNone, returnFocus, ref } = footer.props;
-	if (variant !== "ghost" || !onChange || onNone || returnFocus || !models?.some((group) => group.models.length))
-		return child;
+	if (variant !== "ghost") return child;
+	const fallback = () => cloneElement(child, { footer: <InlineChoice fallback={footer} /> });
+	if (!onChange || onNone || returnFocus || !models?.some((group) => group.models.length)) return fallback();
 	// The native picker includes a warning when a previously chosen model is no longer offered.
 	if (
 		value &&
 		!models.some((row) => row.provider === value.provider && row.models.some((m) => m.model === value.model))
 	)
-		return child;
+		return fallback();
 	return cloneElement(child, {
 		footer: (
 			<InlineChoice fallback={footer}>
@@ -54,17 +66,36 @@ export function Column({ children }: TranscriptColumnProps) {
 }
 
 /** Each picker mounts in its own controls, including when panes coexist. */
-export function InlineChoice({ children, fallback }: { children: ReactNode; fallback: ReactNode }) {
-	const marker = useRef<HTMLSpanElement>(null);
+export function InlineChoice({
+	children,
+	fallback,
+	location,
+}: {
+	children?: ReactNode;
+	fallback: ReactNode;
+	location?: ReactNode;
+}) {
+	const marker = useRef<HTMLElement>(null);
 	const [controls, place] = useState<Element | null>(null);
 	useLayoutEffect(() => {
 		const panel = marker.current?.closest("[data-composer]");
 		place(panel?.querySelector("[data-composer-field] > :has([data-composer-send], [data-composer-stop])") ?? null);
 	}, []);
+	const field = controls?.parentElement;
+	const where =
+		isValidElement<ComponentProps<typeof SessionLocation>>(location) &&
+		typeof location.type === "function" &&
+		location.type.name === SessionLocation.name
+			? location.props
+			: undefined;
 	return (
 		<>
-			<span hidden ref={marker} data-dc-anchor="" />
-			{controls ? createPortal(<span data-dc-choice="">{children}</span>, controls) : fallback}
+			<i hidden ref={marker} data-dc-anchor="" />
+			{field && <DraftPreviews field={field} />}
+			{field && where?.conversation && (
+				<SentPreviews field={field} session={where.session} conversation={where.conversation} />
+			)}
+			{controls && children ? createPortal(<span data-dc-choice="">{children}</span>, controls) : fallback}
 		</>
 	);
 }

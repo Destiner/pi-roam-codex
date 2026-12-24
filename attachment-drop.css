@@ -1,0 +1,46 @@
+/* Keep the native drag state, translated label and pointer-transparent scrim. */
+[data-attach-drop] > [data-attach-drop-scrim] {
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: light-dark(rgb(195 218 250 / 60%), rgb(26 54 97 / 56%));
+	pointer-events: none;
+	transition-duration: 120ms;
+
+	& > :first-child {
+		flex: 0 1 auto;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		box-sizing: border-box;
+		padding: 5px 12px;
+		gap: 0;
+		border: 1px solid light-dark(#b9d2f3, #294675);
+		border-radius: 9px;
+		background: light-dark(#c4dcfc, #203b68);
+		color: light-dark(#163d70, #e1ecff);
+		font: 400 13px / 1.25 var(--dc-sans);
+		text-align: center;
+		overflow-wrap: anywhere;
+
+		& > svg {
+			display: none;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-attach-drop] > [data-attach-drop-scrim] {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	[data-attach-drop] > [data-attach-drop-scrim] {
+		background: Canvas;
+		& > :first-child {
+			border-color: Highlight;
+			background: Highlight;
+			color: HighlightText;
+		}
+	}
+}

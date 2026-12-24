@@ -1,0 +1,179 @@
+import type { SessionId } from "@earendil-works/pi-roam/v1";
+import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+import { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
+import { type EntryRecord, useAction, useHeld, useMe } from "@earendil-works/pi-roam/v1/web";
+import { useEffect, useEffectEvent } from "react";
+import { pictures, upload } from "./attachment-source.ts";
+
+const file = '[data-mention-type="pi.files.file"]';
+const own = '[data-transcript-user="own"][data-align="end"]:not([data-pending])';
+
+/** Keep only a small crop in long transcripts. The original button still opens Pi's quick look. */
+async function thumbnail(blob: Blob) {
+	const src = URL.createObjectURL(blob);
+	try {
+		const image = new Image();
+		image.src = src;
+		await image.decode();
+		const canvas = document.createElement("canvas");
+		canvas.width = canvas.height = 160;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const { naturalWidth: w, naturalHeight: h } = image;
+		const side = Math.min(w, h);
+		ctx.drawImage(image, (w - side) / 2, (h - side) / 2, side, side, 0, 0, 160, 160);
+		return await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve));
+	} catch {
+		return;
+	} finally {
+		URL.revokeObjectURL(src);
+	}
+}
+
+function display(message: HTMLElement, tiles: { button: HTMLElement; blob: Blob }[], signal: AbortSignal) {
+	const urls = tiles.map(({ button, blob }) => {
+		const url = URL.createObjectURL(blob);
+		button.style.setProperty("--dc-thumbnail", `url("${url}")`);
+		button.dataset.dcThumbnail = "";
+		return url;
+	});
+	const body = message.querySelector('[class*="message-module_body__"] > p:only-child');
+	const empty =
+		body &&
+		[...body.childNodes].every((node) =>
+			node instanceof HTMLElement ? node.hasAttribute("data-dc-thumbnail") : !node.textContent?.trim(),
+		);
+	const simple =
+		body &&
+		[...body.childNodes].every((node) => node instanceof HTMLElement || !/[ \t]{2}|\t/.test(node.textContent ?? ""));
+	message.dataset.dcUploads = empty ? "only" : simple ? "simple" : "caption";
+	// The buttons stay in the paragraph for selection, drag, keyboard and the native viewer.
+	const layout = () => {
+		const cols = Math.max(1, Math.floor((message.clientWidth + 8) / 88));
+		const rows = Math.ceil(tiles.length / cols);
+		message.style.setProperty("--dc-strip", `${88 * rows}px`);
+		tiles.forEach(({ button }, index) => {
+			const row = Math.floor(index / cols);
+			const right = Math.min(tiles.length, (row + 1) * cols) - index - 1;
+			button.style.setProperty("--dc-x", `${right * 88}px`);
+			button.style.setProperty("--dc-y", `${(row - rows) * 88}px`);
+		});
+	};
+	layout();
+	let frame = 0;
+	const resize = new ResizeObserver(() => {
+		cancelAnimationFrame(frame);
+		frame = requestAnimationFrame(layout);
+	});
+	resize.observe(message);
+	signal.addEventListener("abort", () => {
+		resize.disconnect();
+		cancelAnimationFrame(frame);
+		delete message.dataset.dcUploads;
+		message.style.removeProperty("--dc-strip");
+		tiles.forEach(({ button }, index) => {
+			delete button.dataset.dcThumbnail;
+			for (const key of ["--dc-thumbnail", "--dc-x", "--dc-y"]) button.style.removeProperty(key);
+			URL.revokeObjectURL(urls[index]);
+		});
+	});
+}
+
+export function SentPreviews({
+	field,
+	session,
+	conversation,
+}: {
+	field: HTMLElement;
+	session: SessionId;
+	conversation: ConversationKey;
+}) {
+	const me = useMe();
+	const person = me?.kind === "person" ? me.person : undefined;
+	const hold = useHeld(AgentConversation, { session, conversation }, [] as const);
+	const held = hold.kind === "ready" ? hold.held : undefined;
+	const read = held?.can.read;
+	const action = useAction(held);
+	const ask = useEffectEvent(action.overlap);
+	useEffect(() => {
+		const zone = field.closest("[data-attach-drop]");
+		if (!zone || !read || !person) return;
+		const active = new Map<HTMLElement, AbortController>();
+		function belongs(message: HTMLElement) {
+			return (
+				message.matches(own) &&
+				message.closest("[data-attach-drop]") === zone &&
+				message.closest("[data-transcript]")?.getAttribute("data-transcript") === conversation
+			);
+		}
+		async function show(message: HTMLElement) {
+			const row = message.closest<HTMLElement>("[data-row-key]");
+			const id = Number(row?.dataset.scrollAnchor?.split(":")[1]);
+			if (
+				!read ||
+				!person ||
+				!belongs(message) ||
+				!Number.isSafeInteger(id) ||
+				id <= 0 ||
+				row?.dataset.scrollAnchor !== `entry:${id}` ||
+				row.dataset.rowKey !== `e:${id}`
+			)
+				return;
+			const chips = [...message.querySelectorAll<HTMLElement>(file)];
+			const signal = active.get(message)?.signal;
+			if (!signal || !chips.some(upload)) return;
+			const result = await ask((ctx) => pictures(read, person, id as EntryRecord["id"], chips, signal, ctx));
+			if (signal.aborted || result.kind !== "done") return;
+			const tiles: { button: HTMLElement; blob: Blob }[] = [];
+			for (const picture of result.value) {
+				const blob = await thumbnail(picture.blob);
+				if (signal.aborted) return;
+				if (blob) tiles.push({ button: picture.button, blob });
+			}
+			if (tiles.length && belongs(message) && chips.every((chip) => message.contains(chip)))
+				display(message, tiles, signal);
+		}
+		const visible = new IntersectionObserver(
+			(entries) => {
+				for (const { target, isIntersecting } of entries) {
+					if (!isIntersecting || !(target instanceof HTMLElement)) continue;
+					visible.unobserve(target);
+					void show(target);
+				}
+			},
+			{ rootMargin: "160px" },
+		);
+		function track(node: Element) {
+			const message = node.closest<HTMLElement>(own);
+			if (!message || active.has(message) || !belongs(message)) return;
+			active.set(message, new AbortController());
+			visible.observe(message);
+		}
+		zone.querySelectorAll(`${file} [data-file-chip="place"]`).forEach(track);
+		const observer = new MutationObserver((records) => {
+			for (const record of records)
+				for (const node of record.addedNodes) {
+					if (!(node instanceof Element)) continue;
+					if (node.matches('[data-file-chip="place"]')) track(node);
+					else if (node.childElementCount) node.querySelectorAll('[data-file-chip="place"]').forEach(track);
+				}
+			for (const [message, controller] of active)
+				if (!zone.contains(message) || !belongs(message)) {
+					controller.abort();
+					visible.unobserve(message);
+					active.delete(message);
+				}
+		});
+		observer.observe(zone, {
+			childList: true,
+			subtree: true,
+			attributeFilter: ["data-transcript-user", "data-transcript"],
+		});
+		return () => {
+			observer.disconnect();
+			visible.disconnect();
+			for (const controller of active.values()) controller.abort();
+		};
+	}, [field, conversation, person, read]);
+	return null;
+}

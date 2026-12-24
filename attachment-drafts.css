@@ -1,0 +1,147 @@
+[data-composer-field] > [data-dc-previews] {
+	order: -1;
+	display: flex;
+	flex: none;
+	gap: 8px;
+	padding: 12px 12px 6px;
+	margin: -9px -8px 0;
+	border-start-start-radius: 22px;
+	border-start-end-radius: 22px;
+	overflow-x: auto;
+	overscroll-behavior-inline: contain;
+	scrollbar-width: thin;
+	&:not(:has([data-dc-tile]:not([hidden]))) {
+		display: none;
+	}
+}
+@media (pointer: coarse) {
+	[data-composer-field] > [data-dc-previews] {
+		margin: -7px -7px 0;
+	}
+}
+[data-dc-tile] {
+	position: relative;
+	flex: none;
+	inline-size: clamp(76px, 18dvh, 122px);
+	aspect-ratio: 1;
+	& > img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 10px;
+	}
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: 10px;
+		border: 1px solid light-dark(#0002, #fff2);
+		pointer-events: none;
+	}
+	& > button {
+		position: absolute;
+		z-index: 1;
+		inset-inline-end: -10px;
+		inset-block-start: -10px;
+		display: grid;
+		place-items: center;
+		background: none;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		inline-size: 28px;
+		block-size: 28px;
+		color: #222;
+		cursor: pointer;
+		&::before,
+		& > svg {
+			grid-area: 1 / 1;
+		}
+		&::before {
+			content: "";
+			inline-size: 16px;
+			block-size: 16px;
+			background: light-dark(#ddd, #aaa);
+			border-radius: 50%;
+		}
+		& > svg {
+			position: relative;
+			color: inherit;
+		}
+		&:hover::before {
+			background: white;
+		}
+		&:focus-visible {
+			outline: none;
+		}
+		&:focus-visible::before {
+			outline: 2px solid var(--semantic-color-focus-ring);
+			outline-offset: 2px;
+		}
+		&:disabled {
+			cursor: default;
+			opacity: 0.5;
+		}
+	}
+	@media (hover: hover) and (pointer: fine) {
+		&:not(:hover, :focus-within) > button:enabled {
+			opacity: 0;
+		}
+	}
+	@media (pointer: coarse) {
+		& > button {
+			inline-size: 44px;
+			block-size: 44px;
+		}
+		& > button::before {
+			inline-size: 24px;
+			block-size: 24px;
+		}
+	}
+}
+/* Keep three screenshots within reach on phones; longer runs scroll. */
+[data-dc-previews]:has(> [data-dc-tile]:nth-child(3)) > [data-dc-tile] {
+	max-inline-size: max(74px, calc((100% - 16px) / 3));
+}
+[data-composer-field]:has([data-dc-tile]:not([hidden])) [data-message] {
+	--composer-indent: 3px;
+}
+/* Leave Elanor in charge of the contenteditable and keyboard selection.
+   Always expose real progress, failure and permission chips. */
+[data-message]
+	[data-chip-id][data-dc-preview]:has([data-upload="pending"], [data-file-chip="place"]):not(
+		:has([data-mention-unavailable])
+	):not([data-selected]) {
+	display: inline-block;
+	inline-size: 0;
+	block-size: 0;
+	overflow: hidden;
+	&[data-dc-preview="spaced"] {
+		margin-inline-end: -0.27em;
+	}
+}
+[data-composer-field]:has(> [data-dc-previews][data-blank])
+	[data-message]:not([data-composing]):has([data-dc-preview]):not(
+		:has(
+				[data-chip-id]:not([data-dc-preview]),
+				[data-selected],
+				[data-mention-unavailable],
+				[data-upload]:not([data-upload="pending"])
+			)
+	)::before {
+	content: attr(aria-placeholder) / "";
+	position: absolute;
+	inset-inline: calc(var(--composer-padding) + var(--composer-indent));
+	color: var(--dc-quiet);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	pointer-events: none;
+}
+@media (forced-colors: active) {
+	[data-dc-tile] > button::before {
+		background: ButtonFace;
+		border: 1px solid ButtonText;
+	}
+}
