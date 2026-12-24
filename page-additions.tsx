@@ -1,7 +1,8 @@
 // One observer shared by the surfaces needing a local DOM anchor.
 import { createPortal } from "@earendil-works/pi-roam/v1/web";
 import { type ReactNode, useLayoutEffect, useState } from "react";
-import { WorkToggle } from "./live-work.tsx";
+import { Inspection } from "./inspector.tsx";
+import { Activity, StepLink } from "./live-work.tsx";
 import { ProjectActions } from "./project.tsx";
 import { QueueLabels } from "./queue-labels.ts";
 import { RevealTab } from "./reveal-tab.tsx";
@@ -20,10 +21,16 @@ const additions: Addition[] = [
 	{ selector: "[data-pane-tabs]", render: (band, key) => <RevealTab key={key} band={band} /> },
 	{ selector: "[data-coding-project-make]", render: (form, key) => <ProjectActions key={key} form={form} /> },
 	{
-		selector: "[data-transcript] button[data-transcript-activity] > [data-transcript-working]",
+		selector: '[data-transcript] :is([data-row-key^="s:"],[data-row-key^="n:"]) button[data-transcript-step-row]',
+		render: (line, key) => <StepLink key={key} line={line} />,
+	},
+	{
+		selector: "[data-transcript] button[data-transcript-activity]",
 		render(mark, key) {
-			const root = mark.parentElement?.parentElement;
-			return root ? createPortal(<WorkToggle root={root} />, root, String(key)) : null;
+			const root = mark.parentElement;
+			return root && mark instanceof HTMLButtonElement
+				? createPortal(<Activity line={mark} />, root, String(key))
+				: null;
 		},
 	},
 ];
@@ -58,5 +65,5 @@ export function PageAdditions() {
 		observer.observe(document.body, { childList: true, subtree: true });
 		return () => observer.disconnect();
 	}, []);
-	return mounts.map(({ render, root, key }) => render(root, key));
+	return <Inspection>{mounts.map(({ render, root, key }) => render(root, key))}</Inspection>;
 }

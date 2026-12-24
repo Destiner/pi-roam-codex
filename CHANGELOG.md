@@ -1,8 +1,8 @@
 ## Unreleased
 
+- Live and completed activity now expands in the conversation. The 32px rows have an 8px indent and no guides. Selecting a step opens just its details in the inspector or phone sheet.
 - Centralized shared styles, layout measurements and component patterns without changing the default look. Added a [design guide](docs/design-system.md) and `node scripts/check-design.mjs` to catch drift.
 - Moved **Queued** and **Steered** above each pending message, including consecutive messages. Matched the visible size of Edit and Cancel without changing their hit targets.
-- Simplified Steps into readable notes and compact tool groups. Expand a row for paths, output and timing. Failures and cancellations stay visible when collapsed.
 - Added removable image previews above the prompt and a blue drop target across the conversation. Supported sent images appear as compact thumbnails above their caption, with Pi’s own viewer and file actions.
 - Grouped provider sign-in links with their waiting status and separated help from Cancel. Long method names now wrap, and device-code steps line up with their numbers.
 - Fixed the stretched edit pencil on creation sheets, softened selected rows, and kept Radius and port actions readable in narrow settings panes.

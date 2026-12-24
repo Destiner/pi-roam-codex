@@ -1,5 +1,4 @@
-/* The pane and phone sheet share Pi's accordion, including its follow/scroll
-   behavior. Only the pane needs an outer inset. */
+/* The inspector, inline list and native Steps links share Pi’s timeline. */
 [data-transcript-steps]:has([data-step]) {
 	container-type: inline-size;
 	box-sizing: border-box;
@@ -21,45 +20,12 @@
 	--timeline-gap: var(--dc-step-gap);
 	--timeline-title-font: var(--dc-body);
 	--timeline-pad: max(0px, (var(--dc-step-height) - 1lh) / 2);
-	--dc-step-indent: var(--dc-step-inset);
-	--dc-step-rule: var(--dc-step-guide);
-	@container (inline-size < 26rem) {
-		--dc-step-indent: 18px;
-		--dc-step-rule: 3px;
-	}
 }
-/* Adjacent tools share one hairline. Notes and thoughts break the group. */
 [data-transcript-steps] :is([data-transcript-step], [data-transcript-nested])[data-status] {
 	padding-block-end: 0;
-	padding-inline-start: var(--dc-step-indent);
+	padding-inline-start: var(--dc-step-inset);
 	&::before {
-		content: "";
-		position: absolute;
-		inset-block: 0;
-		inset-inline-start: var(--dc-step-rule);
-		inline-size: 1px;
-		background: var(--dc-keyline);
-		@media (forced-colors: active) {
-			background: CanvasText;
-		}
-	}
-	&:first-child::before,
-	&:is([data-transcript-step="note"], [data-transcript-step="thought"]) + [data-step]::before {
-		inset-block-start: 6px;
-	}
-	&:last-child::before,
-	&:has(+ :is([data-transcript-step="note"], [data-transcript-step="thought"]))::before {
-		inset-block-end: 6px;
-	}
-	&:is([data-transcript-step="note"], [data-transcript-step="thought"]) {
-		padding-inline-start: 0;
-		margin-block: 7px;
-		& + :is([data-transcript-step="note"], [data-transcript-step="thought"]) {
-			margin-block-start: 0;
-		}
-		&::before {
-			content: none;
-		}
+		content: none;
 	}
 	& > [class$="_timeline_header"] {
 		padding: 0;
@@ -89,7 +55,7 @@
 	}
 }
 /* Keep the full row pressable, but let the chevron follow its words. */
-[data-transcript-steps] [class$="_timeline_trigger"][aria-expanded] {
+[data-transcript-steps] button[class$="_timeline_trigger"] {
 	background: none;
 	border-radius: var(--dc-radius-disclosure);
 	padding: var(--timeline-pad) 0;
@@ -110,7 +76,7 @@
 	&:dir(rtl) > svg {
 		transform: rotate(90deg);
 	}
-	&[aria-expanded="true"] > svg {
+	&[data-panel-open] > svg {
 		transform: none;
 	}
 	& > [class$="_timeline_end"] {
@@ -118,13 +84,13 @@
 		white-space: normal;
 		overflow-wrap: anywhere;
 	}
-	&[aria-expanded="false"] {
+	&:not([data-panel-open]) {
 		& [data-step-time],
 		& > [class$="_timeline_end"]:has(> [data-step-time]:only-child) {
 			display: none;
 		}
 	}
-	&[aria-expanded="true"] :is([class$="_timeline_title"], [class$="_timeline_description"], code) {
+	&[data-panel-open] :is([class$="_timeline_title"], [class$="_timeline_description"], code) {
 		white-space: normal;
 		overflow-wrap: anywhere;
 	}
@@ -136,7 +102,7 @@
 			[data-transcript-nested]
 		)
 		> [class$="_timeline_header"]
-		> [aria-expanded="false"]:not(:hover, :focus-visible)
+		> button:not([data-panel-open]):not(:hover, :focus-visible, [aria-current])
 		> svg {
 		opacity: 0;
 	}
@@ -144,7 +110,7 @@
 /* Keep results, paths and timings in the details, but never collapse a
    failure reason. A note or thought already has a first-line preview. */
 [data-transcript-steps] [data-transcript-step]:not([data-status="failed"]) > [class$="_timeline_header"] {
-	& [aria-expanded="false"] [class$="_timeline_description"] {
+	& > button:not([data-panel-open]) [class$="_timeline_description"] {
 		display: none;
 	}
 }
@@ -153,20 +119,22 @@
 		[data-status="failed"]
 	)
 	> [class$="_timeline_header"] {
-	& [aria-expanded="false"] [class$="_timeline_title"]:has(+ [class$="_timeline_description"]) {
+	&
+		> button:is(:not([data-panel-open]), [data-dc-inline] button)
+		[class$="_timeline_title"]:has(+ [class$="_timeline_description"]) {
 		position: absolute;
 		clip-path: inset(50%);
 		inline-size: 1px;
 		block-size: 1px;
 	}
-	& [aria-expanded="false"] [class$="_timeline_description"] {
+	& > button:is(:not([data-panel-open]), [data-dc-inline] button) [class$="_timeline_description"] {
 		display: block;
 		font: inherit;
 		color: inherit;
 	}
 }
 [data-transcript-steps] :is([data-transcript-step="note"], [data-transcript-step="thought"]) {
-	& [aria-expanded="true"] [class$="_timeline_description"] {
+	& [data-panel-open]:not([data-dc-inline] button) [class$="_timeline_description"] {
 		display: none;
 	}
 	& [class$="_steps_view_thought"] {
@@ -184,7 +152,7 @@
 			flex: 1;
 			color: var(--dc-ink);
 		}
-		& [aria-expanded="false"] [class$="_timeline_description"] {
+		& > button:not([data-panel-open]) [class$="_timeline_description"] {
 			white-space: normal;
 			overflow-wrap: anywhere;
 		}
@@ -206,4 +174,105 @@
 	background: var(--dc-fill);
 	box-shadow: inset 0 0 0 1px var(--dc-line);
 	border-radius: var(--dc-radius-inset);
+}
+
+/* Inline rows are destinations, not accordions. Pi scrolls a step's box into
+   view on mount and append. Only the header needs a box in the transcript. */
+[data-dc-inline] [data-transcript-steps] > [class$="_timeline_root"] > [data-step] {
+	display: contents;
+	& > [class$="_timeline_panel"] {
+		display: none;
+	}
+	& > [class$="_timeline_header"] {
+		padding-inline-start: var(--dc-step-inset);
+		min-block-size: var(--dc-step-height);
+		& > button {
+			position: relative;
+		}
+		& > button::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			inset-inline-start: calc(0px - var(--timeline-icon) - var(--timeline-gap));
+		}
+		& > button > svg {
+			transform: rotate(-90deg);
+		}
+		&:dir(rtl) > button > svg {
+			transform: rotate(90deg);
+		}
+		& [data-step-time],
+		& [class$="_timeline_end"]:has(> [data-step-time]:only-child) {
+			display: none;
+		}
+		& [class$="_timeline_title"],
+		& [class$="_timeline_title"] code {
+			white-space: nowrap;
+		}
+	}
+	&:not([data-transcript-step="thought"], [data-transcript-step="note"], [data-transcript-step="codemode"])
+		[class$="_timeline_description"],
+	&[data-status="failed"] [class$="_timeline_description"] {
+		display: none;
+	}
+	& [class$="_timeline_description"] {
+		white-space: nowrap;
+	}
+	& [class$="_timeline_header"]:has(> [aria-current="true"]) {
+		color: var(--dc-ink);
+	}
+}
+/* The active summary already quotes the newest thought. Use Pi's localized
+   thought label here instead of repeating the same sentence twice. */
+[data-active]:has(> [data-transcript-thought])
+	> [data-dc-inline]
+	[data-transcript-steps]
+	[data-transcript-step="thought"]:nth-last-child(1 of [data-transcript-step="thought"])
+	> [class$="_timeline_header"]
+	> button {
+	& [class$="_timeline_title"]:has(+ [class$="_timeline_description"]) {
+		position: static;
+		clip-path: none;
+		inline-size: auto;
+		block-size: auto;
+	}
+	& [class$="_timeline_description"] {
+		display: none;
+	}
+}
+[data-dc-empty-step] {
+	font: var(--dc-body);
+	color: var(--dc-quiet);
+	padding: var(--dc-transcript-inset);
+}
+[data-dc-missing] {
+	display: none;
+}
+[data-dc-inspector] > [data-transcript-steps]:has([data-step]):not(:has([data-step][data-open])) ~ [data-dc-missing] {
+	display: block;
+}
+/* Pi opens the selected operation by id. Its header is now a title; only
+   nested calls within its output retain independent disclosure buttons. */
+[data-dc-inspector] [data-transcript-steps] > [class$="_timeline_root"] > [data-step] {
+	padding-inline-start: 0;
+	&:not([data-open]) {
+		display: none;
+	}
+	& > [class$="_timeline_header"] > button {
+		color: inherit;
+		cursor: default;
+		opacity: 1;
+		user-select: text;
+		& > svg {
+			display: none;
+		}
+	}
+	& > [class$="_timeline_panel"] {
+		block-size: auto;
+		overflow: visible;
+		transition: none;
+	}
+	& > [class$="_timeline_panel"] > [class$="_timeline_content"] {
+		padding-inline: 0;
+	}
 }

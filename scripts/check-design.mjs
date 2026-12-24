@@ -80,6 +80,7 @@ const shared = {
 	column: ["session.css", "composer.css", "steps.css"],
 	"bubble-radius": ["session.css", "attachment-messages.css"],
 	"step-row": ["activity.css", "steps.css"],
+	"step-inset": ["activity.css", "steps.css"],
 	"tab-height": ["workspace.css", "sidebar.css"],
 	"row-inset": ["rows.css", "sign-in.css", "inbox.css"],
 	"quote-border": ["session.css", "documents.css"],

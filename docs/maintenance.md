@@ -38,7 +38,7 @@ An existing session can reference a model no longer in the catalog. Keep its sav
 
 ## Controls and project creation
 
-Everyday controls (Balanced) use 32px desktop controls, 10px corners, light and dark surfaces, and roomier touch rows. `controls.css`, `overlays.css` and `search.css` style Pi's own Elanor controls, menus, settings sheets and command palette. `hint.tsx` uses Elanor's native tooltip portal for the plugin’s own buttons and links. Keep the `tooltip-module_popup__` fallback in sync after upgrades: the painted element does not always have a tooltip role. Check actual hover surfaces, including icon button pseudo-elements, as well as hit targets and keyboard focus. `project.css` styles the native New Project step. For English desktop sheets `project.tsx` labels the Make action “Create project” and adds Cancel via Pi’s own close button; form data, disabled state, errors, privacy and submission stay with Pi. `page-additions.tsx` shares one scoped mount observer between this, active tab strips, queue labels and live activity.
+Everyday controls (Balanced) use 32px desktop controls, 10px corners, light and dark surfaces, and roomier touch rows. `controls.css`, `overlays.css` and `search.css` style Pi's own Elanor controls, menus, settings sheets and command palette. `hint.tsx` uses Elanor's native tooltip portal for the plugin’s own buttons and links. Keep the `tooltip-module_popup__` fallback in sync after upgrades: the painted element does not always have a tooltip role. Check actual hover surfaces, including icon button pseudo-elements, as well as hit targets and keyboard focus. `project.css` styles the native New Project step. For English desktop sheets `project.tsx` labels the Make action “Create project” and adds Cancel via Pi’s own close button; form data, disabled state, errors, privacy and submission stay with Pi. `page-additions.tsx` shares one scoped mount observer between this, active tab strips, queue labels and activity lines.
 
 Style the Search wrapper, not just its input. Keep the invalid border and focus colors on standalone fields and multiline editors. Check touch targets with edge taps: the height of a settings row does not extend to the button inside it.
 
@@ -76,9 +76,11 @@ Pi’s live and loading lists scope the column’s container name to their CSS m
 
 ## Activity
 
-`steps.css` styles Pi’s Steps pane and phone sheet, including nested script calls. It uses the Timeline module’s class suffixes, `data-transcript-step` and `data-transcript-nested`. Check them against `stand-ins/timeline.tsx` after upgrading Pi. Notes and thoughts interrupt the tool groups; their previews come from Pi. Keep the native trigger, status words, expanded descriptions, Copy, error styling and scroll targets. Test failed and cancelled calls in both a narrow split pane and a touch sheet.
+`live-work.tsx` mounts beside each native activity button. The same disclosure survives the change from live heading to completed summary. A committed `data-scroll-anchor="run:…"` names a step in the run; `data-row-key` does **not**. Before commit, use the first observed ticker value and reconcile once the row gains its durable anchor. The first line of the displayed thought supplies a title only, never an identifier. Keep native behavior if the host, conversation, button or renderer cannot be resolved.
 
-While a run is active, `live-work.tsx` adds a disclosure next to Pi’s native Steps button. It only reads the first line of the current description already shown by Pi. Expanding reveals Pi’s own steps; a press there opens Steps. When the run ends, the disclosure unmounts and Pi’s summary takes its place. If Pi changes its data attributes, check `activity.css`, `live-work.tsx`, `session.css` and `web.tsx` against the new version.
+`inspector.tsx` hosts the public `SessionParts` entry for `StepsPane` only on expansion or inspection. Pi owns its shared conversation model, permissions, status, formatting, output, diagnostics and nested tools. Page portals do not inherit a session’s opener: the side entry’s commands register it by frame, while each transcript supplies its own conversation (including subagents). A step opens one **Step details** tab per area, or a native sheet on a phone. Each selection remounts the native view with that step open. Existing Pi Steps links still work.
+
+On Pi upgrades, compare the row anchors in `rows.ts` and `list/plain-list.tsx`, ticker values in `rows/activity-row.tsx`, and the direct Timeline header, panel and `data-open` markers in `stand-ins/timeline.tsx` and `steps-view.tsx`. Only top-level triggers change semantics. Inline step wrappers have no box for the native pane’s `scrollIntoView`; the transcript keeps its own scrolling and a one-shot correction for its end pin. Check opening a long group at the bottom and in older history, two open groups, a streaming commit, keyboard focus, failed and cancelled calls, long output, Copy, nested disclosure, switching steps, malformed routes, split areas and phone Back. Preview with synthetic fixtures only.
 
 ## Standalone tools
 
@@ -116,7 +118,7 @@ Use sample data in both themes. Check the following with a mouse and keyboard on
 
 - Open a project with more than five sessions, rename one, and collapse and restore the rail. Check that only the row highlights on hover.
 - Open the picker during a draft and during a run. Try long provider names and folder suggestions. Check that Escape dismisses the popup, not the conversation.
-- Check pending notes, completed and failed tools, Copy and Steps. Confirm that hovering a summary does not trap wheel scrolling.
+- Check pending notes, completed and failed tools, Copy and Step details. Confirm that hovering a summary does not trap wheel scrolling.
 - Test a settings dropdown, an invalid field, an empty list, a long description and the read-only version of a form. Verify the focus ring and disabled states.
 - Switch to a clipped tab and back. Check files, terminal sizing, document reflow, comments and the source editor. Check high contrast with native icons.
 

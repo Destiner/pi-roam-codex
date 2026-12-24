@@ -9,11 +9,13 @@ import {
 	type AnswerFootProps,
 	ComposerFooterView,
 	type ComposerFooterViewProps,
+	SessionParts,
 	TranscriptColumn,
 } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffect } from "react";
 import { TitleBar } from "./chrome.tsx";
 import { ModelPreferences, StartCommands } from "./contract.web.ts";
+import { inspector, inspectorLabels } from "./inspector.tsx";
 import { PageAdditions } from "./page-additions.tsx";
 import { SessionPicker } from "./picker.tsx";
 import { codexUI } from "./plugin.ts";
@@ -53,7 +55,8 @@ export default defineFacet((host, self) => {
 	host.serve(ModelPreferences, { compose: (table) => table.flatMap(({ value }) => value) });
 	host.serve(StartCommands, { compose: (table) => table.map(({ value }) => value) });
 	pageHold(self, StaticSummaries);
-	self.contribute(Translations, queueLabels.translations);
+	self.contribute(SessionParts, [inspector]);
+	self.contribute(Translations, [...queueLabels.translations, ...inspectorLabels.translations]);
 	self.contribute(CodingRailSections, [
 		{ part: codexUI.id("sidebar"), slot: "header", order: 1, component: SidebarHeader },
 	]);
@@ -67,7 +70,7 @@ export default defineFacet((host, self) => {
 });
 
 /** Elanor turns a summary into a scroll wheel on first hover. Skip just its gesture
- * handlers: the browser still scrolls the transcript and a click still opens Steps. */
+ * handlers: the browser still scrolls the transcript without turning the summary. */
 export function StaticSummaries() {
 	useEffect(() => {
 		const lifetime = new AbortController();

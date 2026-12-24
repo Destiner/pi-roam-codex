@@ -231,9 +231,8 @@
 	--dc-spinner: light-dark(#686868, #bcbcbc);
 	--dc-jump-shadow: 0 2px 8px #0001;
 	--dc-summary-height: var(--dc-control);
-	--dc-step-row: 35px;
-	--dc-step-inset: 32px;
-	--dc-step-guide: 9px;
+	--dc-step-row: 32px;
+	--dc-step-inset: var(--dc-space-2);
 	--dc-step-gap: 10px;
 
 	/* Composer, picker and attachments */

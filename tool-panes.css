@@ -5,6 +5,7 @@
 		> div > [data-files-path],
 		> [data-files-pane-file],
 		> [data-terminals-pane],
+		> [data-dc-inspector],
 		> [data-transcript-steps]
 	) {
 	padding: 0;

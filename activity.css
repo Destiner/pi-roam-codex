@@ -38,9 +38,7 @@
 	mask-image: none;
 }
 [data-transcript] [data-transcript-thought] {
-	border-inline-start: 1px solid var(--dc-edge);
-	margin-inline-start: var(--dc-space-2);
-	padding-inline-start: var(--dc-space-4);
+	padding-inline-start: var(--dc-step-inset);
 }
 /* Compact consecutive tool calls without tightening the surrounding messages. */
 [data-transcript]
@@ -217,7 +215,7 @@
 }
 [data-transcript] [data-dc-work],
 [data-transcript] div[data-active]:has(> [data-dc-work]) > [data-transcript-thought],
-[data-transcript] [data-transcript-activity][data-active]:has(~ [data-dc-work][aria-expanded="false"]) {
+[data-transcript] [data-transcript-activity][data-active]:has(~ [data-dc-work]) {
 	display: none;
 }
 [data-transcript] [data-active] > [data-dc-work] {
@@ -253,10 +251,11 @@
 	margin-inline-start: -4px;
 	transition: transform var(--semantic-transition-feedback);
 }
-[data-transcript] [data-dc-work][aria-expanded="true"] svg:last-child {
+[data-transcript] [data-dc-work][aria-expanded="true"] svg:last-child,
+[data-transcript] [data-transcript-activity][aria-expanded="true"] > [aria-hidden="true"] > svg {
 	transform: rotate(90deg);
 }
-[data-transcript] [data-dc-work]:is(:hover, :focus-visible) {
+[data-transcript] [data-dc-work]:is(:hover, :focus-visible, [aria-expanded="true"]) {
 	color: var(--dc-ink);
 }
 [data-transcript] [data-dc-work]:focus-visible {
@@ -294,7 +293,7 @@
 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
 	[data-transcript] [data-transcript-marker="compacted"][data-active] > span,
-	[data-transcript] [data-dc-work]:not(:hover, :focus-visible) > span {
+	[data-transcript] [data-dc-work]:not(:hover, :focus-visible, [aria-expanded="true"]) > span {
 		background:
 			linear-gradient(100deg, var(--dc-quiet) 35%, var(--dc-ink) 50%, var(--dc-quiet) 65%) 100% 0 / 300% 100%;
 		background-clip: text;
@@ -317,46 +316,14 @@
 	block-size: var(--dc-icon);
 	margin-inline-end: var(--dc-space-2);
 }
-/* Expand Pi's own one-item wheel into a static list. Its button still opens
-   Steps. No nested scrolling, elapsed time, or duplicated command text. */
-[data-transcript] [data-transcript-activity][data-active]:has(~ [data-dc-work][aria-expanded="true"]) {
-	margin-block: 6px;
-	margin-inline: var(--dc-step-guide) 0;
-	padding-inline-start: calc(var(--dc-step-inset) - var(--dc-step-guide) - 1px);
-	border-inline-start: 1px solid var(--dc-keyline);
+/* Live and committed runs use the same column. Do not introduce a second
+   scroll region or let long command names widen the ticker grid. */
+[data-transcript] [data-dc-inline] {
 	min-inline-size: 0;
-	block-size: auto;
-	align-items: flex-start;
-}
-[data-transcript] [data-transcript-activity]:has(~ [data-dc-work])::before {
-	inset-block: 0;
-}
-[data-transcript]
-	[data-transcript-activity]:has(~ [data-dc-work])
-	> [data-transcript-working]
-	+ span:not([aria-hidden]) {
-	mask-image: none;
-	overflow: hidden;
-}
-[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) > [data-transcript-working] + span > :only-child {
-	display: contents;
-}
-[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) > span:last-child {
-	align-self: end;
-	height: var(--dc-step-row);
-}
-[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]):not(:hover, :focus-visible) > span:last-child {
-	opacity: 0;
-}
-[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [class*="ticker-module_item__"] {
-	block-size: var(--dc-step-row);
-	line-height: var(--dc-step-row);
-	animation: none;
-}
-[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]) [data-semantic] > svg {
-	margin-block-start: calc((1lh - var(--dc-icon)) / 2);
-	margin-inline-end: var(--dc-step-gap);
-}
-[data-transcript] [data-transcript-activity]:has(~ [data-dc-work]):hover [data-semantic="neutral"]:not(:hover) {
-	color: var(--dc-quiet);
+	padding-block: 3px 7px;
+	& > [data-transcript-steps] {
+		--dc-step-height: var(--dc-step-row);
+		min-block-size: 0;
+		padding: 0;
+	}
 }

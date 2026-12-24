@@ -28,7 +28,7 @@ To restore Pi’s default interface, turn off **Codex UI** in **Plugins** and ap
 ## What changes
 
 - **Navigation:** pinned sessions, projects and standalone sessions in a resizable sidebar, with a compact mode and a phone drawer. On desktop, open **Your settings** from the sidebar avatar. Connection and plugin notices appear just above it.
-- **Conversation:** centered messages, quiet activity summaries that open Steps, and a rounded composer. Message timestamps and Quote are hidden; Copy, pending notes and sidebar times remain.
+- **Conversation:** centered messages and a rounded composer. Expand any live or completed activity summary inline. Select a step to see its details in a side panel or phone sheet. Message timestamps and Quote are hidden; Copy, pending notes and sidebar times remain.
 - **Workspace:** compact tabs, file rows, terminal controls and document toolbars. Settings, provider setup, sharing and the inbox use grouped rows.
 - **Appearance:** system typography, rounded icons, light and dark themes, visible keyboard focus and larger touch targets.
 

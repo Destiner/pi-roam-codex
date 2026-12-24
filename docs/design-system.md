@@ -11,7 +11,7 @@ Start in [`tokens.css`](../tokens.css). Find the **role** you want to change, th
 | Shape and density | `--dc-radius`, `--dc-key-radius`, `--dc-space-*`, `--dc-control`, `--dc-touch-*` | Buttons, fields, panels and their inner corners; not just one dialog |
 | Groups | `--dc-group-*`, `--dc-row-min`, `--dc-row-inset`, `--dc-row-gap`, `--dc-indent` | Settings, Things, Inbox, sign-in steps, separators and nested rows |
 | Navigation | `--dc-rail-*`, `--dc-band`, `--dc-tree-row` | Resized and compact sidebar, Search, tabs, file tree and terminal list |
-| Conversation | `--dc-transcript-width`, `--dc-transcript-inset`, `--dc-transcript-tail`, `--dc-bubble-*`, `--dc-step-*` | Start, loading, active chat, image captions, live work and Steps |
+| Conversation | `--dc-transcript-width`, `--dc-transcript-inset`, `--dc-transcript-tail`, `--dc-bubble-*`, `--dc-step-*` | Start, loading, active chat, image captions, inline activity and Step details |
 | Composer and images | `--dc-composer-*`, `--dc-tile`, `--dc-thumbnail-size`, `--dc-thumbnail-gap` | Picker, Send and Stop, draft previews, sent grids and uploaded file mentions |
 | Reading | `--dc-measure`, `--dc-size-reading`, `--dc-view-*`, `--dc-code-size` | Markdown files and documents, comments, editor host and viewer bars |
 | Icons | `--dc-icon` and its optical variants | Checkmarks, chevrons, queued actions, touch targets and native high-contrast artwork |
@@ -28,6 +28,7 @@ For example, try these **independently** on the document root in developer tools
 ```
 
 - The transcript measure excludes its two insets. `--dc-column` adds them for the transcript, dock, new chat and Steps. Document measure and pane widths are independent.
+- `--dc-step-row` (32px) and `--dc-step-inset` (8px) control both live and completed inline steps. There are no guide lines. Nested details keep their larger touch targets.
 - A row inset moves both content and separators. Home’s nested provider step deliberately has its own inset. Changing the group hover should not recolor a selected file or a passive Inbox badge.
 - Sent image tiles should shrink and rewrap together. Draft previews have their own size but share the gap. Use a positive size and a nonnegative gap. Both are registered CSS lengths: the browser resolves `rem` and `calc()` before `attachment-sent.tsx` counts columns. JS supplies row/column indices; CSS calculates offsets and pitch. The bitmap crop is a memory limit, not a display size.
 
