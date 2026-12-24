@@ -67,7 +67,6 @@
 [data-coding-rail-actions]:has([data-command-menu-button]) > [data-dc-rail-head] {
 	padding-inline-end: calc(var(--dc-rail-tool) + 3px);
 }
-:where([data-title-bar-item]) [data-dc-collapse],
 [data-dc-rail-head] button,
 [data-dc-group] button,
 [data-dc-inbox],
@@ -101,18 +100,6 @@
 [data-dc-rail-head] :is([data-dc-collapse], [data-dc-layers]) {
 	flex: none;
 }
-:where([data-title-bar-item]) [data-dc-collapse] {
-	--app-region: no-drag;
-	&:hover {
-		background: var(--dc-hover);
-		color: var(--dc-ink);
-	}
-	&:focus-visible {
-		outline: var(--dc-focus);
-		outline-offset: var(--dc-focus-inset);
-	}
-}
-[data-title-bar-item] [data-dc-collapse] svg,
 [data-coding-sidebar]
 	:is([data-dc-rail-head], [data-dc-group], [data-dc-new], [data-dc-inbox], [data-dc-project-start])
 	svg {

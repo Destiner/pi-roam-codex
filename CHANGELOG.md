@@ -1,7 +1,7 @@
 ## Unreleased
 
 - Queued and steered messages now show uploaded image previews above the caption, just like sent messages. Other files keep their chips.
-- The desktop Chat tab now shows the session name and opens its available Pi actions. The sidebar groups Things and Search, with the collapse button in Pi’s separate window bar where available.
+- The desktop Chat tab now shows the session name and opens its available Pi actions. The sidebar keeps Collapse, Things and Search together. Collapsing it no longer repeats the session title in the window bar.
 - Live and completed activity now expands in the conversation. The 32px rows have an 8px indent and no guides. Selecting a step opens just its details in the inspector or phone sheet.
 - Centralized shared styles, layout measurements and component patterns without changing the default look. Added a [design guide](docs/design-system.md) and `node scripts/check-design.mjs` to catch drift.
 - Moved **Queued** and **Steered** above each pending message, including consecutive messages. Matched the visible size of Edit and Cancel without changing their hit targets.

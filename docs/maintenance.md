@@ -18,7 +18,7 @@ The desktop sidebar uses `CodingRailSections` and `CodingRailRows`. It defaults 
 
 ## Desktop title bar
 
-On hosts requesting `HostNeedsSeparateBar`, the expanded sidebar contributes Collapse via Pi’s `TitleBarItem`; shared rows keep it beside the Pi menu. The compact rail keeps its native control. Check focus in both directions, and keep the real Search button so it captures the active pane on pointer-down.
+Keep Collapse beside the Pi menu inside the expanded sidebar, never in a `TitleBarItem`. The compact rail keeps its native Expand control. `chrome.tsx` omits `CodingScreenTitle` only for desktop sessions: collapsing the sidebar must not repeat the chat title in the window bar. Keep the built-in title for phone navigation and other destinations. Check focus in both directions, and keep the real Search button so it captures the active pane on pointer-down.
 
 `chat-header.tsx` enhances the desktop coding app’s permanent `transcript` tab, not a phone strip, embedded session or file. The name and project come from `useLocate` for the frame’s validated session ID. Keep Pi’s tab button for selection, dragging, right-click and keyboard switching; only a click on the selected tab or its separate menu button opens the session menu.
 

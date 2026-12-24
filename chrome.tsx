@@ -1,6 +1,7 @@
 import { Tooltip } from "@earendil-works/elanor-react";
-import { createPortal } from "@earendil-works/pi-roam/v1/web";
+import { createPortal, useNarrowViewport } from "@earendil-works/pi-roam/v1/web";
 import type { TitleBarViewProps } from "@earendil-works/pi-roam/v1/web/chrome";
+import type { CodingScreenTitleProps } from "@earendil-works/pi-roam/v1/web/coding";
 import { type ReactNode, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { HintPopup } from "./hint.tsx";
 
@@ -51,6 +52,12 @@ function Indicator({ children }: { children: ReactNode }) {
 			{text && <HintPopup text={text} />}
 		</Tooltip.Root>
 	);
+}
+
+// The desktop transcript tab already names the session, even with the rail collapsed.
+export function ScreenTitle({ BuiltIn, shows }: CodingScreenTitleProps) {
+	const narrow = useNarrowViewport();
+	return !narrow && shows.kind === "session" ? null : <BuiltIn shows={shows} />;
 }
 
 export function TitleBar(props: TitleBarViewProps) {

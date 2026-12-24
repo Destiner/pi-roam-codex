@@ -37,7 +37,7 @@ This is a web-only plugin. It has no server or worker facet and stores no prefer
 
 ## Compatibility
 
-Requires `pi.transcript`, `pi.providers`, `pi.coding`, `pi.sessions` and `pi.chrome`. Some styles rely on Pi’s current markup, and some labels are in English. Other plugins replacing the same title bar, transcript or composer components may conflict.
+Requires `pi.transcript`, `pi.providers`, `pi.coding`, `pi.sessions` and `pi.chrome`. Some styles rely on Pi’s current markup, and some labels are in English. Other plugins replacing the same title bar, screen title, transcript or composer components may conflict.
 
 [Design system and customization](docs/design-system.md) · [Maintenance and local checks](docs/maintenance.md) · [Changelog](CHANGELOG.md)
 

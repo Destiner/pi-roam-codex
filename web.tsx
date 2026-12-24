@@ -3,7 +3,7 @@ import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { Components, componentOf, pageHold } from "@earendil-works/pi-roam/v1/web";
 import { TitleBarView } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingRailRows, CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
+import { CodingRailRows, CodingRailSections, CodingScreenTitle } from "@earendil-works/pi-roam/v1/web/coding";
 import {
 	AnswerFoot,
 	type AnswerFootProps,
@@ -13,7 +13,7 @@ import {
 	TranscriptColumn,
 } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffect } from "react";
-import { TitleBar } from "./chrome.tsx";
+import { ScreenTitle, TitleBar } from "./chrome.tsx";
 import { ModelPreferences, StartCommands } from "./contract.web.ts";
 import { inspector, inspectorLabels } from "./inspector.tsx";
 import { PageAdditions } from "./page-additions.tsx";
@@ -63,6 +63,7 @@ export default defineFacet((host, self) => {
 	self.contribute(CodingRailRows, [{ kind: Project.name, line: ProjectCompose }]);
 	self.contribute(Components, [
 		componentOf(TitleBarView, TitleBar, { replaces: true }),
+		componentOf(CodingScreenTitle, ScreenTitle, { replaces: true }),
 		componentOf(TranscriptColumn, Column, { replaces: true }),
 		componentOf(ComposerFooterView, SessionFooter, { replaces: true }),
 		componentOf(AnswerFoot, CopyOnly, { replaces: true }),
